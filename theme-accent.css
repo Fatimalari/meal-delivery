@@ -32,12 +32,9 @@ html.accent .cmp .us { background: var(--accent); }
 html.accent .cmp .us .yes { color: #cdee55; }
 html.accent .yes { color: var(--accent); }
 
-/* Pricing: highlighted plan */
-html.accent .price.dark { background: var(--accent); border-color: var(--accent); }
-html.accent .price.dark .desc, html.accent .price.dark ul, html.accent .price.dark .amount span { color: #c4d8c9; }
-html.accent .price.dark .btn { background: #fff; color: var(--accent); }
-html.accent .price li svg { color: var(--accent); }
-html.accent .price.dark li svg { color: #cdee55; }
+/* Pricing uses var(--dark), set to green above */
+html.accent .btn.btn-outline { background: transparent; color: var(--accent); }
+html.accent .btn.btn-outline:hover { background: var(--accent); color: #fff; }
 
 /* Reviews */
 html.accent .ini { background: var(--accent); }

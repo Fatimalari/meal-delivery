@@ -127,6 +127,11 @@
       <p class="small">Choose a simple starting point and adjust your meals as your routine changes.<br>No complicated rules, just convenient food you can look forward to.</p>
     </div>
     <div class="price-grid" id="price-grid"></div>
+    <ul class="price-notes">
+      <li><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 6L9 17l-5-5"/></svg>No contract, cancel any time</li>
+      <li><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 7h11v9H3zM14 10h4l3 3v3h-7M7 19a2 2 0 100-4 2 2 0 000 4zM17 19a2 2 0 100-4 2 2 0 000 4z"/></svg>Free morning delivery</li>
+      <li><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 12v8H4v-8M2 7h20v5H2zM12 22V7M12 7H7.5a2.5 2.5 0 110-5C11 2 12 7 12 7zM12 7h4.5a2.5 2.5 0 100-5C13 2 12 7 12 7z"/></svg>10% off your first week</li>
+    </ul>
   </div>
 </section>
 
@@ -315,18 +320,22 @@ tabs.forEach((t, i) => {
 showMenu('protein');
 
 const plans = [
-  ['High protein meals', 'Protein-forward meals for active days and satisfying lunches or dinners.', 69, ['6 meals', 'Rotating menu', 'Flexible delivery', 'Pause or skip']],
-  ['Low carb meals', 'Carb-conscious meals for focused days and lighter lunches or dinners.', 89, ['10 meals', 'Protein-rich recipes', 'Clear nutrition info', 'Flexible delivery'], true],
-  ['Keto meals', 'Keto-friendly meals for steady focus and savoury lunches or dinners.', 79, ['8 meals', 'Plant-forward menu', 'Seasonal produce', 'Flexible delivery']],
+  ['High protein', 'hp-chicken.jpg', 'For active days, training and staying full between meals.', 69, 6, ['6 chef-cooked meals a week', '35g+ protein in every meal', 'Rotating weekly menu', 'Pause or skip any week']],
+  ['Low carb', 'plan-lowcarb.jpg', 'Lighter meals for focused days and steady energy.', 89, 10, ['10 chef-cooked meals a week', 'Under 30g carbs per meal', 'Nutrition label on every meal', 'Pause or skip any week'], true],
+  ['Keto', 'plan-keto.jpg', 'Rich, satisfying meals that keep you in ketosis.', 79, 8, ['8 chef-cooked meals a week', 'Under 10g carbs per meal', 'Seasonal produce', 'Pause or skip any week']],
 ];
-const check = '<svg viewBox="0 0 16 16" width="12" height="12" aria-hidden="true"><path d="M3 8.5l3 3 7-7" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg>';
-document.getElementById('price-grid').innerHTML = plans.map(([t, d, price, items, dark]) => `
-  <article class="price${dark ? ' dark' : ''}">
-    <h3>${t}</h3>
-    <p class="desc">${d}</p>
-    <div class="amount">From $${price} <span>/ week</span></div>
-    <ul>${items.map(i => `<li>${check}${i}</li>`).join('')}</ul>
-    <a class="btn btn-block" href="#">Choose This Plan</a>
+const tick = '<span class="tick" aria-hidden="true"><svg viewBox="0 0 16 16" width="10" height="10"><path d="M3.5 8.5l3 3 6-6.5" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg></span>';
+document.getElementById('price-grid').innerHTML = plans.map(([t, img, d, price, meals, items, featured]) => `
+  <article class="price${featured ? ' featured' : ''}">
+    ${featured ? '<span class="badge">Most popular</span>' : ''}
+    <div class="price-top">
+      <img src="assets/${img}" alt="">
+      <div><h3>${t}</h3><p class="desc">${d}</p></div>
+    </div>
+    <div class="amount"><span class="cur">$</span>${price}<span class="per">/ week</span></div>
+    <p class="per-meal">$${(price / meals).toFixed(2)} per meal · ${meals} meals</p>
+    <ul>${items.map(i => `<li>${tick}${i}</li>`).join('')}</ul>
+    <a class="btn btn-block${featured ? '' : ' btn-outline'}" href="#">Choose ${t.toLowerCase()}</a>
   </article>`).join('');
 
 const reviews = [
