@@ -19,7 +19,7 @@
       <p class="eyebrow">Weekly meal plans, delivered</p>
       <h1>Fresh high protein and low carb meals, delivered weekly.</h1>
       <p class="lead">Choose a diet plan, tell us your allergies, and we cook and deliver your meals for the week. You just heat and eat.</p>
-      <a class="btn" href="#plans">Book your dietary plans</a>
+      <a class="btn" href="#pricing">Book your dietary plans</a>
       <div class="social-proof">
         <span class="avatars"><i></i><i></i><i></i><i></i></span>
         <span>150+ people already subscribed</span>
@@ -49,17 +49,16 @@
   </div>
 </section>
 
-<!-- 3. Plans -->
-<section class="plans" id="plans">
+<!-- 3. Meals -->
+<section class="meals" id="menu">
   <div class="wrap">
     <div class="head">
-      <h2>Find the plan that fits your goals</h2>
+      <h2>A glimpse into yummiest diet friendly meals</h2>
       <p class="small">Every meal shows its calories, protein, carbs and fat, so you always know what you're eating.</p>
     </div>
-    <div class="plan-grid">
-      <article class="plan-card"><img src="assets/plan-protein.jpg" alt=""><div class="plan-body"><h3>High protein meals</h3><a class="btn btn-sm" href="#menu" data-menu="protein">Read more about us</a></div></article>
-      <article class="plan-card"><img src="assets/plan-lowcarb.jpg" alt=""><div class="plan-body"><h3>Low carb meals</h3><a class="btn btn-sm" href="#menu" data-menu="lowcarb">Read more about us</a></div></article>
-      <article class="plan-card"><img src="assets/plan-keto.jpg" alt=""><div class="plan-body"><h3>Keto meals</h3><a class="btn btn-sm" href="#menu" data-menu="keto">Read more about us</a></div></article>
+    <div class="menu-layout">
+      <div class="menu-list" role="tablist" aria-label="Menus" aria-orientation="vertical" id="menu-list"></div>
+      <div class="meal-grid" id="meal-grid" role="tabpanel"></div>
     </div>
   </div>
 </section>
@@ -74,21 +73,7 @@
   </div>
 </section>
 
-<!-- 5. Meals -->
-<section class="meals" id="menu">
-  <div class="wrap">
-    <div class="head">
-      <h2>A glimpse into yummiest diet friendly meals</h2>
-      <p class="small">Every meal shows its calories, protein, carbs and fat, so you always know what you're eating.</p>
-    </div>
-    <div class="menu-layout">
-      <div class="menu-list" role="tablist" aria-label="Menus" aria-orientation="vertical" id="menu-list"></div>
-      <div class="meal-grid" id="meal-grid" role="tabpanel"></div>
-    </div>
-  </div>
-</section>
-
-<!-- 6. Pricing -->
+<!-- 5. Pricing -->
 <section class="pricing" id="pricing">
   <div class="wrap">
     <div class="head center">
@@ -99,7 +84,7 @@
   </div>
 </section>
 
-<!-- 7. Made fresh -->
+<!-- 6. Made fresh -->
 <section class="fresh" id="fresh">
   <div class="wrap fresh-grid">
     <div>
@@ -116,7 +101,7 @@
   </div>
 </section>
 
-<!-- 8. Why us -->
+<!-- 7. Why us -->
 <section class="why" id="why">
   <div class="wrap">
     <div class="head">
@@ -138,7 +123,7 @@
   </div>
 </section>
 
-<!-- 9. Reviews -->
+<!-- 8. Reviews -->
 <section class="reviews">
   <div class="wrap">
     <div class="head">
@@ -165,7 +150,7 @@
   </div>
 </section>
 
-<!-- 10. FAQ -->
+<!-- 9. FAQ -->
 <section class="faq">
   <div class="wrap faq-b">
     <div>
@@ -181,7 +166,7 @@
   </div>
 </section>
 
-<!-- 11. Final CTA -->
+<!-- 10. Final CTA -->
 <section class="band band-cta">
   <img class="band-img" src="assets/cta.jpg" alt="A row of meal containers with wooden forks">
   <div class="wrap band-copy">
@@ -274,8 +259,6 @@ tabs.forEach((t, i) => {
   });
 });
 showMenu('protein');
-// Plan cards open the matching menu
-document.querySelectorAll('.plan-card [data-menu]').forEach(a => a.addEventListener('click', () => showMenu(a.dataset.menu)));
 
 const plans = [
   ['High protein meals', 'Protein-forward meals for active days and satisfying lunches or dinners.', 69, ['6 meals', 'Rotating menu', 'Flexible delivery', 'Pause or skip']],
