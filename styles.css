@@ -41,11 +41,11 @@ h2 { font-size: clamp(32px, 3vw, 44px); line-height: 1.12; }
 .btn-block { width: 100%; }
 
 /* Social proof */
-.social-proof { display: flex; align-items: center; gap: 12px; margin-top: 22px; font-size: 13px; color: var(--muted); }
+.social-proof { display: flex; align-items: center; gap: 14px; margin-top: 24px; font-size: 14px; color: var(--muted); }
 .avatars { display: flex; }
 .avatars i {
-  width: 32px; height: 32px; border-radius: 50%;
-  border: 2px solid #fff; margin-left: -10px;
+  width: 42px; height: 42px; border-radius: 50%;
+  border: 2px solid #fff; margin-left: -12px;
   background: #d8d3cb center / cover;
 }
 .avatars i:first-child { margin-left: 0; }
