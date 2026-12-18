@@ -1,0 +1,39 @@
+/* Hero dish annotations */
+.ann { position: absolute; inset: 0; pointer-events: none; z-index: 1; }
+.ann .pt { position: absolute; }
+.ann strong { display: block; font-family: Newsreader, Georgia, serif; font-weight: 400; color: var(--ink); white-space: nowrap; }
+@keyframes ann-pulse { 0% { box-shadow: 0 0 0 0 rgba(255, 255, 255, .9); } 70% { box-shadow: 0 0 0 12px rgba(255, 255, 255, 0); } 100% { box-shadow: 0 0 0 0 rgba(255, 255, 255, 0); } }
+@keyframes ann-in { from { opacity: 0; translate: 0 6px; } to { opacity: 1; translate: 0 0; } }
+
+/* A: callout line */
+.ann-a .pt-salmon { left: 80%; top: 31%; }
+.ann-a .pt-noodles { left: 61%; top: 74%; }
+.ann-a .dot { position: absolute; left: -7px; top: -7px; width: 14px; height: 14px; border-radius: 50%; background: #fff; border: 3px solid #2b2826; animation: ann-pulse 2.4s ease-out infinite; }
+.ann-a .line { position: absolute; right: 7px; top: -.5px; width: 72px; height: 1px; background: #2b2826; }
+.ann-a .card { position: absolute; right: 79px; top: 0; transform: translateY(-50%); background: #fff; border-radius: 12px; padding: 12px 16px 13px; box-shadow: 0 12px 30px rgba(0, 0, 0, .12); animation: ann-in .6s ease both .2s; }
+.ann-a strong { font-size: 19px; margin-bottom: 6px; }
+.ann-a .mac { display: flex; align-items: center; gap: 6px; font-size: 12px; color: var(--muted); white-space: nowrap; }
+.ann-a .mac i { width: 6px; height: 6px; border-radius: 50%; margin-left: 6px; }
+.ann-a .mac i:first-child { margin-left: 0; }
+.ann-a .m1 { background: var(--kcal); } .ann-a .m2 { background: #4f8a4b; } .ann-a .m3 { background: #e0a43a; }
+
+/* B: frosted glass card */
+.ann-b .pt-salmon { left: 61%; top: 14%; }
+.ann-b .pt-noodles { left: 43%; top: 68%; }
+.ann-b .card { background: rgba(255, 255, 255, .62); -webkit-backdrop-filter: blur(14px) saturate(160%); backdrop-filter: blur(14px) saturate(160%); border: 1px solid rgba(255, 255, 255, .7); border-radius: 16px; padding: 14px 16px 15px; box-shadow: 0 16px 40px rgba(0, 0, 0, .1); animation: ann-in .6s ease both .2s; }
+.ann-b .eb { display: inline-block; font-size: 10px; font-weight: 600; letter-spacing: .14em; text-transform: uppercase; color: #4f8a4b; margin-bottom: 6px; }
+.ann-b strong { font-size: 20px; margin-bottom: 10px; }
+.ann-b .chips { display: flex; gap: 6px; }
+.ann-b .chips span { font-size: 11px; font-weight: 500; color: var(--ink); background: rgba(255, 255, 255, .85); border-radius: 99px; padding: 5px 9px; white-space: nowrap; }
+
+/* C: dark pin */
+.ann-c .pt-salmon { left: 79%; top: 30%; }
+.ann-c .pt-noodles { left: 63%; top: 70%; }
+.ann-c .dot { position: absolute; left: -6px; top: -6px; width: 12px; height: 12px; border-radius: 50%; background: #b6d9a2; border: 2px solid #fff; animation: ann-pulse 2.4s ease-out infinite; }
+.ann-c .card { position: absolute; left: 0; bottom: 18px; transform: translateX(-50%); background: #2b2826; border-radius: 12px; padding: 10px 14px 11px; text-align: center; box-shadow: 0 12px 28px rgba(0, 0, 0, .2); animation: ann-in .6s ease both .2s; }
+.ann-c .card::after { content: ""; position: absolute; left: 50%; bottom: -6px; width: 12px; height: 12px; background: #2b2826; transform: translateX(-50%) rotate(45deg); border-radius: 2px; }
+.ann-c strong { color: #f5f1ea; font-size: 17px; }
+.ann-c .card span { display: block; font-size: 11px; color: #bdb6ac; margin-top: 3px; white-space: nowrap; }
+
+@media (max-width: 900px) { .ann { display: none; } }
+@media (prefers-reduced-motion: reduce) { .ann * { animation: none !important; } }

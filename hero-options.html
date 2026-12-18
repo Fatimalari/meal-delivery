@@ -1,0 +1,82 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Greenbite: hero annotation options</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=Newsreader:opsz,wght@6..72,400;6..72,500&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="styles.css">
+<link rel="stylesheet" href="annotations.css">
+<style>
+  .hero { margin-bottom: 24px; }
+  .hero-grid { padding: 110px 0 96px; }
+  .opt-label { position: absolute; top: 24px; left: 32px; z-index: 5; display: flex; align-items: baseline; gap: 12px; background: #fff; padding: 8px 14px 8px 8px; border-radius: 99px; box-shadow: 0 4px 14px rgba(0,0,0,.08); }
+  .opt-label b { font-size: 12px; font-weight: 600; background: #111; color: #fff; padding: 5px 10px; border-radius: 99px; }
+  .opt-label span { font-size: 13px; color: var(--muted); }
+</style>
+</head>
+<body>
+<section class="hero">
+  <div class="opt-label"><b>Option A</b><span>Callout line: a pulsing dot on the dish, a thin line, and a clean white card with colour-coded macros.</span></div>
+  <div class="ann ann-a" aria-hidden="true">
+    <div class="pt pt-salmon"><span class="dot"></span><span class="line"></span><div class="card"><strong>Grilled salmon with rice</strong><span class="mac"><i class="m1"></i>520 kcal<i class="m2"></i>36g protein<i class="m3"></i>42g carbs</span></div></div>
+    <div class="pt pt-noodles"><span class="dot"></span><span class="line"></span><div class="card"><strong>Shrimp noodles with olives</strong><span class="mac"><i class="m1"></i>480 kcal<i class="m2"></i>32g protein<i class="m3"></i>38g carbs</span></div></div>
+  </div>
+
+  <div class="wrap hero-grid">
+    <div class="hero-copy">
+      <p class="eyebrow">Weekly meal plans, delivered</p>
+      <h1>Fresh high protein and low carb meals, delivered weekly.</h1>
+      <p class="lead">Choose a diet plan, tell us your allergies, and we cook and deliver your meals for the week. You just heat and eat.</p>
+      <a class="btn" href="#pricing">Book your dietary plans</a>
+      <div class="social-proof">
+        <span class="avatars"><i></i><i></i><i></i><i></i></span>
+        <span>150+ people already subscribed</span>
+      </div>
+    </div>
+  </div>
+</section>
+<section class="hero">
+  <div class="opt-label"><b>Option B</b><span>Frosted glass card: a soft see-through card with a diet label and macro chips. Feels premium and light.</span></div>
+  <div class="ann ann-b" aria-hidden="true">
+    <div class="pt pt-salmon"><div class="card"><span class="eb">High protein</span><strong>Grilled salmon with rice</strong><span class="chips"><span>520 kcal</span><span>36g protein</span><span>42g carbs</span></span></div></div>
+    <div class="pt pt-noodles"><div class="card"><span class="eb">Balanced</span><strong>Shrimp noodles with olives</strong><span class="chips"><span>480 kcal</span><span>32g protein</span><span>38g carbs</span></span></div></div>
+  </div>
+
+  <div class="wrap hero-grid">
+    <div class="hero-copy">
+      <p class="eyebrow">Weekly meal plans, delivered</p>
+      <h1>Fresh high protein and low carb meals, delivered weekly.</h1>
+      <p class="lead">Choose a diet plan, tell us your allergies, and we cook and deliver your meals for the week. You just heat and eat.</p>
+      <a class="btn" href="#pricing">Book your dietary plans</a>
+      <div class="social-proof">
+        <span class="avatars"><i></i><i></i><i></i><i></i></span>
+        <span>150+ people already subscribed</span>
+      </div>
+    </div>
+  </div>
+</section>
+<section class="hero">
+  <div class="opt-label"><b>Option C</b><span>Dark pin: a small dark label with a pointer and a dot, like a map pin. Bold and minimal.</span></div>
+  <div class="ann ann-c" aria-hidden="true">
+    <div class="pt pt-salmon"><span class="dot"></span><div class="card"><strong>Grilled salmon with rice</strong><span>520 kcal · 36g protein</span></div></div>
+    <div class="pt pt-noodles"><span class="dot"></span><div class="card"><strong>Shrimp noodles with olives</strong><span>480 kcal · 32g protein</span></div></div>
+  </div>
+
+  <div class="wrap hero-grid">
+    <div class="hero-copy">
+      <p class="eyebrow">Weekly meal plans, delivered</p>
+      <h1>Fresh high protein and low carb meals, delivered weekly.</h1>
+      <p class="lead">Choose a diet plan, tell us your allergies, and we cook and deliver your meals for the week. You just heat and eat.</p>
+      <a class="btn" href="#pricing">Book your dietary plans</a>
+      <div class="social-proof">
+        <span class="avatars"><i></i><i></i><i></i><i></i></span>
+        <span>150+ people already subscribed</span>
+      </div>
+    </div>
+  </div>
+</section>
+</body>
+</html>
