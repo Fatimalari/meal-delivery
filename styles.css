@@ -116,7 +116,8 @@ section { padding: 120px 0; }
 .band-copy { position: relative; z-index: 1; }
 .band-copy h2 { max-width: 480px; }
 .band-copy .small { margin-bottom: 26px; }
-.band-cta h2 { font-size: clamp(38px, 3.8vw, 56px); max-width: 520px; }
+.band-cta h2 { font-size: clamp(38px, 3.8vw, 56px); max-width: none; }
+.band-cta h2 .line { display: block; white-space: nowrap; }
 .band-cta { background: #e2e2e2; }
 .band-cta .band-img {
   left: auto; right: 0; width: 64%;
@@ -228,6 +229,7 @@ section { padding: 120px 0; }
   .facts { grid-template-columns: 1fr; }
   .band { height: auto; min-height: 0; flex-direction: column; align-items: stretch; }
   .band-img { position: static; height: 72vw; order: 2; }
+  .band-cta h2 .line { display: inline; white-space: normal; }
   .band-cta .band-img { width: 100%; -webkit-mask-image: none; mask-image: none; object-position: right center; transform-origin: center; }
   .band-cta { overflow: hidden; }
   .band-copy { padding: 64px 0 32px; }
