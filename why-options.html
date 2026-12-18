@@ -1,0 +1,99 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Greenbite: Why us table options</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=Newsreader:opsz,wght@6..72,400;6..72,500&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="styles.css">
+<style>
+  .board-top { padding: 72px 0 8px; }
+  .board-top p { color: var(--muted); font-size: 16px; max-width: 640px; line-height: 1.6; }
+  .group-title { font-size: 13px; letter-spacing: .12em; text-transform: uppercase; color: var(--kcal); margin: 0 0 8px; }
+  .opt { padding: 72px 0; border-top: 1px solid var(--line); }
+  .opt-label { display: flex; align-items: baseline; gap: 14px; margin-bottom: 36px; }
+  .opt-label b { font-size: 12px; font-weight: 600; background: #111; color: #fff; padding: 5px 10px; border-radius: 99px; white-space: nowrap; }
+  .opt-label span { font-size: 14px; color: var(--muted); }
+
+  /* A: bigger, darker */
+  .v-a { font-size: 16px; }
+  .v-a th, .v-a td { padding: 24px 20px; }
+  .v-a tbody th { color: var(--ink); font-size: 17px; font-weight: 500; }
+  .v-a .yes, .v-a .no { font-size: 18px; }
+
+  /* B: icons */
+  .v-b { font-size: 16px; }
+  .v-b th, .v-b td { padding: 20px 20px; }
+  .v-b tbody th { color: var(--ink); font-size: 17px; font-weight: 500; }
+  .v-b .lab { display: flex; align-items: center; gap: 14px; }
+  .v-b .ic { width: 38px; height: 38px; flex: none; border-radius: 50%; background: var(--cream); display: grid; place-items: center; color: #111; }
+  .v-b .yes, .v-b .no { font-size: 18px; }
+
+  /* C: serif label + detail */
+  .v-c { font-size: 16px; }
+  .v-c th, .v-c td { padding: 22px 20px; }
+  .v-c tbody th { width: 36%; }
+  .v-c .lab { display: block; font-family: Newsreader, Georgia, serif; font-size: 21px; color: var(--ink); line-height: 1.25; }
+  .v-c .det { display: block; font-size: 13px; color: var(--muted); margin-top: 4px; }
+  .v-c .yes, .v-c .no { font-size: 18px; }
+</style>
+</head>
+<body>
+<div class="wrap board-top">
+  <p class="group-title">Why choose Greenbite</p>
+  <h1>Options for the table labels</h1>
+  <p>The current labels on the left are 14px and grey, so they fade next to the dark Greenbite column. Here are three ways to give them more weight.</p>
+</div>
+<section class="opt"><div class="wrap">
+  <div class="opt-label"><b>Current</b><span>14px grey labels, for comparison.</span></div>
+  <div class="cmp-wrap"><table class="cmp v-now">
+  <thead><tr><th scope="col"><span class="sr">Feature</span></th><th scope="col" class="us">Greenbite</th><th scope="col">Cooking yourself</th><th scope="col">Takeaway</th></tr></thead>
+  <tbody>
+<tr><th scope="row">Time spent per week</th><td class="us">0 hours</td><td>5–7 hours</td><td>2–3 hours</td></tr>
+<tr><th scope="row">Macros counted for you</th><td class="us"><span class="yes" aria-label="Yes">✓</span></td><td><span class="no" aria-label="No">—</span></td><td><span class="no" aria-label="No">—</span></td></tr>
+<tr><th scope="row">Built around your allergies</th><td class="us"><span class="yes" aria-label="Yes">✓</span></td><td><span class="yes" aria-label="Yes">✓</span></td><td><span class="no" aria-label="No">—</span></td></tr>
+<tr><th scope="row">Fresh, never frozen</th><td class="us"><span class="yes" aria-label="Yes">✓</span></td><td><span class="yes" aria-label="Yes">✓</span></td><td><span class="yes" aria-label="Yes">✓</span></td></tr>
+<tr><th scope="row">Cost per meal</th><td class="us">From $8.90</td><td>$6–10</td><td>$15–25</td></tr>
+  </tbody></table></div>
+</div></section>
+<section class="opt"><div class="wrap">
+  <div class="opt-label"><b>Option A</b><span>Bigger and darker: 17px labels in black with more row height. The simplest fix, same look.</span></div>
+  <div class="cmp-wrap"><table class="cmp v-a">
+  <thead><tr><th scope="col"><span class="sr">Feature</span></th><th scope="col" class="us">Greenbite</th><th scope="col">Cooking yourself</th><th scope="col">Takeaway</th></tr></thead>
+  <tbody>
+<tr><th scope="row">Time spent per week</th><td class="us">0 hours</td><td>5–7 hours</td><td>2–3 hours</td></tr>
+<tr><th scope="row">Macros counted for you</th><td class="us"><span class="yes" aria-label="Yes">✓</span></td><td><span class="no" aria-label="No">—</span></td><td><span class="no" aria-label="No">—</span></td></tr>
+<tr><th scope="row">Built around your allergies</th><td class="us"><span class="yes" aria-label="Yes">✓</span></td><td><span class="yes" aria-label="Yes">✓</span></td><td><span class="no" aria-label="No">—</span></td></tr>
+<tr><th scope="row">Fresh, never frozen</th><td class="us"><span class="yes" aria-label="Yes">✓</span></td><td><span class="yes" aria-label="Yes">✓</span></td><td><span class="yes" aria-label="Yes">✓</span></td></tr>
+<tr><th scope="row">Cost per meal</th><td class="us">From $8.90</td><td>$6–10</td><td>$15–25</td></tr>
+  </tbody></table></div>
+</div></section>
+<section class="opt"><div class="wrap">
+  <div class="opt-label"><b>Option B</b><span>With icons: a small icon in a cream circle before each label. Easier to scan and more visual.</span></div>
+  <div class="cmp-wrap"><table class="cmp v-b">
+  <thead><tr><th scope="col"><span class="sr">Feature</span></th><th scope="col" class="us">Greenbite</th><th scope="col">Cooking yourself</th><th scope="col">Takeaway</th></tr></thead>
+  <tbody>
+<tr><th scope="row"><span class="lab"><span class="ic"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3a9 9 0 100 18 9 9 0 000-18zM12 7v5l3 2"/></svg></span>Time spent per week</span></th><td class="us">0 hours</td><td>5–7 hours</td><td>2–3 hours</td></tr>
+<tr><th scope="row"><span class="lab"><span class="ic"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M5 4h14v16H5zM9 9h6M9 13h6M9 17h3"/></svg></span>Macros counted for you</span></th><td class="us"><span class="yes" aria-label="Yes">✓</span></td><td><span class="no" aria-label="No">—</span></td><td><span class="no" aria-label="No">—</span></td></tr>
+<tr><th scope="row"><span class="lab"><span class="ic"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3l7 3v5c0 4.5-3 8.5-7 10-4-1.5-7-5.5-7-10V6z"/></svg></span>Built around your allergies</span></th><td class="us"><span class="yes" aria-label="Yes">✓</span></td><td><span class="yes" aria-label="Yes">✓</span></td><td><span class="no" aria-label="No">—</span></td></tr>
+<tr><th scope="row"><span class="lab"><span class="ic"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M5 19c8 0 14-6 14-14-8 0-14 6-14 14zM5 19l7-7"/></svg></span>Fresh, never frozen</span></th><td class="us"><span class="yes" aria-label="Yes">✓</span></td><td><span class="yes" aria-label="Yes">✓</span></td><td><span class="yes" aria-label="Yes">✓</span></td></tr>
+<tr><th scope="row"><span class="lab"><span class="ic"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3v18M16 7.5c0-1.5-1.8-2.5-4-2.5s-4 1-4 3 1.8 2.6 4 3 4 1.2 4 3.2-1.8 2.8-4 2.8-4-1-4-2.5"/></svg></span>Cost per meal</span></th><td class="us">From $8.90</td><td>$6–10</td><td>$15–25</td></tr>
+  </tbody></table></div>
+</div></section>
+<section class="opt"><div class="wrap">
+  <div class="opt-label"><b>Option C</b><span>Label and detail: serif labels at 21px, matching the headings, with a short grey line explaining each row. The most editorial, and gives more reasons to choose Greenbite.</span></div>
+  <div class="cmp-wrap"><table class="cmp v-c">
+  <thead><tr><th scope="col"><span class="sr">Feature</span></th><th scope="col" class="us">Greenbite</th><th scope="col">Cooking yourself</th><th scope="col">Takeaway</th></tr></thead>
+  <tbody>
+<tr><th scope="row"><span class="lab">Time spent per week</span><span class="det">Planning, shopping, cooking and washing up</span></th><td class="us">0 hours</td><td>5–7 hours</td><td>2–3 hours</td></tr>
+<tr><th scope="row"><span class="lab">Macros counted for you</span><span class="det">Calories, protein, carbs and fat on every label</span></th><td class="us"><span class="yes" aria-label="Yes">✓</span></td><td><span class="no" aria-label="No">—</span></td><td><span class="no" aria-label="No">—</span></td></tr>
+<tr><th scope="row"><span class="lab">Built around your allergies</span><span class="det">Only meals that are safe for you</span></th><td class="us"><span class="yes" aria-label="Yes">✓</span></td><td><span class="yes" aria-label="Yes">✓</span></td><td><span class="no" aria-label="No">—</span></td></tr>
+<tr><th scope="row"><span class="lab">Fresh, never frozen</span><span class="det">Cooked the night before delivery</span></th><td class="us"><span class="yes" aria-label="Yes">✓</span></td><td><span class="yes" aria-label="Yes">✓</span></td><td><span class="yes" aria-label="Yes">✓</span></td></tr>
+<tr><th scope="row"><span class="lab">Cost per meal</span><span class="det">Based on a 10-meal weekly plan</span></th><td class="us">From $8.90</td><td>$6–10</td><td>$15–25</td></tr>
+  </tbody></table></div>
+</div></section>
+
+</body>
+</html>
