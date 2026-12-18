@@ -173,14 +173,6 @@ section { padding: 120px 0; }
 .price.dark .btn { background: var(--cream); color: var(--ink); }
 .price.dark .btn:hover { background: #fff; }
 
-/* 7. Made fresh */
-.fresh-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 96px; align-items: center; }
-.facts { display: grid; grid-template-columns: 1fr 1fr; gap: 18px 36px; margin-top: 54px; max-width: 600px; }
-.fact { border: 1px dashed #bdbdbd; padding: 18px 16px; }
-.fact h3 { font-family: Inter, sans-serif; font-size: 15px; font-weight: 500; }
-.fact p { font-size: 13px; line-height: 1.5; color: var(--muted); margin: 8px 0 0; }
-.fresh-img { width: 100%; aspect-ratio: 365 / 392; object-fit: cover; }
-
 /* 8. Why us: comparison table */
 .cmp-wrap { overflow-x: auto; }
 .cmp { width: 100%; min-width: 620px; border-collapse: collapse; font-size: 14px; }
@@ -240,7 +232,7 @@ section { padding: 120px 0; }
   .hero { min-height: auto; background-position: 100% 100%; background-size: 200% auto; padding-bottom: calc(108vw + 56px); align-items: flex-start; }
   .hero-grid { padding: 64px 0 0; }
   .tag { display: none; }
-  .about-grid, .fresh-grid { grid-template-columns: 1fr; gap: 40px; }
+  .about-grid { grid-template-columns: 1fr; gap: 40px; }
   .about-stats { margin-top: 40px; padding-top: 0; }
   .about-stats div + div { padding-left: 16px; }
   .about-stats dd { font-size: 34px; }
@@ -249,7 +241,6 @@ section { padding: 120px 0; }
   .rev-slider, .faq-b { gap: 40px; }
   .rev-photo img { aspect-ratio: 4 / 3; }
   .rev-quote { min-height: 0; }
-  .facts { grid-template-columns: 1fr; }
   .menu-layout { grid-template-columns: 1fr; gap: 28px; }
   .menu-list { display: flex; gap: 22px; overflow-x: auto; border-top: 0; border-bottom: 1px solid var(--line); scrollbar-width: none; margin: 0 -32px; padding: 0 32px; }
   .menu-list::-webkit-scrollbar { display: none; }
