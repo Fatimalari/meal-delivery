@@ -1,0 +1,84 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Greenbite: Why us image options</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=Newsreader:opsz,wght@6..72,400;6..72,500&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="styles.css">
+<style>
+  .opt-a, .opt-b { border-top: 1px solid var(--line); }
+  .opt-label { display: flex; align-items: baseline; gap: 14px; margin-bottom: 40px; }
+  .opt-label b { font-size: 12px; font-weight: 600; background: #111; color: #fff; padding: 5px 10px; border-radius: 99px; white-space: nowrap; }
+  .opt-label span { font-size: 14px; color: var(--muted); }
+  .why-img { width: 100%; object-fit: cover; border-radius: 6px; }
+  /* A */
+  .why-top { display: grid; grid-template-columns: 1fr 1fr; gap: 64px; align-items: end; margin-bottom: 56px; }
+  .why-top .head { margin-bottom: 0; }
+  .why-top .why-img { aspect-ratio: 16 / 9; }
+  /* B */
+  .why-side { display: grid; grid-template-columns: 2fr 1fr; gap: 40px; align-items: stretch; }
+  .why-side .cmp { min-width: 0; }
+  .why-side .cmp-detail th, .why-side .cmp-detail td { padding: 20px 14px; }
+  .why-side .cmp-detail .lab { font-size: 19px; }
+  .why-side .cmp-detail tbody th { width: 42%; }
+  .why-side .cmp thead th { font-size: 20px; }
+  .why-side .why-img { height: 100%; }
+  @media (max-width: 900px) {
+    .why-top, .why-side { grid-template-columns: 1fr; }
+    .why-side .cmp { min-width: 620px; }
+    .why-side .why-img { aspect-ratio: 4 / 3; height: auto; }
+  }
+</style>
+</head>
+<body>
+<section class="why opt-a"><div class="wrap">
+  <div class="opt-label"><b>Option A</b><span>Photo next to the heading: fills the empty space on the right, and the table stays full width below.</span></div>
+  <div class="why-top">
+    <div class="head">
+      <h2>Why choose Greenbite</h2>
+      <p class="small">See how a weekly plan compares with cooking everything yourself or ordering takeaway.</p>
+      <a class="btn head-cta" href="#pricing">See our plans</a>
+    </div>
+    <img class="why-img" src="assets/fresh.jpg" alt="A Greenbite meal on a desk next to a keyboard">
+  </div>
+    <div class="cmp-wrap">
+      <table class="cmp cmp-detail">
+        <thead><tr><th scope="col"><span class="sr">Feature</span></th><th scope="col" class="us">Greenbite</th><th scope="col">Cooking yourself</th><th scope="col">Takeaway</th></tr></thead>
+        <tbody>
+          <tr><th scope="row"><span class="lab">Time spent per week</span><span class="det">Planning, shopping, cooking and washing up</span></th><td class="us">0 hours</td><td>5–7 hours</td><td>2–3 hours</td></tr>
+          <tr><th scope="row"><span class="lab">Macros counted for you</span><span class="det">Calories, protein, carbs and fat on every label</span></th><td class="us"><span class="yes" aria-label="Yes">✓</span></td><td><span class="no" aria-label="No">—</span></td><td><span class="no" aria-label="No">—</span></td></tr>
+          <tr><th scope="row"><span class="lab">Built around your allergies</span><span class="det">Only meals that are safe for you</span></th><td class="us"><span class="yes" aria-label="Yes">✓</span></td><td><span class="yes" aria-label="Yes">✓</span></td><td><span class="no" aria-label="No">—</span></td></tr>
+          <tr><th scope="row"><span class="lab">Fresh, never frozen</span><span class="det">Cooked the night before delivery</span></th><td class="us"><span class="yes" aria-label="Yes">✓</span></td><td><span class="yes" aria-label="Yes">✓</span></td><td><span class="yes" aria-label="Yes">✓</span></td></tr>
+          <tr><th scope="row"><span class="lab">Cost per meal</span><span class="det">Based on a 10-meal weekly plan</span></th><td class="us">From $8.90</td><td>$6–10</td><td>$15–25</td></tr>
+        </tbody>
+      </table>
+    </div>
+</div></section>
+<section class="why opt-b"><div class="wrap">
+  <div class="opt-label"><b>Option B</b><span>Photo beside the table: the table gets narrower and the photo runs its full height.</span></div>
+    <div class="head">
+      <h2>Why choose Greenbite</h2>
+      <p class="small">See how a weekly plan compares with cooking everything yourself or ordering takeaway.</p>
+      <a class="btn head-cta" href="#pricing">See our plans</a>
+    </div>
+  <div class="why-side">
+    <div class="cmp-wrap">
+      <table class="cmp cmp-detail">
+        <thead><tr><th scope="col"><span class="sr">Feature</span></th><th scope="col" class="us">Greenbite</th><th scope="col">Cooking yourself</th><th scope="col">Takeaway</th></tr></thead>
+        <tbody>
+          <tr><th scope="row"><span class="lab">Time spent per week</span><span class="det">Planning, shopping, cooking and washing up</span></th><td class="us">0 hours</td><td>5–7 hours</td><td>2–3 hours</td></tr>
+          <tr><th scope="row"><span class="lab">Macros counted for you</span><span class="det">Calories, protein, carbs and fat on every label</span></th><td class="us"><span class="yes" aria-label="Yes">✓</span></td><td><span class="no" aria-label="No">—</span></td><td><span class="no" aria-label="No">—</span></td></tr>
+          <tr><th scope="row"><span class="lab">Built around your allergies</span><span class="det">Only meals that are safe for you</span></th><td class="us"><span class="yes" aria-label="Yes">✓</span></td><td><span class="yes" aria-label="Yes">✓</span></td><td><span class="no" aria-label="No">—</span></td></tr>
+          <tr><th scope="row"><span class="lab">Fresh, never frozen</span><span class="det">Cooked the night before delivery</span></th><td class="us"><span class="yes" aria-label="Yes">✓</span></td><td><span class="yes" aria-label="Yes">✓</span></td><td><span class="yes" aria-label="Yes">✓</span></td></tr>
+          <tr><th scope="row"><span class="lab">Cost per meal</span><span class="det">Based on a 10-meal weekly plan</span></th><td class="us">From $8.90</td><td>$6–10</td><td>$15–25</td></tr>
+        </tbody>
+      </table>
+    </div>
+    <img class="why-img" src="assets/fresh.jpg" alt="A Greenbite meal on a desk next to a keyboard">
+  </div>
+</div></section>
+</body>
+</html>
