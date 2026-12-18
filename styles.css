@@ -266,6 +266,29 @@ html { scroll-padding-top: 110px; }
 .qa[open] .plus::after { transform: rotate(0deg); }
 .qa p { margin: 0; padding: 0 40px 24px 4px; font-size: 14px; line-height: 1.65; color: var(--muted); }
 
+/* Footer */
+.footer { background: #1f1d1b; color: #f5f1ea; }
+.footer-top { display: grid; grid-template-columns: 1fr auto; gap: 64px; align-items: end; padding: 110px 0 96px; }
+.footer-logo { margin: 0 0 64px; }
+.footer-logo span { font-size: 34px; }
+.footer-brand h2 { font-size: clamp(44px, 5vw, 76px); line-height: 1.05; color: #f5f1ea; }
+.footer-brand p { font-size: 16px; line-height: 1.6; color: #bdb6ac; max-width: 440px; margin: 28px 0 34px; }
+.footer .footer-cta { display: inline-block; background: #b6d9a2; color: #1f1d1b; text-decoration: none; font-size: 17px; font-weight: 600; padding: 18px 34px; border-radius: 999px; transition: background .2s ease, transform .2s ease; }
+.footer .footer-cta:hover { background: #c9e6b8; transform: translateY(-1px); }
+.footer-cols { display: flex; gap: 96px; }
+.footer-cols h3 { font-family: Inter, sans-serif; font-size: 12px; font-weight: 500; letter-spacing: .16em; text-transform: uppercase; color: #8f887e; margin: 0 0 22px; }
+.footer-cols ul { list-style: none; margin: 0; padding: 0; display: grid; gap: 16px; }
+.footer a { color: inherit; }
+.footer-cols a { text-decoration: none; font-size: 17px; color: #e9e3da; transition: color .2s ease; }
+.footer-cols a:hover { color: #b6d9a2; }
+.footer-bottom { border-top: 1px solid rgba(255, 255, 255, .1); background: #252220; }
+.footer-bottom-in { display: flex; justify-content: space-between; align-items: center; gap: 24px; padding: 30px 0; flex-wrap: wrap; }
+.footer-bottom ul { list-style: none; margin: 0; padding: 0; display: flex; gap: 32px; flex-wrap: wrap; }
+.footer-bottom a { text-decoration: none; font-size: 15px; color: #a39c92; transition: color .2s ease; }
+.footer-bottom a:hover { color: #f5f1ea; }
+.footer-bottom p { margin: 0; font-size: 15px; color: #a39c92; }
+.footer a:focus-visible { outline: 2px solid #b6d9a2; outline-offset: 3px; border-radius: 4px; }
+
 /* Responsive */
 @media (max-width: 1100px) {
   .nav { padding-left: 18px; gap: 12px; }
@@ -291,6 +314,9 @@ html { scroll-padding-top: 110px; }
   .about-stats div + div { padding-left: 16px; }
   .about-stats dd { font-size: 34px; }
   .about-stats dt { font-size: 12px; }
+  .footer-top { grid-template-columns: 1fr; gap: 56px; padding: 80px 0 64px; align-items: start; }
+  .footer-logo { margin-bottom: 44px; }
+  .footer-cols { gap: 56px; }
   .meal-grid, .price-grid, .rev-slider, .faq-b { grid-template-columns: 1fr; }
   .rev-slider, .faq-b { gap: 40px; }
   .rev-photo img { aspect-ratio: 4 / 3; }

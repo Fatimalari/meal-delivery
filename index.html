@@ -54,7 +54,7 @@
 </section>
 
 <!-- 2. About -->
-<section class="about">
+<section class="about" id="about">
   <div class="wrap about-grid">
     <img class="about-img" src="assets/about.jpg" alt="Meals in foil containers with juices and wooden cutlery">
     <div class="about-copy">
@@ -184,6 +184,53 @@
     </div>
   </div>
 </section>
+
+<!-- Footer -->
+<footer class="footer">
+  <div class="wrap">
+    <div class="footer-top">
+      <div class="footer-brand">
+        <a class="logo footer-logo" href="#" aria-label="Greenbite home">
+          <svg width="34" height="34" viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M4 20c0-9 6-15 16-16 0 10-6 16-16 16z" fill="currentColor"/><path d="M4 20l8-8" stroke="#1f1d1b" stroke-width="1.6" stroke-linecap="round"/></svg>
+          <span>Greenbite</span>
+        </a>
+        <h2>Healthy eating<br>you can count on.</h2>
+        <p>Chef-cooked meals planned around your goals, delivered fresh every morning. No shopping, no prep, no guesswork.</p>
+        <a class="footer-cta" href="#pricing">Book your diet plan now</a>
+      </div>
+      <nav class="footer-cols" aria-label="Footer">
+        <div>
+          <h3>Menus</h3>
+          <ul>
+            <li><a href="#menu" data-menu-link="protein">High protein</a></li>
+            <li><a href="#menu" data-menu-link="lowcarb">Low carb</a></li>
+            <li><a href="#menu" data-menu-link="keto">Keto friendly</a></li>
+            <li><a href="#menu" data-menu-link="vegan">Vegan</a></li>
+          </ul>
+        </div>
+        <div>
+          <h3>Company</h3>
+          <ul>
+            <li><a href="#about">About</a></li>
+            <li><a href="#why">Why Greenbite</a></li>
+            <li><a href="#pricing">Pricing</a></li>
+            <li><a href="#faq">FAQs</a></li>
+          </ul>
+        </div>
+      </nav>
+    </div>
+  </div>
+  <div class="footer-bottom">
+    <div class="wrap footer-bottom-in">
+      <ul>
+        <li><a href="#">Terms of Service</a></li>
+        <li><a href="#">Privacy Policy</a></li>
+        <li><a href="#">Cookie Preferences</a></li>
+      </ul>
+      <p>Copyright © <span id="year">2026</span> Greenbite. All rights reserved.</p>
+    </div>
+  </div>
+</footer>
 
 <script>
 const dishes = {
@@ -323,6 +370,10 @@ document.getElementById('faq-list').innerHTML = faqs.map(([q, a], i) => `
     <summary>${q}<span class="plus" aria-hidden="true"></span></summary>
     <p>${a}</p>
   </details>`).join('');
+
+// Footer menu links open the matching menu
+document.querySelectorAll('[data-menu-link]').forEach(a => a.addEventListener('click', () => showMenu(a.dataset.menuLink)));
+document.getElementById('year').textContent = new Date().getFullYear();
 
 // Mobile navigation toggle
 const navToggle = document.querySelector('.nav-toggle');
