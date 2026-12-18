@@ -196,7 +196,6 @@ section { padding: 120px 0; }
 .sr { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); }
 
 /* 9. Reviews: one large quote with photo */
-.reviews { padding-top: 40px; }
 .rev-slider { display: grid; grid-template-columns: 5fr 7fr; gap: 72px; align-items: center; }
 .rev-photo img { width: 100%; aspect-ratio: 4 / 5; object-fit: cover; }
 .rev-photo img, .rev-quote { transition: opacity .22s ease; }
