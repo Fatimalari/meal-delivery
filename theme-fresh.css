@@ -45,8 +45,9 @@ html.fresh .menu-list button[aria-selected="true"] strong i { color: var(--kcal)
 html.fresh .meal img { border-radius: 10px; }
 html.fresh .meal h3 { color: var(--ink); }
 
-/* Banners: keep photos, match the text colour */
-html.fresh .band { background: #eef0e6; }
+/* Photos with cream backgrounds */
+html.fresh .hero { background-color: var(--paper); background-image: url(assets/hero-cream.jpg); }
+html.fresh .band, html.fresh .band-cta { background: var(--paper); }
 
 /* Why us table */
 html.fresh .cmp .us { background: var(--green); }
