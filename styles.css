@@ -186,6 +186,12 @@ section { padding: 120px 0; }
 .yes { color: #4f8a4b; font-weight: 600; }
 .no { color: #b9b4ac; }
 .cmp .us .yes { color: #b6d9a2; }
+.cmp-detail { font-size: 16px; }
+.cmp-detail th, .cmp-detail td { padding: 22px 20px; }
+.cmp-detail tbody th { width: 36%; }
+.cmp-detail .lab { display: block; font-family: Newsreader, Georgia, serif; font-size: 21px; color: var(--ink); line-height: 1.25; }
+.cmp-detail .det { display: block; font-size: 13px; color: var(--muted); margin-top: 4px; }
+.cmp-detail .yes, .cmp-detail .no { font-size: 18px; }
 .sr { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); }
 
 /* 9. Reviews: one large quote with photo */
