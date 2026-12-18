@@ -1,0 +1,161 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Greenbite: menu selector options</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=Newsreader:opsz,wght@6..72,400;6..72,500&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="styles.css">
+<style>
+  .board-top { padding: 72px 0 8px; }
+  .board-top p { color: var(--muted); font-size: 16px; max-width: 640px; line-height: 1.6; }
+  .group-title { font-size: 13px; letter-spacing: .12em; text-transform: uppercase; color: var(--kcal); margin: 0 0 8px; }
+  .opt { padding: 88px 0; border-top: 1px solid var(--line); }
+  .opt-label { display: flex; align-items: baseline; gap: 14px; margin-bottom: 44px; }
+  .opt-label b { font-size: 12px; font-weight: 600; background: #111; color: #fff; padding: 5px 10px; border-radius: 99px; }
+  .opt-label span { font-size: 14px; color: var(--muted); }
+  .grid3 { display: grid; grid-template-columns: repeat(3, 1fr); gap: 28px; transition: opacity .2s ease, transform .2s ease; }
+  .grid3.switching { opacity: 0; transform: translateY(8px); }
+  [data-menu] { cursor: pointer; font-family: inherit; }
+
+  /* A: underline tabs */
+  .ul-tabs { display: flex; gap: 40px; border-bottom: 1px solid var(--line); margin-bottom: 40px; }
+  .ul-tabs button { background: none; border: 0; padding: 0 0 16px; font-family: Newsreader, Georgia, serif; font-size: 24px; color: #a5a29c; position: relative; transition: color .2s; }
+  .ul-tabs button::after { content: ""; position: absolute; left: 0; right: 0; bottom: -1px; height: 2px; background: #111; transform: scaleX(0); transform-origin: left; transition: transform .3s ease; }
+  .ul-tabs button:hover { color: var(--ink); }
+  .ul-tabs button[aria-selected=true] { color: var(--ink); }
+  .ul-tabs button[aria-selected=true]::after { transform: scaleX(1); }
+  .ul-tabs sup { font-family: Inter, sans-serif; font-size: 11px; color: var(--muted); margin-left: 4px; }
+
+  /* B: picture cards */
+  .pic-tabs { display: grid; grid-template-columns: repeat(3, 1fr); gap: 16px; margin-bottom: 40px; }
+  .pic-tabs button { display: flex; align-items: center; gap: 16px; padding: 12px; background: #fff; border: 1px solid var(--line); border-radius: 8px; text-align: left; transition: border-color .2s, box-shadow .2s, background .2s; }
+  .pic-tabs img { width: 64px; height: 64px; object-fit: cover; border-radius: 6px; }
+  .pic-tabs strong { display: block; font-family: Newsreader, Georgia, serif; font-weight: 400; font-size: 21px; color: var(--ink); }
+  .pic-tabs span { font-size: 12px; color: var(--muted); }
+  .pic-tabs button:hover { border-color: #bdbdbd; }
+  .pic-tabs button[aria-selected=true] { border-color: #111; box-shadow: 0 0 0 1px #111; background: #faf9f7; }
+
+  /* C: side list */
+  .side { display: grid; grid-template-columns: 280px 1fr; gap: 56px; align-items: start; }
+  .side-list { display: grid; border-top: 1px solid var(--line); }
+  .side-list button { background: none; border: 0; border-bottom: 1px solid var(--line); padding: 22px 0; text-align: left; display: grid; gap: 6px; }
+  .side-list strong { font-family: Newsreader, Georgia, serif; font-weight: 400; font-size: 26px; color: #a5a29c; display: flex; justify-content: space-between; align-items: center; transition: color .2s; }
+  .side-list strong i { font-style: normal; font-family: Inter, sans-serif; font-size: 18px; opacity: 0; transform: translateX(-6px); transition: .25s; }
+  .side-list span { font-size: 13px; color: var(--muted); line-height: 1.5; max-height: 0; overflow: hidden; transition: max-height .3s ease; }
+  .side-list button:hover strong, .side-list button[aria-selected=true] strong { color: var(--ink); }
+  .side-list button[aria-selected=true] strong i { opacity: 1; transform: none; }
+  .side-list button[aria-selected=true] span { max-height: 60px; }
+  .side .grid3 { grid-template-columns: repeat(2, 1fr); }
+
+  /* D: big words */
+  .words { display: flex; flex-wrap: wrap; align-items: baseline; gap: 4px 18px; margin-bottom: 44px; font-family: Newsreader, Georgia, serif; font-size: clamp(40px, 4.6vw, 68px); line-height: 1.1; }
+  .words button { background: none; border: 0; padding: 0; font: inherit; color: #d3d0ca; transition: color .25s; }
+  .words button:hover { color: #8c8983; }
+  .words button[aria-selected=true] { color: var(--ink); font-style: italic; }
+  .words .slash { color: #d3d0ca; }
+
+  @media (max-width: 900px) {
+    .grid3, .side, .side .grid3, .pic-tabs { grid-template-columns: 1fr; }
+    .ul-tabs { gap: 22px; } .ul-tabs button { font-size: 19px; }
+    .side-list { position: static; }
+  }
+</style>
+</head>
+<body>
+<div class="wrap board-top">
+  <p class="group-title">Menu selector options</p>
+  <h1>Other ways to choose a menu</h1>
+  <p>Four alternatives to the pill tabs, all working with the real menus. Click any option to try it. Each shows the first 3 meals to keep the page short; on the homepage it would show all 6.</p>
+</div>
+
+<section class="opt"><div class="wrap">
+  <div class="opt-label"><b>Option A</b><span>Underline tabs: large serif names with a line that slides under the selected one. Quiet and editorial.</span></div>
+  <div class="ul-tabs" role="tablist" data-group="a">
+    <button role="tab" data-menu="protein">High protein<sup>6</sup></button>
+    <button role="tab" data-menu="lowcarb">Low carb<sup>6</sup></button>
+    <button role="tab" data-menu="keto">Keto friendly<sup>6</sup></button>
+  </div>
+  <div class="grid3" data-grid="a"></div>
+</div></section>
+
+<section class="opt"><div class="wrap">
+  <div class="opt-label"><b>Option B</b><span>Picture cards: each menu has a small photo and a one-line summary, so people see what they're picking.</span></div>
+  <div class="pic-tabs" role="tablist" data-group="b">
+    <button role="tab" data-menu="protein"><img src="assets/hp-chicken.jpg" alt=""><div><strong>High protein</strong><span>35–46g protein per meal</span></div></button>
+    <button role="tab" data-menu="lowcarb"><img src="assets/lc-poke.jpg" alt=""><div><strong>Low carb</strong><span>Under 30g carbs per meal</span></div></button>
+    <button role="tab" data-menu="keto"><img src="assets/plan-keto.jpg" alt=""><div><strong>Keto friendly</strong><span>Under 10g carbs per meal</span></div></button>
+  </div>
+  <div class="grid3" data-grid="b"></div>
+</div></section>
+
+<section class="opt"><div class="wrap">
+  <div class="opt-label"><b>Option C</b><span>Side list: menus stacked on the left, with a short description that opens on the selected one. Feels like a restaurant menu.</span></div>
+  <div class="side">
+    <div class="side-list" role="tablist" data-group="c">
+      <button role="tab" data-menu="protein"><strong>High protein <i>→</i></strong><span>Protein-forward meals for active days, 35–46g protein each.</span></button>
+      <button role="tab" data-menu="lowcarb"><strong>Low carb <i>→</i></strong><span>Lighter, carb-conscious meals with under 30g carbs.</span></button>
+      <button role="tab" data-menu="keto"><strong>Keto friendly <i>→</i></strong><span>Rich, satisfying meals with under 10g carbs.</span></button>
+    </div>
+    <div class="grid3" data-grid="c"></div>
+  </div>
+</div></section>
+
+<section class="opt"><div class="wrap">
+  <div class="opt-label"><b>Option D</b><span>Big words: the menu names become part of the headline. The selected one turns dark and italic. Bold and playful.</span></div>
+  <div class="words" role="tablist" data-group="d">
+    <button role="tab" data-menu="protein">High protein</button><span class="slash" aria-hidden="true">/</span>
+    <button role="tab" data-menu="lowcarb">Low carb</button><span class="slash" aria-hidden="true">/</span>
+    <button role="tab" data-menu="keto">Keto friendly</button>
+  </div>
+  <div class="grid3" data-grid="d"></div>
+</div></section>
+
+<script>
+const menus = {
+  protein: [
+    ['hp-chicken.jpg', 'Grilled Lemon Chicken', 'Chargrilled chicken breast, roasted courgette, peppers and a lemon herb dressing.', 480, 46, 18],
+    ['meal-2.jpg', 'Steak & Garden Salad', 'Seared beef strips, butter lettuce, cherry tomatoes, toasted seeds and herbs.', 430, 34, 14],
+    ['meal-3.jpg', 'Chicken Caesar Salad', 'Roast chicken, crisp romaine, parmesan, cherry tomatoes and a light Caesar dressing.', 460, 38, 16],
+    ['hp-burrito.jpg', 'Chicken Burrito Bowl', 'Spiced chicken, black beans, brown rice, corn salsa and Greek yoghurt.', 540, 42, 48],
+    ['hp-shrimp.jpg', 'Chilli Garlic Prawn Pasta', 'High protein pasta, king prawns, cherry tomatoes, chilli and parsley.', 520, 39, 52],
+    ['hp-wrap.jpg', 'Chicken Shawarma Wrap', 'Marinated chicken, crunchy slaw and garlic yoghurt in a wholewheat wrap.', 490, 40, 44],
+  ],
+  lowcarb: [
+    ['meal-1.jpg', 'Roasted Veggie Power Plate', 'Seasonal roasted vegetables, chickpeas, avocado and tahini lemon sauce.', 445, 18, 28],
+    ['lc-poke.jpg', 'Salmon Poke Bowl', 'Seared salmon, edamame, egg, corn, cucumber and red cabbage with sesame lime dressing.', 470, 34, 22],
+    ['lc-kale.jpg', 'Kale & Chickpea Crunch', 'Massaged kale, roasted chickpeas, parmesan and a lemon garlic dressing.', 390, 19, 24],
+    ['plan-lowcarb.jpg', 'Green Goddess Bowl', 'Quinoa, sugar snap peas, avocado, roasted peppers and green herb sauce.', 420, 17, 30],
+    ['meal-4.jpg', 'Egg & Avocado Breakfast Bowl', 'Soft-boiled egg, avocado, spinach, radish and seeded crackers.', 390, 21, 16],
+    ['lc-herb.jpg', 'Herb Garden Salad', 'Mixed leaves, carrot, olives, walnuts, feta and red onion with a light vinaigrette.', 340, 12, 20],
+  ],
+  keto: [
+    ['plan-keto.jpg', 'Creamy Salmon Florentine', 'Pan seared salmon in a creamy spinach and sun-dried tomato sauce.', 560, 38, 7],
+    ['k-curry.jpg', 'Coconut Salmon Curry', 'Salmon fillet simmered in coconut milk, ginger and turmeric.', 540, 36, 9],
+    ['k-steak.jpg', 'Steak & Greens Platter', 'Sliced sirloin, sautéed greens, chilli and a garlic butter glaze.', 580, 44, 6],
+    ['k-avocado.jpg', 'Avocado Chilli Bowl', 'Avocado, cucumber, toasted nuts, chilli and a lime olive oil dressing.', 510, 14, 10],
+    ['meal-6.jpg', 'Herb Butter Salmon', 'Pan seared salmon, roasted vegetables and a herb butter sauce.', 520, 36, 8],
+    ['k-nicoise.jpg', 'Avocado & Halloumi Salad', 'Grilled halloumi, avocado, mixed leaves, red onion and pomegranate.', 480, 22, 9],
+  ],
+};
+
+function render(group, key) {
+  document.querySelectorAll(`[data-group=${group}] [data-menu]`).forEach(t => t.setAttribute('aria-selected', t.dataset.menu === key));
+  const grid = document.querySelector(`[data-grid=${group}]`);
+  grid.classList.add('switching');
+  setTimeout(() => {
+    grid.innerHTML = menus[key].slice(0, group === 'c' ? 4 : 3).map(([img, name, desc, kcal, p, c]) => `
+      <article class="meal"><img src="assets/${img}" alt="${name}"><h3>${name}</h3><p>${desc}</p>
+      <div class="macros"><span class="kcal">${kcal} kcal</span> · ${p}g protein · ${c}g carbs</div></article>`).join('');
+    grid.classList.remove('switching');
+  }, grid.children.length ? 200 : 0);
+}
+['a', 'b', 'c', 'd'].forEach(g => {
+  document.querySelectorAll(`[data-group=${g}] [data-menu]`).forEach(t => t.addEventListener('click', () => render(g, t.dataset.menu)));
+  render(g, 'protein');
+});
+</script>
+</body>
+</html>
