@@ -1,0 +1,98 @@
+/* Fresh theme: forest green, lime, cream and orange */
+html.fresh {
+  --ink: #0b3d2e;
+  --muted: #4b6b5e;
+  --line: #e3dfbf;
+  --kcal: #f0612e;
+  --dark: #0b4f3a;
+  --cream: #f4f0c9;
+  --green: #0b4f3a;
+  --green-deep: #073a2b;
+  --lime: #cdee55;
+  --lime-hover: #dcf57c;
+  --paper: #fdf8dc;
+}
+html.fresh body { background: var(--paper); color: var(--ink); }
+html.fresh h1, html.fresh h2, html.fresh h3 { color: var(--green); }
+
+/* Buttons: lime with green text */
+html.fresh .btn { background: var(--lime); color: var(--green); font-weight: 600; }
+html.fresh .btn:hover { background: var(--lime-hover); }
+html.fresh .avatars i { border-color: var(--paper); }
+
+/* Navigation */
+html.fresh .nav { background: rgba(11, 79, 58, .94); border-color: rgba(255, 255, 255, .1); }
+html.fresh .logo svg { color: var(--lime); }
+html.fresh .logo svg path:last-child { stroke: var(--green); }
+html.fresh .nav-cta { background: var(--lime); color: var(--green); font-weight: 600; }
+html.fresh .nav-cta:hover { background: var(--lime-hover); }
+html.fresh .nav-links a { color: #e8f1d8; }
+html.fresh .nav-toggle { background: rgba(255, 255, 255, .1); }
+@media (max-width: 1100px) { html.fresh .nav-links { background: var(--green); } }
+
+/* Hero annotations */
+html.fresh .ann-b .eb { color: var(--kcal); }
+html.fresh .ann-b strong { color: var(--green); }
+
+/* About stats */
+html.fresh .about-stats dd { color: var(--green); }
+
+/* Meals menu list */
+html.fresh .menu-list strong { color: #9db5a8; }
+html.fresh .menu-list button:hover strong, html.fresh .menu-list button[aria-selected="true"] strong { color: var(--green); }
+html.fresh .menu-list button[aria-selected="true"] strong i { color: var(--kcal); }
+@media (max-width: 900px) { html.fresh .menu-list button[aria-selected="true"] { border-bottom-color: var(--green); } }
+html.fresh .meal img { border-radius: 10px; }
+html.fresh .meal h3 { color: var(--ink); }
+
+/* Banners: keep photos, match the text colour */
+html.fresh .band { background: #eef0e6; }
+
+/* Why us table */
+html.fresh .cmp .us { background: var(--green); }
+html.fresh .cmp-detail .lab { color: var(--green); }
+html.fresh .yes { color: #2f8f4e; }
+html.fresh .cmp .us .yes { color: var(--lime); }
+
+/* Pricing: dark green section, like the reference */
+html.fresh .pricing { background: var(--green); }
+html.fresh .pricing h2 { color: var(--paper); }
+html.fresh .pricing .head .small { color: #c4d8c9; }
+html.fresh .price { border-color: rgba(255, 255, 255, .16); background: rgba(255, 255, 255, .04); color: var(--paper); }
+html.fresh .price h3, html.fresh .price .amount { color: var(--paper); }
+html.fresh .price .desc, html.fresh .price ul, html.fresh .price .amount span { color: #c4d8c9; }
+html.fresh .price .desc, html.fresh .price .amount { border-color: rgba(255, 255, 255, .14); }
+html.fresh .price li svg { color: var(--lime); }
+html.fresh .price.dark { background: var(--paper); border-color: var(--paper); color: var(--ink); }
+html.fresh .price.dark h3, html.fresh .price.dark .amount { color: var(--green); }
+html.fresh .price.dark .desc, html.fresh .price.dark ul, html.fresh .price.dark .amount span { color: var(--muted); }
+html.fresh .price.dark .desc, html.fresh .price.dark .amount { border-color: var(--line); }
+html.fresh .price.dark li svg { color: var(--green); }
+html.fresh .price.dark .btn { background: var(--green); color: var(--paper); }
+html.fresh .price.dark .btn:hover { background: var(--green-deep); }
+
+/* Reviews */
+html.fresh .stars { color: var(--kcal); }
+html.fresh .ini { background: var(--green); color: var(--lime); }
+html.fresh .rev-photo img { border-radius: 12px; }
+html.fresh .dots button { background: #d6dcc0; }
+html.fresh .dots button.on { background: var(--green); }
+html.fresh .arrows button { background: transparent; border-color: #cfd6b4; color: var(--green); }
+html.fresh .arrows button:hover { background: var(--green); color: var(--lime); border-color: var(--green); }
+
+/* FAQ */
+html.fresh .help { background: var(--cream); }
+html.fresh .plus::before, html.fresh .plus::after { background: var(--green); }
+
+/* Footer */
+html.fresh .footer { background: var(--green-deep); }
+html.fresh .footer-logo svg { color: var(--lime); }
+html.fresh .footer-logo svg path:last-child { stroke: var(--green-deep); }
+html.fresh .footer .footer-cta { background: var(--lime); color: var(--green); }
+html.fresh .footer .footer-cta:hover { background: var(--lime-hover); }
+html.fresh .footer-brand p { color: #b9cfc2; }
+html.fresh .footer-cols h3 { color: #8fb3a1; }
+html.fresh .footer-cols a:hover { color: var(--lime); }
+html.fresh .footer-bottom { background: #052e22; }
+html.fresh .footer-bottom a, html.fresh .footer-bottom p { color: #8fb3a1; }
+html.fresh .footer-brand h2 { color: var(--paper); }
