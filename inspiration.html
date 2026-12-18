@@ -1,0 +1,247 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Greenbite: section options (Why us, Reviews, FAQ)</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=Newsreader:opsz,wght@6..72,400;6..72,500&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="styles.css">
+<style>
+  .board-top { padding: 72px 0 24px; }
+  .board-top p { color: var(--muted); font-size: 15px; max-width: 640px; line-height: 1.6; }
+  .group-title { font-family: Inter, sans-serif; font-size: 13px; letter-spacing: .12em; text-transform: uppercase; color: var(--kcal); margin: 0 0 8px; }
+  .opt { padding: 96px 0; border-top: 1px solid var(--line); }
+  .opt-label { display: flex; align-items: baseline; gap: 14px; margin-bottom: 48px; }
+  .opt-label b { font-size: 12px; font-weight: 600; background: #111; color: #fff; padding: 5px 10px; border-radius: 99px; letter-spacing: .04em; }
+  .opt-label span { font-size: 13px; color: var(--muted); }
+  .group-head { padding: 96px 0 0; }
+  .group-head h2 { font-size: clamp(36px, 3.6vw, 52px); }
+
+  /* WHY A: icon row */
+  .why-a { display: grid; grid-template-columns: repeat(4, 1fr); gap: 40px; }
+  .why-a .ic { width: 48px; height: 48px; border-radius: 50%; background: var(--cream); display: grid; place-items: center; margin-bottom: 22px; }
+  .why-a h3 { font-family: Inter, sans-serif; font-size: 16px; font-weight: 500; }
+  .why-a p { font-size: 13px; line-height: 1.6; color: var(--muted); margin: 8px 0 0; }
+
+  /* WHY B: comparison table */
+  .cmp { width: 100%; border-collapse: collapse; font-size: 14px; }
+  .cmp th, .cmp td { padding: 18px 20px; border-bottom: 1px solid var(--line); text-align: left; }
+  .cmp thead th { font-family: Newsreader, Georgia, serif; font-weight: 400; font-size: 22px; }
+  .cmp td:first-child { color: var(--muted); width: 32%; }
+  .cmp .us { background: var(--dark); color: #f5f1ea; }
+  .cmp thead .us { border-radius: 6px 6px 0 0; }
+  .cmp tbody tr:last-child .us { border-radius: 0 0 6px 6px; }
+  .yes { color: #4f8a4b; font-weight: 600; } .no { color: #b9b4ac; }
+  .cmp .us .yes { color: #b6d9a2; }
+
+  /* WHY C: stats band with photo */
+  .why-c { display: grid; grid-template-columns: 1fr 1fr; background: var(--dark); color: #f5f1ea; border-radius: 6px; overflow: hidden; }
+  .why-c .ph { position: relative; min-height: 420px; }
+  .why-c .ph img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; }
+  .why-c .in { padding: 56px; display: flex; flex-direction: column; justify-content: center; }
+  .why-c .in > p { color: #bdb6ac; font-size: 14px; line-height: 1.6; max-width: 420px; margin: 14px 0 40px; }
+  .stats { display: grid; grid-template-columns: 1fr 1fr; gap: 32px 24px; }
+  .stats strong { display: block; font-family: Newsreader, Georgia, serif; font-weight: 400; font-size: 48px; line-height: 1; }
+  .stats span { font-size: 13px; color: #bdb6ac; }
+
+  /* REVIEWS B: one large quote + photo */
+  .rev-b { display: grid; grid-template-columns: 5fr 7fr; gap: 72px; align-items: center; }
+  .rev-b img { width: 100%; aspect-ratio: 4/5; object-fit: cover; }
+  .rev-b blockquote { margin: 0 0 32px; font-family: Newsreader, Georgia, serif; font-size: clamp(28px, 2.6vw, 38px); line-height: 1.25; }
+  .who { display: flex; align-items: center; gap: 14px; font-size: 14px; }
+  .who em { display: block; font-style: normal; font-size: 12px; color: var(--muted); }
+  .dots { display: flex; gap: 8px; margin-top: 40px; align-items: center; }
+  .dots i { width: 8px; height: 8px; border-radius: 50%; background: #d6d2cb; }
+  .dots i.on { width: 26px; border-radius: 4px; background: #111; }
+  .arrows { margin-left: auto; display: flex; gap: 10px; }
+  .arrows span { width: 44px; height: 44px; border: 1px solid var(--line); border-radius: 50%; display: grid; place-items: center; font-size: 16px; }
+
+  /* REVIEWS C: rating summary + masonry with meal photos */
+  .rev-c { display: grid; grid-template-columns: 300px 1fr; gap: 56px; align-items: start; }
+  .score strong { font-family: Newsreader, Georgia, serif; font-weight: 400; font-size: 88px; line-height: 1; display: block; }
+  .score .stars { margin: 10px 0 8px; }
+  .score p { font-size: 13px; color: var(--muted); margin: 0 0 26px; }
+  .bars { display: grid; gap: 8px; font-size: 12px; color: var(--muted); }
+  .bars div { display: grid; grid-template-columns: 14px 1fr 34px; gap: 10px; align-items: center; }
+  .bars b { height: 6px; border-radius: 3px; background: #ece9e3; position: relative; overflow: hidden; }
+  .bars b::after { content: ""; position: absolute; inset: 0; width: var(--w); background: #e0a43a; }
+  .masonry { columns: 2; column-gap: 20px; }
+  .mcard { break-inside: avoid; margin: 0 0 20px; border: 1px solid var(--line); border-radius: 6px; overflow: hidden; }
+  .mcard img { width: 100%; aspect-ratio: 16/9; object-fit: cover; }
+  .mcard .b { padding: 22px; }
+  .mcard p { margin: 10px 0 16px; font-size: 14px; line-height: 1.6; }
+  .mcard .tagm { display: inline-block; font-size: 11px; color: var(--kcal); background: #fbefe9; padding: 4px 8px; border-radius: 99px; }
+  .mcard .who { margin-top: 14px; }
+
+  /* FAQ B: two columns + help card */
+  .faq-b { display: grid; grid-template-columns: 4fr 7fr; gap: 80px; align-items: start; }
+  .help { margin-top: 36px; background: var(--cream); border-radius: 6px; padding: 26px; }
+  .help h3 { font-size: 22px; }
+  .help p { font-size: 13px; color: var(--muted); line-height: 1.6; margin: 8px 0 18px; }
+  .faq-b .faq-list { max-width: none; margin: 0; }
+
+  /* FAQ C: tabs + card grid */
+  .tabs { display: flex; gap: 8px; justify-content: center; margin-bottom: 40px; flex-wrap: wrap; }
+  .tabs span { font-size: 13px; padding: 9px 16px; border-radius: 99px; border: 1px solid var(--line); }
+  .tabs span.on { background: #111; color: #fff; border-color: #111; }
+  .qgrid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 20px; }
+  .qcard { border: 1px dashed #bdbdbd; padding: 26px 24px; }
+  .qcard .n { font-family: Newsreader, Georgia, serif; font-size: 15px; color: var(--kcal); }
+  .qcard h3 { font-family: Inter, sans-serif; font-size: 16px; font-weight: 500; margin: 14px 0 10px; }
+  .qcard p { font-size: 13px; line-height: 1.6; color: var(--muted); margin: 0; }
+
+  @media (max-width: 900px) {
+    .why-a, .why-c, .rev-b, .rev-c, .faq-b, .qgrid { grid-template-columns: 1fr; }
+    .masonry { columns: 1; }
+    .cmp { font-size: 12px; } .cmp th, .cmp td { padding: 12px 8px; }
+  }
+</style>
+</head>
+<body>
+<div class="wrap board-top">
+  <p class="group-title">Inspiration board</p>
+  <h1>Section options for Why us, Reviews and FAQ</h1>
+  <p>Each section has three layout options, built in the same fonts and colours as the homepage. Pick one per section, or mix parts of them. Option A for Reviews and FAQ is what's on the homepage right now.</p>
+</div>
+
+<!-- WHY US -->
+<div class="wrap group-head"><p class="group-title">01 · Why us</p><h2>Why choose Greenbite</h2></div>
+
+<section class="opt"><div class="wrap">
+  <div class="opt-label"><b>Option A</b><span>Icon row: four short reasons. Light and quick to scan.</span></div>
+  <div class="why-a">
+    <div><div class="ic"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="#111" stroke-width="1.5"><path d="M4 13c0-4 3.5-7 8-7s8 3 8 7H4zM3 16h18M12 4v2"/></svg></div><h3>Chef-cooked daily</h3><p>Every meal is cooked fresh in our kitchen the night before delivery. Never frozen.</p></div>
+    <div><div class="ic"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="#111" stroke-width="1.5"><path d="M5 4h14v16H5zM9 9h6M9 13h6M9 17h3"/></svg></div><h3>Macros on every label</h3><p>Calories, protein, carbs and fat printed on each container, so tracking takes seconds.</p></div>
+    <div><div class="ic"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="#111" stroke-width="1.5"><path d="M12 3a9 9 0 100 18 9 9 0 000-18zM12 7v5l3 2"/></svg></div><h3>Ready in 3 minutes</h3><p>Heat in the microwave or oven and eat. No prep, no shopping, no washing up.</p></div>
+    <div><div class="ic"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="#111" stroke-width="1.5"><path d="M4 12a8 8 0 0113.7-5.7M20 12a8 8 0 01-13.7 5.7M17 3v4h-4M7 21v-4h4"/></svg></div><h3>Pause any time</h3><p>Skip a week, switch plans or cancel from your account. No contracts, no fees.</p></div>
+  </div>
+</div></section>
+
+<section class="opt"><div class="wrap">
+  <div class="opt-label"><b>Option B</b><span>Comparison table: shows the value against cooking yourself or ordering takeaway.</span></div>
+  <div style="overflow-x:auto"><table class="cmp">
+    <thead><tr><th></th><th class="us">Greenbite</th><th>Cooking yourself</th><th>Takeaway</th></tr></thead>
+    <tbody>
+      <tr><td>Time spent per week</td><td class="us">0 hours</td><td>5–7 hours</td><td>2–3 hours</td></tr>
+      <tr><td>Macros counted for you</td><td class="us"><span class="yes">✓</span></td><td><span class="no">—</span></td><td><span class="no">—</span></td></tr>
+      <tr><td>Built around your allergies</td><td class="us"><span class="yes">✓</span></td><td><span class="yes">✓</span></td><td><span class="no">—</span></td></tr>
+      <tr><td>Fresh, never frozen</td><td class="us"><span class="yes">✓</span></td><td><span class="yes">✓</span></td><td><span class="yes">✓</span></td></tr>
+      <tr><td>Cost per meal</td><td class="us">From $8.90</td><td>$6–10</td><td>$15–25</td></tr>
+    </tbody>
+  </table></div>
+</div></section>
+
+<section class="opt"><div class="wrap">
+  <div class="opt-label"><b>Option C</b><span>Dark band with numbers and a photo: adds contrast and breaks up the white page.</span></div>
+  <div class="why-c">
+    <div class="ph"><img src="assets/about.jpg" alt=""></div>
+    <div class="in">
+      <h2>Healthy eating, without the effort</h2>
+      <p>We plan, cook and deliver, so you can spend your evenings on anything but the kitchen.</p>
+      <div class="stats">
+        <div><strong>40+</strong><span>Rotating recipes each month</span></div>
+        <div><strong>3 min</strong><span>From fridge to table</span></div>
+        <div><strong>6–10am</strong><span>Morning delivery window</span></div>
+        <div><strong>4.9★</strong><span>Average meal rating</span></div>
+      </div>
+    </div>
+  </div>
+</div></section>
+
+<!-- REVIEWS -->
+<div class="wrap group-head"><p class="group-title">02 · Reviews</p><h2>Meals people actually look forward to</h2></div>
+
+<section class="opt"><div class="wrap">
+  <div class="opt-label"><b>Option A</b><span>Three quote cards (on the homepage now): simple, balanced, and works well on mobile.</span></div>
+  <div class="review-grid" id="rev-a"></div>
+</div></section>
+
+<section class="opt"><div class="wrap">
+  <div class="opt-label"><b>Option B</b><span>One big quote with a photo and a slider: feels editorial and premium.</span></div>
+  <div class="rev-b">
+    <img src="assets/fresh.jpg" alt="">
+    <div>
+      <div class="stars" style="margin-bottom:22px">★★★★★</div>
+      <blockquote>“Hitting my macros used to take an hour of prep every Sunday. Now it takes zero, and the food is genuinely good.”</blockquote>
+      <div class="who"><span class="ini">DB</span><span><strong>Daniel Brooks</strong><em>Low carb plan · 8 months</em></span></div>
+      <div class="dots"><i class="on"></i><i></i><i></i><i></i><div class="arrows"><span>←</span><span>→</span></div></div>
+    </div>
+  </div>
+</div></section>
+
+<section class="opt"><div class="wrap">
+  <div class="opt-label"><b>Option C</b><span>Rating summary with review cards that show the meal: builds trust and sells the food at the same time.</span></div>
+  <div class="rev-c">
+    <div class="score">
+      <strong>4.9</strong>
+      <div class="stars">★★★★★</div>
+      <p>From 1,200+ reviews</p>
+      <div class="bars">
+        <div>5<b style="--w:88%"></b>88%</div>
+        <div>4<b style="--w:9%"></b>9%</div>
+        <div>3<b style="--w:2%"></b>2%</div>
+        <div>2<b style="--w:1%"></b>1%</div>
+        <div>1<b style="--w:0%"></b>0%</div>
+      </div>
+    </div>
+    <div class="masonry">
+      <figure class="mcard"><img src="assets/meal-3.jpg" alt=""><div class="b"><span class="tagm">Chicken Caesar Salad</span><p>“I stopped skipping lunch. Better than what I order out, and I know exactly what I am eating.”</p><div class="who"><span class="ini">SM</span><span><strong>Sara Malik</strong><em>High protein plan</em></span></div></div></figure>
+      <figure class="mcard"><div class="b"><span class="tagm">Seared Salmon Plate</span><p>“As someone on keto, finding food that is not boring was hard. The salmon plate is on repeat for me.”</p><div class="who"><span class="ini">AH</span><span><strong>Amira Hassan</strong><em>Keto plan</em></span></div></div></figure>
+      <figure class="mcard"><div class="b"><span class="tagm">Delivery</span><p>“Always on my doorstep before 8. The labels make it easy to log everything in my app.”</p><div class="who"><span class="ini">JR</span><span><strong>James Reed</strong><em>Low carb plan</em></span></div></div></figure>
+      <figure class="mcard"><img src="assets/meal-1.jpg" alt=""><div class="b"><span class="tagm">Roasted Veggie Power Plate</span><p>“Huge portions, real flavour. My partner keeps stealing them.”</p><div class="who"><span class="ini">LK</span><span><strong>Lina Khoury</strong><em>High protein plan</em></span></div></div></figure>
+    </div>
+  </div>
+</div></section>
+
+<!-- FAQ -->
+<div class="wrap group-head"><p class="group-title">03 · FAQ</p><h2>A few quick answers</h2></div>
+
+<section class="opt"><div class="wrap">
+  <div class="opt-label"><b>Option A</b><span>Centred accordion (on the homepage now): clean and matches your design's centred title.</span></div>
+  <div class="faq-list" id="faq-a"></div>
+</div></section>
+
+<section class="opt"><div class="wrap">
+  <div class="opt-label"><b>Option B</b><span>Title on the left, questions on the right, and a help card. Uses the width better and gives people a next step.</span></div>
+  <div class="faq-b">
+    <div>
+      <h2>A few quick answers</h2>
+      <p class="small">Quick answers on delivery, storage, and meal plans</p>
+      <div class="help"><h3>Still have a question?</h3><p>Our team replies within a few hours, every day from 8am to 8pm.</p><a class="btn btn-sm" href="#">Chat with us</a></div>
+    </div>
+    <div class="faq-list" id="faq-b"></div>
+  </div>
+</div></section>
+
+<section class="opt"><div class="wrap">
+  <div class="opt-label"><b>Option C</b><span>Category tabs with answer cards: every answer is visible, with no clicking. Reuses the dashed boxes from "Made fresh".</span></div>
+  <div class="tabs"><span class="on">All</span><span>Delivery</span><span>Meals &amp; allergies</span><span>Subscription</span></div>
+  <div class="qgrid" id="faq-c"></div>
+</div></section>
+
+<script>
+const star = '<svg viewBox="0 0 20 20" width="14" height="14" aria-hidden="true"><path d="M10 1.8l2.5 5.2 5.7.7-4.2 3.9 1.1 5.6L10 14.4l-5.1 2.8 1.1-5.6L1.8 7.7l5.7-.7z" fill="currentColor"/></svg>';
+document.querySelectorAll('.stars').forEach(s => { if (s.textContent.trim() === '★★★★★') s.innerHTML = star.repeat(5); });
+const reviews = [
+  ['I stopped skipping lunch. The chicken bowl is honestly better than what I order out, and I know exactly what I am eating.', 'Sara Malik', 'High protein plan', 'SM'],
+  ['Hitting my macros used to take an hour of prep every Sunday. Now it takes zero. Delivery is always there before I leave for work.', 'Daniel Brooks', 'Low carb plan', 'DB'],
+  ['As someone on keto, finding food that is not boring was hard. The salmon plate is on repeat for me.', 'Amira Hassan', 'Keto plan', 'AH'],
+];
+document.getElementById('rev-a').innerHTML = reviews.map(([q, n, p, i]) => `<figure class="review"><div class="stars">${star.repeat(5)}</div><blockquote>“${q}”</blockquote><figcaption><span class="ini">${i}</span><span><strong>${n}</strong><em>${p}</em></span></figcaption></figure>`).join('');
+const faqs = [
+  ['How does delivery work?', 'We deliver every morning between 6am and 10am in insulated packaging. Choose your delivery days when you subscribe and change them any time.', 'Delivery'],
+  ['How long do the meals stay fresh?', 'Up to 4 days in the fridge. Each container shows a use-by date and the heating steps.', 'Meals & allergies'],
+  ['Can I tell you about my allergies?', 'Yes. Add them when you sign up and we only send meals that are safe for you. Allergens are on every label.', 'Meals & allergies'],
+  ['Can I pause or skip a week?', 'Yes. Pause or skip from your account up to 48 hours before your next delivery, with no fees.', 'Subscription'],
+  ['Can I switch plans later?', 'Of course. Move between high protein, low carb and keto whenever your goals change.', 'Subscription'],
+  ['Is the packaging recyclable?', 'Our foil trays, paper bags and wooden cutlery can all be recycled or composted.', 'Delivery'],
+];
+const acc = (list) => list.map(([q, a], i) => `<details class="qa"${i === 0 ? ' open' : ''}><summary>${q}<span class="plus" aria-hidden="true"></span></summary><p>${a}</p></details>`).join('');
+document.getElementById('faq-a').innerHTML = acc(faqs.slice(0, 5));
+document.getElementById('faq-b').innerHTML = acc(faqs.slice(0, 5));
+document.getElementById('faq-c').innerHTML = faqs.map(([q, a, c], i) => `<div class="qcard"><span class="n">0${i + 1} · ${c}</span><h3>${q}</h3><p>${a}</p></div>`).join('');
+</script>
+</body>
+</html>
