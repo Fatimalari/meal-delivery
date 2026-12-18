@@ -1,0 +1,392 @@
+<!DOCTYPE html>
+<html lang="en" class="accent">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Preview: green accent · Greenbite: High protein and low carb meals, delivered weekly</title>
+<meta name="description" content="Fresh high protein and low carb meals, cooked for your diet plan and delivered weekly.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=Newsreader:opsz,wght@6..72,400;6..72,500&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="styles.css">
+<link rel="stylesheet" href="annotations.css">
+<link rel="stylesheet" href="theme-accent.css">
+</head>
+<body>
+
+<!-- Navigation -->
+<header class="nav-wrap">
+  <nav class="nav" aria-label="Main">
+    <a class="logo" href="#" aria-label="Greenbite home">
+      <svg width="26" height="26" viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M4 20c0-9 6-15 16-16 0 10-6 16-16 16z" fill="currentColor"/><path d="M4 20l8-8" stroke="#2b2826" stroke-width="1.6" stroke-linecap="round"/></svg>
+      <span>Greenbite</span>
+    </a>
+    <ul class="nav-links" id="nav-links">
+      <li><a href="#menu">Menus</a></li>
+      <li><a href="#why">Why Greenbite</a></li>
+      <li><a href="#pricing">Pricing</a></li>
+      <li><a href="#reviews">Reviews</a></li>
+      <li><a href="#faq">FAQ</a></li>
+    </ul>
+    <div class="nav-actions">
+      <a class="nav-cta" href="#pricing"><span class="cta-long">Book your diet plan now</span><span class="cta-short">Book now</span></a>
+      <button class="nav-toggle" type="button" aria-label="Open menu" aria-expanded="false" aria-controls="nav-links"><span></span><span></span></button>
+    </div>
+  </nav>
+</header>
+
+<!-- 1. Hero -->
+<section class="hero">
+  <div class="ann ann-b" aria-hidden="true">
+    <div class="pt pt-salmon"><div class="card"><span class="eb">High protein</span><strong>Grilled salmon with rice</strong><span class="chips"><span>520 kcal</span><span>36g protein</span><span>42g carbs</span></span></div></div>
+    <div class="pt pt-noodles"><div class="card"><span class="eb">Balanced</span><strong>Shrimp noodles with olives</strong><span class="chips"><span>480 kcal</span><span>32g protein</span><span>38g carbs</span></span></div></div>
+  </div>
+  <div class="wrap hero-grid">
+    <div class="hero-copy">
+      <p class="eyebrow">Weekly meal plans, delivered</p>
+      <h1>Fresh high protein and low carb meals, delivered weekly.</h1>
+      <p class="lead">Choose a diet plan, tell us your allergies, and we cook and deliver your meals for the week. You just heat and eat.</p>
+      <a class="btn" href="#pricing">Book your dietary plans</a>
+      <div class="social-proof">
+        <span class="avatars"><i></i><i></i><i></i><i></i></span>
+        <span>150+ people already subscribed</span>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- 2. About -->
+<section class="about" id="about">
+  <div class="wrap about-grid">
+    <img class="about-img" src="assets/about.jpg" alt="Meals in foil containers with juices and wooden cutlery">
+    <div class="about-copy">
+      <p class="statement">Fresh high protein and low carb meals, delivered weekly. Cooked by chefs, planned around your goals, and ready in minutes when you get home.</p>
+      <p class="small">Choose a diet plan, tell us your allergies, and we cook and deliver your meals for the week. Every container is labelled with its calories and macros, so you always know what you're eating. You just heat and eat.</p>
+      <a class="btn" href="#why">Read more about us</a>
+      <dl class="about-stats">
+        <div><dt>Meals delivered</dt><dd>25k+</dd></div>
+        <div><dt>Rotating recipes</dt><dd>40+</dd></div>
+        <div><dt>Average rating</dt><dd>4.9<span>/5</span></dd></div>
+      </dl>
+    </div>
+  </div>
+</section>
+
+<!-- 3. Meals -->
+<section class="meals" id="menu">
+  <div class="wrap">
+    <div class="head">
+      <h2>A glimpse into yummiest diet friendly meals</h2>
+      <p class="small">Every meal shows its calories, protein, carbs and fat, so you always know what you're eating.</p>
+    </div>
+    <div class="menu-layout">
+      <div class="menu-list" role="tablist" aria-label="Menus" aria-orientation="vertical" id="menu-list"></div>
+      <div class="meal-grid" id="meal-grid" role="tabpanel"></div>
+    </div>
+  </div>
+</section>
+
+<!-- 4. Subscribe banner -->
+<section class="band">
+  <img class="band-img" src="assets/subscribe.jpg" alt="Meal containers and juices in a paper bag">
+  <div class="wrap band-copy">
+    <h2>Subscribe today and get 10% off on your first subscription</h2>
+    <p class="small">Every meal shows its calories, protein, carbs and fat, so you always know what you're eating.</p>
+    <a class="btn" href="#pricing">Subscribe now</a>
+  </div>
+</section>
+
+<!-- 5. Why us -->
+<section class="why" id="why">
+  <div class="wrap">
+    <div class="head">
+      <h2>Why choose Greenbite</h2>
+      <p class="small">See how a weekly plan compares with cooking everything yourself or ordering takeaway.</p>
+      <a class="btn head-cta" href="#pricing">See our plans</a>
+    </div>
+    <div class="cmp-wrap">
+      <table class="cmp cmp-detail">
+        <thead><tr><th scope="col"><span class="sr">Feature</span></th><th scope="col" class="us">Greenbite</th><th scope="col">Cooking yourself</th><th scope="col">Takeaway</th></tr></thead>
+        <tbody>
+          <tr><th scope="row"><span class="lab">Time spent per week</span><span class="det">Planning, shopping, cooking and washing up</span></th><td class="us">0 hours</td><td>5–7 hours</td><td>2–3 hours</td></tr>
+          <tr><th scope="row"><span class="lab">Macros counted for you</span><span class="det">Calories, protein, carbs and fat on every label</span></th><td class="us"><span class="yes" aria-label="Yes">✓</span></td><td><span class="no" aria-label="No">—</span></td><td><span class="no" aria-label="No">—</span></td></tr>
+          <tr><th scope="row"><span class="lab">Built around your allergies</span><span class="det">Only meals that are safe for you</span></th><td class="us"><span class="yes" aria-label="Yes">✓</span></td><td><span class="yes" aria-label="Yes">✓</span></td><td><span class="no" aria-label="No">—</span></td></tr>
+          <tr><th scope="row"><span class="lab">Fresh, never frozen</span><span class="det">Cooked the night before delivery</span></th><td class="us"><span class="yes" aria-label="Yes">✓</span></td><td><span class="yes" aria-label="Yes">✓</span></td><td><span class="yes" aria-label="Yes">✓</span></td></tr>
+          <tr><th scope="row"><span class="lab">Cost per meal</span><span class="det">Based on a 10-meal weekly plan</span></th><td class="us">From $8.90</td><td>$6–10</td><td>$15–25</td></tr>
+        </tbody>
+      </table>
+    </div>
+  </div>
+</section>
+
+<!-- 6. Pricing -->
+<section class="pricing" id="pricing">
+  <div class="wrap">
+    <div class="head center">
+      <h2>A weekly plan that works around you.</h2>
+      <p class="small">Choose a simple starting point and adjust your meals as your routine changes.<br>No complicated rules, just convenient food you can look forward to.</p>
+    </div>
+    <div class="price-grid" id="price-grid"></div>
+  </div>
+</section>
+
+<!-- 7. Reviews -->
+<section class="reviews" id="reviews">
+  <div class="wrap">
+    <div class="head">
+      <h2>Meals people actually look forward to</h2>
+      <p class="small">Every meal shows its calories, protein, carbs and fat, so you always know what you're eating.</p>
+    </div>
+    <div class="rev-slider" aria-roledescription="carousel" aria-label="Customer reviews">
+      <div class="rev-photo"><img id="rev-img" src="assets/plan-lowcarb.jpg" alt=""></div>
+      <div class="rev-body">
+        <div class="stars" aria-label="5 out of 5"></div>
+        <div class="rev-quote" aria-live="polite">
+          <blockquote id="rev-q"></blockquote>
+          <div class="who"><span class="ini" id="rev-ini"></span><span><strong id="rev-n"></strong><em id="rev-p"></em></span></div>
+        </div>
+        <div class="rev-nav">
+          <div class="dots" id="rev-dots"></div>
+          <div class="arrows">
+            <button type="button" id="rev-prev" aria-label="Previous review">←</button>
+            <button type="button" id="rev-next" aria-label="Next review">→</button>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- 8. FAQ -->
+<section class="faq" id="faq">
+  <div class="wrap faq-b">
+    <div>
+      <h2>A few quick answers</h2>
+      <p class="small">Quick answers on delivery, storage, and meal plans</p>
+      <div class="help">
+        <h3>Still have a question?</h3>
+        <p>Our team replies within a few hours, every day from 8am to 8pm.</p>
+        <a class="btn btn-sm" href="#">Chat with us</a>
+      </div>
+    </div>
+    <div class="faq-list" id="faq-list"></div>
+  </div>
+</section>
+
+<!-- 9. Final CTA -->
+<section class="band band-cta">
+  <img class="band-img" src="assets/cta.jpg" alt="A row of meal containers with wooden forks">
+  <div class="wrap band-copy">
+    <h2><span class="line">Ready to simplify your life</span> <span class="line">with Greenbite?</span></h2>
+    <p class="small">Subscribe today and get 10% off on your first subscription</p>
+    <a class="btn" href="#pricing">Subscribe now</a>
+    <div class="social-proof">
+      <span class="avatars"><i></i><i></i><i></i><i></i></span>
+      <span>150+ people already subscribed</span>
+    </div>
+  </div>
+</section>
+
+<!-- Footer -->
+<footer class="footer">
+  <div class="wrap">
+    <div class="footer-top">
+      <div class="footer-brand">
+        <a class="logo footer-logo" href="#" aria-label="Greenbite home">
+          <svg width="34" height="34" viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M4 20c0-9 6-15 16-16 0 10-6 16-16 16z" fill="currentColor"/><path d="M4 20l8-8" stroke="#1f1d1b" stroke-width="1.6" stroke-linecap="round"/></svg>
+          <span>Greenbite</span>
+        </a>
+        <h2>Healthy eating<br>you can count on.</h2>
+        <p>Chef-cooked meals planned around your goals, delivered fresh every morning. No shopping, no prep, no guesswork.</p>
+        <a class="footer-cta" href="#pricing">Book your diet plan now</a>
+      </div>
+      <nav class="footer-cols" aria-label="Footer">
+        <div>
+          <h3>Menus</h3>
+          <ul>
+            <li><a href="#menu" data-menu-link="protein">High protein</a></li>
+            <li><a href="#menu" data-menu-link="lowcarb">Low carb</a></li>
+            <li><a href="#menu" data-menu-link="keto">Keto friendly</a></li>
+            <li><a href="#menu" data-menu-link="vegan">Vegan</a></li>
+          </ul>
+        </div>
+        <div>
+          <h3>Company</h3>
+          <ul>
+            <li><a href="#about">About</a></li>
+            <li><a href="#why">Why Greenbite</a></li>
+            <li><a href="#pricing">Pricing</a></li>
+            <li><a href="#faq">FAQs</a></li>
+          </ul>
+        </div>
+      </nav>
+    </div>
+  </div>
+  <div class="footer-bottom">
+    <div class="wrap footer-bottom-in">
+      <ul>
+        <li><a href="#">Terms of Service</a></li>
+        <li><a href="#">Privacy Policy</a></li>
+        <li><a href="#">Cookie Preferences</a></li>
+      </ul>
+      <p>Copyright © <span id="year">2026</span> Greenbite. All rights reserved.</p>
+    </div>
+  </div>
+</footer>
+
+<script>
+const dishes = {
+  'hp-chicken':  ['Grilled Lemon Chicken', 'Chargrilled chicken breast, roasted courgette, peppers and a lemon herb dressing.', 480, 46, 18],
+  'meal-2':      ['Steak & Garden Salad', 'Seared beef strips, butter lettuce, cherry tomatoes, toasted seeds and herbs.', 430, 34, 14],
+  'meal-3':      ['Chicken Caesar Salad', 'Roast chicken, crisp romaine, parmesan, cherry tomatoes and a light Caesar dressing.', 460, 38, 16],
+  'hp-burrito':  ['Chicken Burrito Bowl', 'Spiced chicken, black beans, brown rice, corn salsa and Greek yoghurt.', 540, 42, 48],
+  'hp-shrimp':   ['Chilli Garlic Prawn Pasta', 'High protein pasta, king prawns, cherry tomatoes, chilli and parsley.', 520, 39, 52],
+  'hp-wrap':     ['Chicken Shawarma Wrap', 'Marinated chicken, crunchy slaw and garlic yoghurt in a wholewheat wrap.', 490, 40, 44],
+  'meal-1':      ['Roasted Veggie Power Plate', 'Seasonal roasted vegetables, chickpeas, avocado and tahini lemon sauce.', 445, 18, 28],
+  'lc-poke':     ['Salmon Poke Bowl', 'Seared salmon, edamame, egg, corn, cucumber and red cabbage with sesame lime dressing.', 470, 34, 22],
+  'lc-kale':     ['Kale & Chickpea Crunch', 'Massaged kale, roasted chickpeas, parmesan and a lemon garlic dressing.', 390, 19, 24],
+  'plan-lowcarb':['Green Goddess Bowl', 'Quinoa, sugar snap peas, avocado, roasted peppers and green herb sauce.', 420, 17, 30],
+  'meal-4':      ['Egg & Avocado Breakfast Bowl', 'Soft-boiled egg, avocado, spinach, radish and seeded crackers.', 390, 21, 16],
+  'lc-herb':     ['Herb Garden Salad', 'Mixed leaves, carrot, olives, walnuts, feta and red onion with a light vinaigrette.', 340, 12, 20],
+  'plan-keto':   ['Creamy Salmon Florentine', 'Pan seared salmon in a creamy spinach and sun-dried tomato sauce.', 560, 38, 7],
+  'k-curry':     ['Coconut Salmon Curry', 'Salmon fillet simmered in coconut milk, ginger and turmeric.', 540, 36, 9],
+  'k-steak':     ['Steak & Greens Platter', 'Sliced sirloin, sautéed greens, chilli and a garlic butter glaze.', 580, 44, 6],
+  'k-avocado':   ['Avocado Chilli Bowl', 'Avocado, cucumber, toasted nuts, chilli and a lime olive oil dressing.', 510, 14, 10],
+  'meal-6':      ['Herb Butter Salmon', 'Pan seared salmon, roasted vegetables and a herb butter sauce.', 520, 36, 8],
+  'k-nicoise':   ['Avocado & Halloumi Salad', 'Grilled halloumi, avocado, mixed leaves, red onion and pomegranate.', 480, 22, 9],
+  'veg-paneer':  ['Paneer Tikka Skillet', 'Charred paneer, peppers and tomatoes in a smoky tikka spice with fresh basil.', 500, 28, 18],
+  'meal-5':      ['Spicy Tomato Penne', 'Whole wheat penne, slow-cooked tomato sauce, basil and parmesan.', 520, 22, 64],
+  'v-chickpea':  ['Mediterranean Chickpea Bowl', 'Chickpeas, cucumber, tomatoes, olives, herbs and toasted pita.', 470, 17, 52],
+  'v-jar':       ['Tofu Quinoa Jar Salad', 'Layers of quinoa, tomatoes, red cabbage, avocado and marinated tofu.', 430, 21, 40],
+  'v-rainbow':   ['Rainbow Build-Your-Own Bowl', 'Pick your base, beans, greens and toppings from a dozen fresh vegetables.', 410, 16, 46],
+};
+const menus = [
+  ['protein',    'High protein',    '35–46g protein in every meal, for active days and muscle recovery.', ['hp-chicken', 'meal-2', 'meal-3', 'hp-burrito', 'hp-shrimp', 'hp-wrap']],
+  ['lowcarb',    'Low carb',        'Lighter, carb-conscious meals with under 30g carbs each.', ['meal-1', 'lc-poke', 'lc-kale', 'plan-lowcarb', 'meal-4', 'lc-herb']],
+  ['keto',       'Keto friendly',   'Rich, satisfying meals with under 10g carbs each.', ['plan-keto', 'k-curry', 'k-steak', 'k-avocado', 'meal-6', 'k-nicoise']],
+  ['vegetarian', 'Vegetarian',      'Meat-free meals with eggs, dairy, beans and plenty of vegetables.', ['veg-paneer', 'k-nicoise', 'meal-4', 'lc-kale', 'meal-5', 'lc-herb']],
+  ['vegan',      'Vegan',           '100% plant-based, with no meat, dairy or eggs.', ['meal-1', 'v-chickpea', 'plan-lowcarb', 'v-jar', 'k-avocado', 'v-rainbow']],
+  ['glutenfree', 'Gluten free',     'Made without wheat, barley or rye. Great for coeliac-friendly diets.', ['hp-chicken', 'meal-2', 'plan-keto', 'k-curry', 'hp-burrito', 'meal-6']],
+  ['calorie',    'Calorie smart',   'Every meal under 450 kcal, for steady and sustainable weight loss.', ['lc-herb', 'lc-kale', 'meal-4', 'plan-lowcarb', 'meal-2', 'meal-1']],
+];
+Object.keys(dishes).forEach(k => { const i = new Image(); i.src = `assets/${k}.jpg`; });
+const grid = document.getElementById('meal-grid');
+const list = document.getElementById('menu-list');
+list.innerHTML = menus.map(([key, name, desc, items]) => `
+  <button type="button" role="tab" id="tab-${key}" aria-controls="meal-grid" data-menu="${key}">
+    <strong>${name}<i aria-hidden="true">→</i></strong>
+    <span class="menu-desc">${desc}</span>
+  </button>`).join('');
+const tabs = [...list.querySelectorAll('[role=tab]')];
+function showMenu(key, focus) {
+  tabs.forEach(t => {
+    const on = t.dataset.menu === key;
+    t.setAttribute('aria-selected', on);
+    t.tabIndex = on ? 0 : -1;
+    if (on) {
+      grid.setAttribute('aria-labelledby', t.id);
+      if (focus) t.focus();
+      if (matchMedia('(max-width: 900px)').matches) t.scrollIntoView({ block: 'nearest', inline: 'center', behavior: 'smooth' });
+    }
+  });
+  const items = menus.find(m => m[0] === key)[3];
+  grid.classList.add('switching');
+  setTimeout(() => {
+    grid.innerHTML = items.map(id => {
+      const [name, desc, kcal, p, c] = dishes[id];
+      return `
+      <article class="meal">
+        <img src="assets/${id}.jpg" alt="${name}">
+        <h3>${name}</h3>
+        <p>${desc}</p>
+        <div class="macros"><span class="kcal">${kcal} kcal</span> · ${p}g protein · ${c}g carbs</div>
+      </article>`;
+    }).join('');
+    grid.classList.remove('switching');
+  }, grid.children.length ? 200 : 0);
+}
+tabs.forEach((t, i) => {
+  t.addEventListener('click', () => showMenu(t.dataset.menu));
+  t.addEventListener('keydown', e => {
+    const d = ['ArrowDown', 'ArrowRight'].includes(e.key) ? 1 : ['ArrowUp', 'ArrowLeft'].includes(e.key) ? -1 : 0;
+    if (d) { e.preventDefault(); showMenu(tabs[(i + d + tabs.length) % tabs.length].dataset.menu, true); }
+  });
+});
+showMenu('protein');
+
+const plans = [
+  ['High protein meals', 'Protein-forward meals for active days and satisfying lunches or dinners.', 69, ['6 meals', 'Rotating menu', 'Flexible delivery', 'Pause or skip']],
+  ['Low carb meals', 'Carb-conscious meals for focused days and lighter lunches or dinners.', 89, ['10 meals', 'Protein-rich recipes', 'Clear nutrition info', 'Flexible delivery'], true],
+  ['Keto meals', 'Keto-friendly meals for steady focus and savoury lunches or dinners.', 79, ['8 meals', 'Plant-forward menu', 'Seasonal produce', 'Flexible delivery']],
+];
+const check = '<svg viewBox="0 0 16 16" width="12" height="12" aria-hidden="true"><path d="M3 8.5l3 3 7-7" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg>';
+document.getElementById('price-grid').innerHTML = plans.map(([t, d, price, items, dark]) => `
+  <article class="price${dark ? ' dark' : ''}">
+    <h3>${t}</h3>
+    <p class="desc">${d}</p>
+    <div class="amount">From $${price} <span>/ week</span></div>
+    <ul>${items.map(i => `<li>${check}${i}</li>`).join('')}</ul>
+    <a class="btn btn-block" href="#">Choose This Plan</a>
+  </article>`).join('');
+
+const reviews = [
+  ['Hitting my macros used to take an hour of prep every Sunday. Now it takes zero, and the food is genuinely good.', 'Daniel Brooks', 'Low carb plan · 8 months', 'DB', 'plan-lowcarb.jpg'],
+  ['I stopped skipping lunch. The Caesar salad is honestly better than what I order out, and I know exactly what I am eating.', 'Sara Malik', 'High protein plan · 5 months', 'SM', 'meal-3.jpg'],
+  ['As someone on keto, finding food that is not boring was hard. The salmon plate is on repeat for me.', 'Amira Hassan', 'Keto plan · 1 year', 'AH', 'meal-6.jpg'],
+  ['Huge portions and real flavour. It is always on my doorstep before 8, so breakfast is sorted too.', 'Lina Khoury', 'High protein plan · 3 months', 'LK', 'meal-1.jpg'],
+];
+const star = '<svg viewBox="0 0 20 20" width="16" height="16" aria-hidden="true"><path d="M10 1.8l2.5 5.2 5.7.7-4.2 3.9 1.1 5.6L10 14.4l-5.1 2.8 1.1-5.6L1.8 7.7l5.7-.7z" fill="currentColor"/></svg>';
+document.querySelector('.rev-slider .stars').innerHTML = star.repeat(5);
+const $ = id => document.getElementById(id);
+reviews.forEach(r => { const i = new Image(); i.src = 'assets/' + r[4]; });
+$('rev-dots').innerHTML = reviews.map((_, i) => `<button type="button" aria-label="Show review ${i + 1}"></button>`).join('');
+let cur = 0, timer;
+function showReview(i) {
+  cur = (i + reviews.length) % reviews.length;
+  const [q, n, p, ini, img] = reviews[cur];
+  const slider = document.querySelector('.rev-slider');
+  slider.classList.add('fade');
+  setTimeout(() => {
+    $('rev-q').textContent = `“${q}”`;
+    $('rev-n').textContent = n; $('rev-p').textContent = p; $('rev-ini').textContent = ini;
+    $('rev-img').src = 'assets/' + img;
+    [...$('rev-dots').children].forEach((d, k) => d.classList.toggle('on', k === cur));
+    slider.classList.remove('fade');
+  }, 220);
+}
+function restart() { clearInterval(timer); timer = setInterval(() => showReview(cur + 1), 7000); }
+$('rev-prev').onclick = () => { showReview(cur - 1); restart(); };
+$('rev-next').onclick = () => { showReview(cur + 1); restart(); };
+[...$('rev-dots').children].forEach((d, k) => d.onclick = () => { showReview(k); restart(); });
+showReview(0); restart();
+
+const faqs = [
+  ['How does delivery work?', 'We deliver every morning between 6am and 10am in insulated packaging. You choose your delivery days when you subscribe, and you can change them any time.'],
+  ['How long do the meals stay fresh?', 'Meals stay fresh for up to 4 days in the fridge. Each container shows a use-by date and the heating steps.'],
+  ['Can I tell you about my allergies?', 'Yes. Add your allergies when you sign up and we will only send meals that are safe for you. Allergens are listed on every label.'],
+  ['Can I pause or skip a week?', 'Yes. Pause or skip from your account up to 48 hours before your next delivery, with no fees.'],
+  ['Can I switch plans later?', 'Of course. Move between high protein, low carb and keto whenever your goals change. The new plan starts from your next delivery.'],
+];
+document.getElementById('faq-list').innerHTML = faqs.map(([q, a], i) => `
+  <details class="qa"${i === 0 ? ' open' : ''}>
+    <summary>${q}<span class="plus" aria-hidden="true"></span></summary>
+    <p>${a}</p>
+  </details>`).join('');
+
+// Footer menu links open the matching menu
+document.querySelectorAll('[data-menu-link]').forEach(a => a.addEventListener('click', () => showMenu(a.dataset.menuLink)));
+document.getElementById('year').textContent = new Date().getFullYear();
+
+// Mobile navigation toggle
+const navToggle = document.querySelector('.nav-toggle');
+const navLinks = document.getElementById('nav-links');
+navToggle.addEventListener('click', () => {
+  const open = navToggle.getAttribute('aria-expanded') !== 'true';
+  navToggle.setAttribute('aria-expanded', open);
+  navToggle.setAttribute('aria-label', open ? 'Close menu' : 'Open menu');
+  navLinks.classList.toggle('open', open);
+});
+navLinks.addEventListener('click', e => { if (e.target.closest('a')) { navToggle.setAttribute('aria-expanded', 'false'); navToggle.setAttribute('aria-label', 'Open menu'); navLinks.classList.remove('open'); } });
+</script>
+</body>
+</html>

@@ -1,0 +1,58 @@
+/* Accent theme: current design, with forest green as the accent */
+html.accent {
+  --accent: #0b4f3a;
+  --accent-hover: #0e6249;
+  --accent-deep: #073a2b;
+  --accent-soft: #e7f0ea;
+  --dark: #0b4f3a;
+}
+
+/* Buttons */
+html.accent .btn { background: var(--accent); }
+html.accent .btn:hover { background: var(--accent-hover); }
+
+/* Navigation */
+html.accent .nav { background: rgba(11, 79, 58, .94); border-color: rgba(255, 255, 255, .1); }
+@media (max-width: 1100px) { html.accent .nav-links { background: var(--accent); } }
+html.accent .nav-cta { color: var(--accent); }
+
+/* Hero annotation labels */
+html.accent .ann-b .eb { color: var(--accent); }
+
+/* About stats */
+html.accent .about-stats dd { color: var(--accent); }
+
+/* Meals: selected menu */
+html.accent .menu-list button[aria-selected="true"] strong { color: var(--accent); }
+html.accent .menu-list button[aria-selected="true"] strong i { color: var(--accent); }
+@media (max-width: 900px) { html.accent .menu-list button[aria-selected="true"] { border-bottom-color: var(--accent); } }
+
+/* Why us table: Greenbite column */
+html.accent .cmp .us { background: var(--accent); }
+html.accent .cmp .us .yes { color: #cdee55; }
+html.accent .yes { color: var(--accent); }
+
+/* Pricing: highlighted plan */
+html.accent .price.dark { background: var(--accent); border-color: var(--accent); }
+html.accent .price.dark .desc, html.accent .price.dark ul, html.accent .price.dark .amount span { color: #c4d8c9; }
+html.accent .price.dark .btn { background: #fff; color: var(--accent); }
+html.accent .price li svg { color: var(--accent); }
+html.accent .price.dark li svg { color: #cdee55; }
+
+/* Reviews */
+html.accent .ini { background: var(--accent); }
+html.accent .dots button.on { background: var(--accent); }
+html.accent .arrows button:hover { background: var(--accent); border-color: var(--accent); }
+
+/* FAQ */
+html.accent .help { background: var(--accent-soft); }
+html.accent .qa[open] summary { color: var(--accent); }
+html.accent .qa[open] .plus::before, html.accent .qa[open] .plus::after { background: var(--accent); }
+
+/* Footer */
+html.accent .footer { background: var(--accent-deep); }
+html.accent .footer-logo svg path:last-child { stroke: var(--accent-deep); }
+html.accent .footer-brand p { color: #b9cfc2; }
+html.accent .footer-cols h3 { color: #8fb3a1; }
+html.accent .footer-bottom { background: #052e22; }
+html.accent .footer-bottom a, html.accent .footer-bottom p { color: #8fb3a1; }
