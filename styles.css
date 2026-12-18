@@ -118,6 +118,7 @@ section { padding: 120px 0; }
 .band-copy .small { margin-bottom: 26px; }
 .band-cta h2 { font-size: clamp(38px, 3.8vw, 56px); max-width: none; }
 .band-cta h2 .line { display: block; white-space: nowrap; }
+.band-cta .small { font-size: 16px; max-width: 520px; }
 .band-cta { background: #e2e2e2; }
 .band-cta .band-img {
   left: auto; right: 0; width: 64%;
