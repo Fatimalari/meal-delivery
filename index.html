@@ -371,11 +371,12 @@ $('rev-next').onclick = () => { showReview(cur + 1); restart(); };
 showReview(0); restart();
 
 const faqs = [
-  ['How does delivery work?', 'We deliver every morning between 6am and 10am in insulated packaging. You choose your delivery days when you subscribe, and you can change them any time.'],
-  ['How long do the meals stay fresh?', 'Meals stay fresh for up to 4 days in the fridge. Each container shows a use-by date and the heating steps.'],
-  ['Can I tell you about my allergies?', 'Yes. Add your allergies when you sign up and we will only send meals that are safe for you. Allergens are listed on every label.'],
-  ['Can I pause or skip a week?', 'Yes. Pause or skip from your account up to 48 hours before your next delivery, with no fees.'],
-  ['Can I switch plans later?', 'Of course. Move between high protein, low carb and keto whenever your goals change. The new plan starts from your next delivery.'],
+  ['How does the weekly subscription work?', 'A new menu goes live every week. Subscribe for that week: choose the full week or your own days, how many meals a day, and your dishes, then pay for that week. Next week, subscribe again and pick from the new menu.'],
+  ['Do I have to subscribe every week?', 'No. Subscribe only for the weeks you want. Nothing renews automatically, so there is nothing to pause or cancel.'],
+  ['Can I choose my delivery days?', 'Yes. Pick the full week or any days you like. Each chosen day is cooked the night before and delivered fresh between 6am and 10am.'],
+  ['How do you handle allergies?', 'Tell us your allergies when you subscribe and any dish that contains them is flagged on the menu. Allergens are also listed on every label.'],
+  ['Do I need an account?', 'No, you can subscribe as a guest. Save your allergies and address with just your phone number and next week takes a minute. You stay logged in on your device.'],
+  ['How long do the meals stay fresh?', 'Each day\'s meals arrive that morning and keep for up to 4 days in the fridge. Every container shows a use-by date and heating steps.'],
 ];
 document.getElementById('faq-list').innerHTML = faqs.map(([q, a], i) => `
   <details class="qa"${i === 0 ? ' open' : ''}>

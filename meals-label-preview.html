@@ -1,0 +1,155 @@
+<!DOCTYPE html>
+<html lang="en" class="accent">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Preview: meals label · Greenbite: High protein and low carb meals, delivered weekly</title>
+<meta name="description" content="Fresh high protein and low carb meals, cooked for your diet plan and delivered weekly.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=Newsreader:opsz,wght@6..72,400;6..72,500&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="styles.css">
+<link rel="stylesheet" href="annotations.css">
+<link rel="stylesheet" href="theme-accent.css">
+<style>
+.optlab { display: flex; gap: 12px; align-items: baseline; padding-top: 48px; }
+.optlab b { font-size: 12px; background: #111; color: #fff; padding: 5px 10px; border-radius: 99px; }
+.optlab span { font-size: 14px; color: var(--muted); }
+.optsec { border-top: 1px solid var(--line); }
+.meals { padding-top: 48px; }
+/* A */
+.wk-label { display: flex; align-items: center; gap: 10px; flex-wrap: wrap; margin-bottom: 18px; }
+.wk-date { display: inline-flex; align-items: center; gap: 8px; font-size: 14px; font-weight: 600; color: var(--accent, #0b4f3a); }
+.wk-new { font-size: 12px; font-weight: 600; color: #0b3d2e; background: #cdee55; padding: 5px 10px; border-radius: 99px; }
+/* B */
+.wk-bar { display: flex; align-items: center; gap: 24px; padding: 14px 16px 14px 14px; margin: -8px 0 36px; border: 1px solid var(--line); border-radius: 14px; background: #f7faf8; }
+.wk-bar-l { display: flex; align-items: center; gap: 12px; }
+.wk-cal { width: 42px; height: 42px; border-radius: 10px; background: #0b4f3a; color: #cdee55; display: grid; place-items: center; }
+.wk-bar-l strong { display: block; font-family: Newsreader, Georgia, serif; font-weight: 400; font-size: 20px; color: #0b4f3a; }
+.wk-bar-l span { font-size: 13px; color: var(--muted); }
+.wk-bar-m { margin-left: auto; display: flex; align-items: center; gap: 8px; font-size: 13.5px; color: var(--muted); }
+.wk-bar-m .dot { width: 8px; height: 8px; border-radius: 50%; background: #c2552d; }
+@media (max-width: 900px) { .wk-bar { flex-wrap: wrap; gap: 12px; } .wk-bar-m { margin-left: 0; width: 100%; } }
+</style>
+</head>
+<body>
+<div class="wrap optlab"><b>Option A</b><span>A small label above the heading: the week&#39;s dates and a lime &quot;New dishes every week&quot; tag.</span></div>
+<div class="optsec"><!-- 3. Meals -->
+<section class="meals" id="menu-a">
+  <div class="wrap">
+    <div class="head">
+      <div class="wk-label"><span class="wk-date"><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="5" width="18" height="16" rx="2"/><path d="M3 10h18M8 3v4M16 3v4"/></svg>This week&#39;s menu · 21–27 December</span><span class="wk-new">New dishes every week</span></div>
+      <h2>A glimpse into yummiest diet friendly meals</h2>
+      <p class="small">Every meal shows its calories, protein, carbs and fat, so you always know what you're eating.</p>
+    </div>
+    <div class="menu-layout">
+      <div class="menu-list" role="tablist" aria-label="Menus" aria-orientation="vertical" id="menu-list-a"></div>
+      <div class="meal-grid" id="meal-grid-a" role="tabpanel"></div>
+    </div>
+  </div>
+</section></div>
+<div class="wrap optlab"><b>Option B</b><span>A week bar above the menus: dates, number of dishes, when the next menu arrives, and a Subscribe button.</span></div>
+<div class="optsec"><!-- 3. Meals -->
+<section class="meals" id="menu-b">
+  <div class="wrap">
+    <div class="head">
+      <h2>A glimpse into yummiest diet friendly meals</h2>
+      <p class="small">Every meal shows its calories, protein, carbs and fat, so you always know what you're eating.</p>
+    </div>
+    <div class="wk-bar">
+      <div class="wk-bar-l"><span class="wk-cal"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#cdee55" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="5" width="18" height="16" rx="2"/><path d="M3 10h18M8 3v4M16 3v4"/></svg></span><div><strong>This week&#39;s menu</strong><span>21–27 December · 23 dishes</span></div></div>
+      <div class="wk-bar-m"><span class="dot"></span>Next week&#39;s menu arrives Friday</div>
+      <a class="btn btn-sm" href="#pricing">Subscribe this week</a>
+    </div>
+    <div class="menu-layout">
+      <div class="menu-list" role="tablist" aria-label="Menus" aria-orientation="vertical" id="menu-list-b"></div>
+      <div class="meal-grid" id="meal-grid-b" role="tabpanel"></div>
+    </div>
+  </div>
+</section></div>
+<script>
+function buildMenu(L, G) {
+const dishes = {
+  'hp-chicken':  ['Grilled Lemon Chicken', 'Chargrilled chicken breast, roasted courgette, peppers and a lemon herb dressing.', 480, 46, 18],
+  'meal-2':      ['Steak & Garden Salad', 'Seared beef strips, butter lettuce, cherry tomatoes, toasted seeds and herbs.', 430, 34, 14],
+  'meal-3':      ['Chicken Caesar Salad', 'Roast chicken, crisp romaine, parmesan, cherry tomatoes and a light Caesar dressing.', 460, 38, 16],
+  'hp-burrito':  ['Chicken Burrito Bowl', 'Spiced chicken, black beans, brown rice, corn salsa and Greek yoghurt.', 540, 42, 48],
+  'hp-shrimp':   ['Chilli Garlic Prawn Pasta', 'High protein pasta, king prawns, cherry tomatoes, chilli and parsley.', 520, 39, 52],
+  'hp-wrap':     ['Chicken Shawarma Wrap', 'Marinated chicken, crunchy slaw and garlic yoghurt in a wholewheat wrap.', 490, 40, 44],
+  'meal-1':      ['Roasted Veggie Power Plate', 'Seasonal roasted vegetables, chickpeas, avocado and tahini lemon sauce.', 445, 18, 28],
+  'lc-poke':     ['Salmon Poke Bowl', 'Seared salmon, edamame, egg, corn, cucumber and red cabbage with sesame lime dressing.', 470, 34, 22],
+  'lc-kale':     ['Kale & Chickpea Crunch', 'Massaged kale, roasted chickpeas, parmesan and a lemon garlic dressing.', 390, 19, 24],
+  'plan-lowcarb':['Green Goddess Bowl', 'Quinoa, sugar snap peas, avocado, roasted peppers and green herb sauce.', 420, 17, 30],
+  'meal-4':      ['Egg & Avocado Breakfast Bowl', 'Soft-boiled egg, avocado, spinach, radish and seeded crackers.', 390, 21, 16],
+  'lc-herb':     ['Herb Garden Salad', 'Mixed leaves, carrot, olives, walnuts, feta and red onion with a light vinaigrette.', 340, 12, 20],
+  'plan-keto':   ['Creamy Salmon Florentine', 'Pan seared salmon in a creamy spinach and sun-dried tomato sauce.', 560, 38, 7],
+  'k-curry':     ['Coconut Salmon Curry', 'Salmon fillet simmered in coconut milk, ginger and turmeric.', 540, 36, 9],
+  'k-steak':     ['Steak & Greens Platter', 'Sliced sirloin, sautéed greens, chilli and a garlic butter glaze.', 580, 44, 6],
+  'k-avocado':   ['Avocado Chilli Bowl', 'Avocado, cucumber, toasted nuts, chilli and a lime olive oil dressing.', 510, 14, 10],
+  'meal-6':      ['Herb Butter Salmon', 'Pan seared salmon, roasted vegetables and a herb butter sauce.', 520, 36, 8],
+  'k-nicoise':   ['Avocado & Halloumi Salad', 'Grilled halloumi, avocado, mixed leaves, red onion and pomegranate.', 480, 22, 9],
+  'veg-paneer':  ['Paneer Tikka Skillet', 'Charred paneer, peppers and tomatoes in a smoky tikka spice with fresh basil.', 500, 28, 18],
+  'meal-5':      ['Spicy Tomato Penne', 'Whole wheat penne, slow-cooked tomato sauce, basil and parmesan.', 520, 22, 64],
+  'v-chickpea':  ['Mediterranean Chickpea Bowl', 'Chickpeas, cucumber, tomatoes, olives, herbs and toasted pita.', 470, 17, 52],
+  'v-jar':       ['Tofu Quinoa Jar Salad', 'Layers of quinoa, tomatoes, red cabbage, avocado and marinated tofu.', 430, 21, 40],
+  'v-rainbow':   ['Rainbow Build-Your-Own Bowl', 'Pick your base, beans, greens and toppings from a dozen fresh vegetables.', 410, 16, 46],
+};
+const menus = [
+  ['protein',    'High protein',    '35–46g protein in every meal, for active days and muscle recovery.', ['hp-chicken', 'meal-2', 'meal-3', 'hp-burrito', 'hp-shrimp', 'hp-wrap']],
+  ['lowcarb',    'Low carb',        'Lighter, carb-conscious meals with under 30g carbs each.', ['meal-1', 'lc-poke', 'lc-kale', 'plan-lowcarb', 'meal-4', 'lc-herb']],
+  ['keto',       'Keto friendly',   'Rich, satisfying meals with under 10g carbs each.', ['plan-keto', 'k-curry', 'k-steak', 'k-avocado', 'meal-6', 'k-nicoise']],
+  ['vegetarian', 'Vegetarian',      'Meat-free meals with eggs, dairy, beans and plenty of vegetables.', ['veg-paneer', 'k-nicoise', 'meal-4', 'lc-kale', 'meal-5', 'lc-herb']],
+  ['vegan',      'Vegan',           '100% plant-based, with no meat, dairy or eggs.', ['meal-1', 'v-chickpea', 'plan-lowcarb', 'v-jar', 'k-avocado', 'v-rainbow']],
+  ['glutenfree', 'Gluten free',     'Made without wheat, barley or rye. Great for coeliac-friendly diets.', ['hp-chicken', 'meal-2', 'plan-keto', 'k-curry', 'hp-burrito', 'meal-6']],
+  ['calorie',    'Calorie smart',   'Every meal under 450 kcal, for steady and sustainable weight loss.', ['lc-herb', 'lc-kale', 'meal-4', 'plan-lowcarb', 'meal-2', 'meal-1']],
+];
+Object.keys(dishes).forEach(k => { const i = new Image(); i.src = `assets/${k}.jpg`; });
+const grid = document.getElementById(G);
+const list = document.getElementById(L);
+list.innerHTML = menus.map(([key, name, desc, items]) => `
+  <button type="button" role="tab" id="tab-${L}-${key}" aria-controls="meal-grid" data-menu="${key}">
+    <strong>${name}<i aria-hidden="true">→</i></strong>
+    <span class="menu-desc">${desc}</span>
+  </button>`).join('');
+const tabs = [...list.querySelectorAll('[role=tab]')];
+function showMenu(key, focus) {
+  tabs.forEach(t => {
+    const on = t.dataset.menu === key;
+    t.setAttribute('aria-selected', on);
+    t.tabIndex = on ? 0 : -1;
+    if (on) {
+      grid.setAttribute('aria-labelledby', t.id);
+      if (focus) t.focus();
+      if (matchMedia('(max-width: 900px)').matches) t.scrollIntoView({ block: 'nearest', inline: 'center', behavior: 'smooth' });
+    }
+  });
+  const items = menus.find(m => m[0] === key)[3];
+  grid.classList.add('switching');
+  setTimeout(() => {
+    grid.innerHTML = items.map(id => {
+      const [name, desc, kcal, p, c] = dishes[id];
+      return `
+      <article class="meal">
+        <img src="assets/${id}.jpg" alt="${name}">
+        <h3>${name}</h3>
+        <p>${desc}</p>
+        <div class="macros"><span class="kcal">${kcal} kcal</span> · ${p}g protein · ${c}g carbs</div>
+      </article>`;
+    }).join('');
+    grid.classList.remove('switching');
+  }, grid.children.length ? 200 : 0);
+}
+tabs.forEach((t, i) => {
+  t.addEventListener('click', () => showMenu(t.dataset.menu));
+  t.addEventListener('keydown', e => {
+    const d = ['ArrowDown', 'ArrowRight'].includes(e.key) ? 1 : ['ArrowUp', 'ArrowLeft'].includes(e.key) ? -1 : 0;
+    if (d) { e.preventDefault(); showMenu(tabs[(i + d + tabs.length) % tabs.length].dataset.menu, true); }
+  });
+});
+showMenu('protein');
+}
+buildMenu("menu-list-a","meal-grid-a");
+buildMenu("menu-list-b","meal-grid-b");
+</script>
+</body>
+</html>
