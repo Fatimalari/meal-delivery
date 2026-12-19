@@ -85,7 +85,7 @@
   .act.later { background: repeating-linear-gradient(135deg, #fbfbf8 0 8px, #f5f5f0 8px 16px); }
   .act.later h3::after { content: "Later"; font-family: Inter, sans-serif; font-size: 10.5px; font-weight: 600; letter-spacing: .08em; text-transform: uppercase; color: var(--muted); border: 1px solid var(--line); border-radius: 99px; padding: 3px 8px; margin-left: 8px; vertical-align: middle; background: #fff; }
 
-  .rules { display: grid; grid-template-columns: repeat(4, 1fr); gap: 16px; }
+  .rules { display: grid; grid-template-columns: repeat(5, 1fr); gap: 16px; }
   .r { background: var(--g); color: #fff; border-radius: 16px; padding: 22px; }
   .r .k { font-family: Newsreader, serif; font-size: 28px; color: var(--lime); line-height: 1.05; }
   .r p { margin: 10px 0 0; font-size: 13.5px; color: #d4e4da; line-height: 1.55; }
@@ -156,7 +156,7 @@
       <p class="eyebrow">Greenbite · Product thinking</p>
       <h1>Ordering week by week</h1>
     </div>
-    <p>A new menu goes live every week. Customers choose the days and meals they want that week, pick dishes and pay for that week only. Anyone can order as a guest. Logging in with a phone number simply remembers allergies and address, and keeps a list of past orders.</p>
+    <p>A new menu goes live every week. Customers choose the days and meals they want that week, pick dishes and pay for that week only. Anyone can order as a guest. Logging in with a phone number remembers allergies and address, keeps a list of past orders, and stays logged in on that device until the customer logs out.</p>
   </div>
   <div class="legend">
     <span><i style="background:#0b4f3a"></i>Customer action</span>
@@ -199,14 +199,14 @@
 
   <section class="part">
     <div class="part-head"><b>Flow 2</b><h2>Save for next time</h2></div>
-    <p class="part-intro">Offered to guests on the confirmation screen, after the order is placed, so it never stands in the way. The phone number is already filled in from checkout.</p>
+    <p class="part-intro">Offered to guests on the confirmation screen, after the order is placed, so it never stands in the way. The phone number is already filled in from checkout. Once saved, they stay logged in, so next week they go straight to ordering.</p>
     <div class="lane"><div class="node screen"><div class="k">Start</div><h3>Confirmation</h3><p>&quot;Save your allergies and address for next week? Just your phone number.&quot;</p></div>
 <div class="arrow"><svg width="22" height="22"><use href="#arr"/></svg></div>
 <div class="node check"><div class="k">Choice</div><h3>Save or skip?</h3><p>&quot;Save&quot; or &quot;No thanks&quot;.</p></div>
 <div class="arrow"><svg width="22" height="22"><use href="#arr"/></svg></div>
 <div class="node step"><div class="k">Step 1</div><h3>Verify phone</h3><p>6-digit code by SMS.</p></div>
 <div class="arrow"><svg width="22" height="22"><use href="#arr"/></svg></div>
-<div class="node end"><div class="k">Done</div><h3>Saved</h3><p>Allergies, address and this order are kept. Their name appears in the nav.</p></div></div>
+<div class="node end"><div class="k">Done</div><h3>Saved &amp; logged in</h3><p>Allergies, address and this order are kept. They stay logged in on this device.</p></div></div>
     <div class="branches">
       <div class="branch"><div class="if">&quot;No thanks&quot;?</div><svg width="20" height="20"><use href="#arr"/></svg><div class="then">Nothing is saved. They can order as a guest next week.</div></div>
     </div>
@@ -221,19 +221,21 @@
 <div class="arrow"><svg width="22" height="22"><use href="#arr"/></svg></div>
 <div class="node check"><div class="k">Check</div><h3>Account exists?</h3><p>Look up the phone number.</p></div>
 <div class="arrow"><svg width="22" height="22"><use href="#arr"/></svg></div>
-<div class="node step"><div class="k">Step 2</div><h3>Enter code</h3><p>6 digits, valid for 10 minutes.</p></div>
+<div class="node step"><div class="k">Step 2</div><h3>Enter code</h3><p>6 digits, valid for 10 minutes. &quot;Keep me logged in&quot; is ticked by default.</p></div>
 <div class="arrow"><svg width="22" height="22"><use href="#arr"/></svg></div>
-<div class="node end"><div class="k">Done</div><h3>Back to the page</h3><p>Name in the nav. Allergies and address are ready.</p></div></div>
+<div class="node end"><div class="k">Done</div><h3>Back to the page</h3><p>Name in the nav. Stays logged in on this device until they log out.</p></div></div>
     <div class="branches">
       <div class="branch"><div class="if">No account found?</div><svg width="20" height="20"><use href="#arr"/></svg><div class="then">&quot;No account with this number yet. Order this week&#39;s meals and save your details at the end.&quot;</div></div>
       <div class="branch"><div class="if">Code wrong?</div><svg width="20" height="20"><use href="#arr"/></svg><div class="then">&quot;That code didn&#39;t work.&quot; Up to 5 tries.</div></div>
       <div class="branch"><div class="if">Code not received or expired?</div><svg width="20" height="20"><use href="#arr"/></svg><div class="then bad">&quot;Resend code&quot; after 30 seconds.</div></div>
+      <div class="branch"><div class="if">&quot;Keep me logged in&quot; unticked?</div><svg width="20" height="20"><use href="#arr"/></svg><div class="then">For shared or work computers: they&#39;re logged out when the browser closes.</div></div>
+      <div class="branch"><div class="if">Changing the phone number?</div><svg width="20" height="20"><use href="#arr"/></svg><div class="then">The only change that asks for a new code. Ordering, allergies and address never do.</div></div>
     </div>
   </section>
 
   <section class="part">
     <div class="part-head"><b>Flow 4</b><h2>When logged in</h2></div>
-    <p class="part-intro">No separate account dashboard. The customer's name in the nav opens two small pages; everything else is the normal website.</p>
+    <p class="part-intro">No separate account dashboard. Customers stay logged in, so each week they arrive to &quot;Hi Sara&quot; in the nav with allergies and address ready. Their name opens two small pages; everything else is the normal website.</p>
     <div class="navmock">
       <div class="navbar"><span class="lg">Greenbite</span><span>Menus</span><span>Why Greenbite</span><span>Pricing</span><span>FAQ</span><span class="me">Sara ▾</span><span class="oc">Order this week</span></div>
       <div class="drop"><div>My orders</div><div>My allergies &amp; address</div><div class="sep"></div><div>Log out</div></div>
@@ -254,6 +256,7 @@
     <div class="r"><div class="k">Week by week</div><p>Each order covers one week. Days and meals per day are chosen fresh each time. Nothing renews automatically.</p></div>
     <div class="r"><div class="k">Fresh daily</div><p>Each chosen day is cooked the night before and delivered 6–10am that morning.</p></div>
     <div class="r"><div class="k">Phone only</div><p>Logging in needs just a phone number. It remembers allergies and address, and lists past orders.</p></div>
+    <div class="r"><div class="k">Stay logged in</div><p>Logged in on that device until they log out. Returning customers go straight to ordering, with no code each week.</p></div>
   </div>
 
   <section class="part" style="margin-top:32px">
@@ -271,7 +274,7 @@
     <div class="plan">
       <div class="how">
         <div><h3>Sample weekly menu</h3><p>Dishes, photos and nutrition come from a data file on the site, labelled with this week&#39;s dates.</p></div>
-        <div><h3>Browser storage</h3><p>The current order, the &quot;account&quot;, allergies, address and past orders are kept in the visitor&#39;s own browser only.</p></div>
+        <div><h3>Browser storage</h3><p>The current order, the &quot;account&quot;, allergies, address and past orders are kept in the visitor&#39;s own browser only. The login is remembered until they log out.</p></div>
         <div><h3>Demo login code</h3><p>Any phone number works. The screen shows the code (123456) instead of sending an SMS.</p></div>
         <div><h3>Demo payment</h3><p>A realistic checkout, but no money is taken. Login and checkout carry a small &quot;Demo&quot; tag.</p></div>
       </div>
@@ -279,7 +282,7 @@
         <div class="bstep is-done"><div class="n">0</div><div><h3>Homepage</h3><p>Landing page, menus preview, pricing, reviews, FAQ.</p></div><span class="st done">Done</span></div>
         <div class="bstep"><div class="n">1</div><div><h3>Menus / ordering page</h3><p>Week setup bar, 7 menus with filters, dish details, &quot;Your week&quot; panel.</p></div><span class="st next">Next</span></div>
         <div class="bstep"><div class="n">2</div><div><h3>Checkout</h3><p>Details, delivery area check, demo payment, confirmation.</p></div><span class="st todo">To do</span></div>
-        <div class="bstep"><div class="n">3</div><div><h3>Save for next time &amp; log in</h3><p>Phone number and demo code. Name appears in the nav.</p></div><span class="st todo">To do</span></div>
+        <div class="bstep"><div class="n">3</div><div><h3>Save for next time &amp; log in</h3><p>Phone number and demo code. Name in the nav, stays logged in until they log out.</p></div><span class="st todo">To do</span></div>
         <div class="bstep"><div class="n">4</div><div><h3>My orders</h3><p>Current and past weeks, with each day&#39;s dishes.</p></div><span class="st todo">To do</span></div>
         <div class="bstep"><div class="n">5</div><div><h3>My allergies &amp; address</h3><p>Allergen chips and address, used by the menu and checkout.</p></div><span class="st todo">To do</span></div>
         <div class="bstep"><div class="n">6</div><div><h3>Connect everything</h3><p>Homepage buttons lead into ordering; final checks on phone and desktop.</p></div><span class="st todo">To do</span></div>
