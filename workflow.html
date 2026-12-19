@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Greenbite: weekly ordering workflow</title>
+<title>Greenbite: ordering workflow and build plan</title>
 <meta name="description" content="Product workflow for Greenbite: how a customer orders from the weekly menu, saves an account with a phone number and orders again.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -114,6 +114,35 @@
   .list .li { display: flex; justify-content: space-between; font-size: 12.5px; padding: 6px 0; border-bottom: 1px dashed var(--line); }
   .list .li:last-child { border: 0; }
   .list .li span:last-child { color: var(--muted); }
+  .navmock { border: 1px solid var(--line); border-radius: 16px; overflow: hidden; background: var(--bg); }
+  .navbar { background: var(--g); color: #e9f1ec; display: flex; align-items: center; gap: 18px; padding: 12px 16px; font-size: 12.5px; }
+  .navbar .lg { font-family: Newsreader, serif; font-size: 18px; color: #fff; margin-right: auto; }
+  .navbar .me { background: rgba(255,255,255,.12); padding: 6px 10px; border-radius: 99px; color: #fff; }
+  .navbar .oc { background: #fff; color: var(--g); padding: 7px 12px; border-radius: 99px; font-weight: 600; }
+  .drop { margin: 10px 16px 16px auto; width: 230px; background: #fff; border: 1px solid var(--line); border-radius: 12px; box-shadow: 0 12px 26px rgba(0,0,0,.08); padding: 6px; font-size: 13px; }
+  .drop div { padding: 9px 10px; border-radius: 8px; }
+  .drop div:first-child { background: var(--soft); color: var(--g); font-weight: 500; }
+  .drop .sep { height: 1px; padding: 0; margin: 4px 0; background: var(--line); }
+  .pages2 { display: grid; grid-template-columns: 1fr 1fr; gap: 16px; margin-top: 18px; }
+  .chipsx { display: flex; flex-wrap: wrap; gap: 6px; margin-top: 4px; }
+  .chipsx span { font-size: 12px; padding: 6px 10px; border-radius: 99px; border: 1px solid var(--line); background: #fff; }
+  .chipsx span.on { background: var(--g); color: #fff; border-color: var(--g); }
+  .plan { display: grid; grid-template-columns: 1fr 1fr; gap: 28px; }
+  .how { display: grid; gap: 12px; }
+  .how div { border: 1px solid var(--line); border-radius: 14px; padding: 14px 16px; }
+  .how h3 { font-size: 19px; margin-bottom: 4px; color: var(--g); }
+  .how p { font-size: 13.5px; color: var(--muted); line-height: 1.55; margin: 0; }
+  .steps { display: grid; gap: 10px; counter-reset: s; }
+  .bstep { display: grid; grid-template-columns: 40px 1fr auto; gap: 14px; align-items: center; border: 1px solid var(--line); border-radius: 14px; padding: 12px 16px; }
+  .bstep .n { width: 34px; height: 34px; border-radius: 50%; background: var(--soft); color: var(--g); display: grid; place-items: center; font-family: Newsreader, serif; font-size: 18px; }
+  .bstep h3 { font-size: 18px; }
+  .bstep p { font-size: 13px; color: var(--muted); margin: 2px 0 0; line-height: 1.5; }
+  .st { font-size: 11px; font-weight: 600; letter-spacing: .06em; text-transform: uppercase; padding: 5px 10px; border-radius: 99px; white-space: nowrap; }
+  .st.done { background: var(--g); color: var(--lime); }
+  .st.next { background: var(--lime); color: var(--g); }
+  .st.todo { background: #efefea; color: var(--muted); }
+  .bstep.is-done .n { background: var(--g); color: var(--lime); }
+  @media (max-width: 900px) { .pages2, .plan { grid-template-columns: 1fr; } }
 </style>
 </head>
 <body>
@@ -125,9 +154,9 @@
   <div class="top">
     <div>
       <p class="eyebrow">Greenbite · Product thinking</p>
-      <h1>Ordering from a new menu every week</h1>
+      <h1>Ordering week by week</h1>
     </div>
-    <p>Greenbite publishes a new menu every week, so there's no automatic subscription. Customers come back each week, choose their days and dishes, and pay for that week only. Anyone can order as a guest. An account needs just a phone number and makes the next order faster.</p>
+    <p>A new menu goes live every week. Customers choose the days and meals they want that week, pick dishes and pay for that week only. Anyone can order as a guest. Logging in with a phone number simply remembers allergies and address, and keeps a list of past orders.</p>
   </div>
   <div class="legend">
     <span><i style="background:#0b4f3a"></i>Customer action</span>
@@ -137,60 +166,56 @@
   </div>
 
   <section class="part">
-    <div class="part-head"><b>Flow 1</b><h2>Order this week's meals</h2></div>
-    <p class="part-intro">The same flow for everyone. Signed-in customers skip most of it, because their days, meals per day, allergies, address and card are already saved.</p>
-    <div class="lane"><div class="node screen"><div class="k">Start</div><h3>This week&#39;s menu</h3><p>New dishes every week. Taps &quot;Order this week&quot;.</p></div>
+    <div class="part-head"><b>Flow 1</b><h2>Order this week</h2></div>
+    <p class="part-intro">Ordering happens on the Menus page: the menu is the shop. Guests and logged-in customers follow the same steps; logged-in customers just have their allergies and address ready.</p>
+    <div class="lane"><div class="node screen"><div class="k">Start</div><h3>&quot;Order this week&quot;</h3><p>From the nav, the hero or a pricing card. Opens the Menus page.</p></div>
 <div class="arrow"><svg width="22" height="22"><use href="#arr"/></svg></div>
-<div class="node check"><div class="k">Check</div><h3>Signed in?</h3><p>Yes: steps 1–3 and 5 are pre-filled. No: continue as a guest.</p></div>
+<div class="node check"><div class="k">Check</div><h3>Logged in?</h3><p>Yes: allergies applied to the menu, address ready for checkout.</p></div>
 <div class="arrow"><svg width="22" height="22"><use href="#arr"/></svg></div>
-<div class="node step"><div class="k">Step 1</div><h3>Choose a plan</h3><p>High protein, Low carb, Keto, or Build your own.</p></div>
+<div class="node step"><div class="k">Step 1</div><h3>Set up your week</h3><p>Plan, delivery days and meals per day, in one bar at the top.</p></div>
 <div class="arrow"><svg width="22" height="22"><use href="#arr"/></svg></div>
-<div class="node step"><div class="k">Step 2</div><h3>Pick days</h3><p>Any days this week. Each day is a fresh delivery.</p></div>
+<div class="node step"><div class="k">Step 2</div><h3>Add dishes</h3><p>Pick from this week&#39;s menu. Each dish fills the next empty slot in &quot;Your week&quot;.</p></div>
 <div class="arrow"><svg width="22" height="22"><use href="#arr"/></svg></div>
-<div class="node step"><div class="k">Step 3</div><h3>Meals per day</h3><p>Breakfast, lunch, dinner. Price updates live.</p></div></div>
+<div class="node check"><div class="k">Check</div><h3>All slots filled?</h3><p>&quot;8 of 10 chosen&quot;. Checkout unlocks when the week is full.</p></div></div>
     <div class="branches">
-      <div class="branch"><div class="if">Fixed plan chosen?</div><svg width="20" height="20"><use href="#arr"/></svg><div class="then">The menu shows only that diet&#39;s dishes. <b>Build your own</b> shows all 7 menus with diet filters.</div></div>
+      <div class="branch"><div class="if">Fixed plan chosen?</div><svg width="20" height="20"><use href="#arr"/></svg><div class="then">Only that diet&#39;s dishes are shown. <b>Build your own</b> shows all 7 menus with filters.</div></div>
+      <div class="branch"><div class="if">Dish contains a saved allergen?</div><svg width="20" height="20"><use href="#arr"/></svg><div class="then">Marked &quot;Contains nuts&quot;. It can still be added, after a quick confirmation.</div></div>
+      <div class="branch"><div class="if">Slots still empty?</div><svg width="20" height="20"><use href="#arr"/></svg><div class="then">&quot;Let us choose the rest&quot; fills them with chef&#39;s picks for the plan.</div></div>
     </div>
     <p class="sub">Then</p>
-    <div class="lane"><div class="node step"><div class="k">Step 4</div><h3>Choose dishes</h3><p>Fill each slot from this week&#39;s menu, or tap &quot;Let us choose&quot;.</p></div>
-<div class="arrow"><svg width="22" height="22"><use href="#arr"/></svg></div>
-<div class="node step"><div class="k">Step 5</div><h3>Details</h3><p>Name, phone, address, delivery notes, allergies.</p></div>
+    <div class="lane"><div class="node step"><div class="k">Step 3</div><h3>Checkout details</h3><p>Name, phone and address. Pre-filled when logged in, and editable.</p></div>
 <div class="arrow"><svg width="22" height="22"><use href="#arr"/></svg></div>
 <div class="node check"><div class="k">Check</div><h3>Do we deliver there?</h3><p>Postcode checked against delivery areas.</p></div>
 <div class="arrow"><svg width="22" height="22"><use href="#arr"/></svg></div>
-<div class="node step"><div class="k">Step 6</div><h3>Review &amp; pay</h3><p>This week only. First order 10% off.</p></div>
+<div class="node step"><div class="k">Step 4</div><h3>Pay for this week</h3><p>Weekly total and price per meal. First order 10% off.</p></div>
 <div class="arrow"><svg width="22" height="22"><use href="#arr"/></svg></div>
-<div class="node end"><div class="k">Done</div><h3>Order confirmed</h3><p>&quot;First delivery: Monday, 6–10am.&quot;</p></div></div>
+<div class="node end"><div class="k">Done</div><h3>Order confirmed</h3><p>&quot;First delivery: Monday, 6–10am.&quot; Added to My orders.</p></div></div>
     <div class="branches">
-      <div class="branch"><div class="if">Signed in?</div><svg width="20" height="20"><use href="#arr"/></svg><div class="then">Favourite dishes on this week&#39;s menu are marked <b>Back this week</b> and shown first.</div></div>
-      <div class="branch"><div class="if">Slots left empty?</div><svg width="20" height="20"><use href="#arr"/></svg><div class="then">&quot;Continue&quot; fills them with chef&#39;s picks for the plan.</div></div>
-      <div class="branch"><div class="if">Allergy conflicts with a dish?</div><svg width="20" height="20"><use href="#arr"/></svg><div class="then">The dish is flagged, with a safe swap suggested before payment.</div></div>
       <div class="branch"><div class="if">Area not covered?</div><svg width="20" height="20"><use href="#arr"/></svg><div class="then bad">&quot;We don&#39;t deliver here yet.&quot; Offer to join the waitlist.</div></div>
-      <div class="branch"><div class="if">Payment fails?</div><svg width="20" height="20"><use href="#arr"/></svg><div class="then bad">Show the reason, keep the order, and let them try another card.</div></div>
-      <div class="branch"><div class="if">Orders for this week closed?</div><svg width="20" height="20"><use href="#arr"/></svg><div class="then">The order moves to next week&#39;s menu, with a note: &quot;This week is full. Here&#39;s next week&#39;s menu.&quot;</div></div>
+      <div class="branch"><div class="if">Payment fails?</div><svg width="20" height="20"><use href="#arr"/></svg><div class="then bad">Show the reason, keep the order, try another card.</div></div>
+      <div class="branch"><div class="if">Orders for this week closed?</div><svg width="20" height="20"><use href="#arr"/></svg><div class="then">Show next week&#39;s menu instead: &quot;This week is closed. Here&#39;s next week.&quot;</div></div>
     </div>
   </section>
 
   <section class="part">
-    <div class="part-head"><b>Flow 2</b><h2>Save details for next week</h2></div>
-    <p class="part-intro">Shown to guests on the confirmation screen, after they've already ordered, so it never blocks the order. The phone number is already filled in.</p>
-    <div class="lane"><div class="node screen"><div class="k">Start</div><h3>Confirmation</h3><p>&quot;Save your details for next week? Just your phone number.&quot;</p></div>
+    <div class="part-head"><b>Flow 2</b><h2>Save for next time</h2></div>
+    <p class="part-intro">Offered to guests on the confirmation screen, after the order is placed, so it never stands in the way. The phone number is already filled in from checkout.</p>
+    <div class="lane"><div class="node screen"><div class="k">Start</div><h3>Confirmation</h3><p>&quot;Save your allergies and address for next week? Just your phone number.&quot;</p></div>
 <div class="arrow"><svg width="22" height="22"><use href="#arr"/></svg></div>
-<div class="node check"><div class="k">Choice</div><h3>Save or skip?</h3><p>&quot;Save my details&quot; or &quot;No thanks&quot;.</p></div>
+<div class="node check"><div class="k">Choice</div><h3>Save or skip?</h3><p>&quot;Save&quot; or &quot;No thanks&quot;.</p></div>
 <div class="arrow"><svg width="22" height="22"><use href="#arr"/></svg></div>
-<div class="node step"><div class="k">Step 1</div><h3>Verify phone</h3><p>6-digit code by SMS or WhatsApp.</p></div>
+<div class="node step"><div class="k">Step 1</div><h3>Verify phone</h3><p>6-digit code by SMS.</p></div>
 <div class="arrow"><svg width="22" height="22"><use href="#arr"/></svg></div>
-<div class="node end"><div class="k">Done</div><h3>Account created</h3><p>Days, meals per day, allergies, address and this order are saved.</p></div></div>
+<div class="node end"><div class="k">Done</div><h3>Saved</h3><p>Allergies, address and this order are kept. Their name appears in the nav.</p></div></div>
     <div class="branches">
-      <div class="branch"><div class="if">&quot;No thanks&quot;?</div><svg width="20" height="20"><use href="#arr"/></svg><div class="then">Nothing is saved. They can still order as a guest next week.</div></div>
-      <div class="branch"><div class="if">Save the card?</div><svg width="20" height="20"><use href="#arr"/></svg><div class="then">A separate tick box, off by default. The card is stored by the payment provider, never by Greenbite.</div></div>
+      <div class="branch"><div class="if">&quot;No thanks&quot;?</div><svg width="20" height="20"><use href="#arr"/></svg><div class="then">Nothing is saved. They can order as a guest next week.</div></div>
     </div>
   </section>
 
   <section class="part">
     <div class="part-head"><b>Flow 3</b><h2>Log in</h2></div>
-    <p class="part-intro">No passwords. A returning customer taps "Log in" in the nav, enters their phone number and types the code they receive.</p>
-    <div class="lane"><div class="node screen"><div class="k">Start</div><h3>&quot;Log in&quot; in the nav</h3><p>Or &quot;Already have an account?&quot; during ordering.</p></div>
+    <p class="part-intro">No passwords. A phone number and a one-time code, then the customer goes straight back to the page they were on.</p>
+    <div class="lane"><div class="node screen"><div class="k">Start</div><h3>&quot;Log in&quot; in the nav</h3><p>Or &quot;Already ordered before? Log in&quot; at checkout.</p></div>
 <div class="arrow"><svg width="22" height="22"><use href="#arr"/></svg></div>
 <div class="node step"><div class="k">Step 1</div><h3>Phone number</h3><p>One field.</p></div>
 <div class="arrow"><svg width="22" height="22"><use href="#arr"/></svg></div>
@@ -198,54 +223,67 @@
 <div class="arrow"><svg width="22" height="22"><use href="#arr"/></svg></div>
 <div class="node step"><div class="k">Step 2</div><h3>Enter code</h3><p>6 digits, valid for 10 minutes.</p></div>
 <div class="arrow"><svg width="22" height="22"><use href="#arr"/></svg></div>
-<div class="node end"><div class="k">Done</div><h3>Account page</h3><p>Stays signed in on this device for 30 days.</p></div></div>
+<div class="node end"><div class="k">Done</div><h3>Back to the page</h3><p>Name in the nav. Allergies and address are ready.</p></div></div>
     <div class="branches">
-      <div class="branch"><div class="if">No account found?</div><svg width="20" height="20"><use href="#arr"/></svg><div class="then">&quot;No account with this number. Order this week&#39;s meals?&quot; Takes them to Flow 1.</div></div>
-      <div class="branch"><div class="if">Code wrong?</div><svg width="20" height="20"><use href="#arr"/></svg><div class="then">&quot;That code didn&#39;t work.&quot; Up to 5 tries, then a new code is needed.</div></div>
+      <div class="branch"><div class="if">No account found?</div><svg width="20" height="20"><use href="#arr"/></svg><div class="then">&quot;No account with this number yet. Order this week&#39;s meals and save your details at the end.&quot;</div></div>
+      <div class="branch"><div class="if">Code wrong?</div><svg width="20" height="20"><use href="#arr"/></svg><div class="then">&quot;That code didn&#39;t work.&quot; Up to 5 tries.</div></div>
       <div class="branch"><div class="if">Code not received or expired?</div><svg width="20" height="20"><use href="#arr"/></svg><div class="then bad">&quot;Resend code&quot; after 30 seconds.</div></div>
     </div>
   </section>
 
   <section class="part">
-    <div class="part-head"><b>Flow 4</b><h2>The account page</h2></div>
-    <p class="part-intro">The account exists to make next week's order faster and to keep a record. Its main button always leads to this week's menu.</p>
-    <div class="dash">
-      <div class="mock">
-        <div class="mock-bar"><strong>Hi Sara</strong><span>+44 •••• ••• 482</span></div>
-        <div class="mock-body">
-          <div class="cta-tile"><div><div class="big" style="font-family:Newsreader,serif;font-size:21px">This week&#39;s menu is live</div><div class="sm">Your days and meals are pre-filled</div></div><span class="b">Order this week</span></div>
-          <div class="tile"><div class="lbl">Favourites</div>
-            <div class="list"><div class="li"><span>Salmon Poke Bowl <span class="fav">Back this week</span></span><span>470 kcal</span></div><div class="li"><span>Herb Butter Salmon</span><span>Not on this menu</span></div></div></div>
-          <div class="two">
-            <div class="tile"><div class="lbl">Current order</div><div class="big">Mon–Fri</div><div class="sm">10 meals · next delivery tomorrow</div></div>
-            <div class="tile"><div class="lbl">Saved details</div><div class="sm" style="color:#1c1c1c">Weekdays · lunch &amp; dinner</div><div class="sm" style="color:#1c1c1c">No nuts · card •••• 4242</div></div>
-          </div>
-          <div class="tile"><div class="lbl">Past orders</div>
-            <div class="list"><div class="li"><span>Week of 8 Dec · 10 meals</span><span>$89.00</span></div><div class="li"><span>Week of 1 Dec · 8 meals</span><span>$79.00</span></div></div></div>
-        </div>
-      </div>
-      <div class="acts">
-        <div class="act"><h3>Order this week</h3><p>Opens this week&#39;s menu with days, meals per day and allergies pre-filled. Only the dishes need choosing.</p><div class="rule">Until orders close for the week</div></div>
-        <div class="act"><h3>Favourites</h3><p>Heart any dish. When a favourite returns on a new menu, it&#39;s marked &quot;Back this week&quot;.</p><div class="rule">Any time</div></div>
-        <div class="act"><h3>Past orders</h3><p>Every week ordered, with dishes, nutrition and receipts. Tap a dish to add it to favourites.</p><div class="rule">Any time</div></div>
-        <div class="act"><h3>Saved details</h3><p>Edit usual days, meals per day, allergies, address and card, or delete the account.</p><div class="rule">Applies to the next order</div></div>
-      </div>
+    <div class="part-head"><b>Flow 4</b><h2>When logged in</h2></div>
+    <p class="part-intro">No separate account dashboard. The customer's name in the nav opens two small pages; everything else is the normal website.</p>
+    <div class="navmock">
+      <div class="navbar"><span class="lg">Greenbite</span><span>Menus</span><span>Why Greenbite</span><span>Pricing</span><span>FAQ</span><span class="me">Sara ▾</span><span class="oc">Order this week</span></div>
+      <div class="drop"><div>My orders</div><div>My allergies &amp; address</div><div class="sep"></div><div>Log out</div></div>
+    </div>
+    <div class="pages2">
+      <div class="tile"><div class="lbl">My orders</div>
+        <div class="list"><div class="li"><span><b>This week</b> · Mon–Fri · 10 meals</span><span>Next delivery tomorrow</span></div><div class="li"><span>Week of 8 Dec · 10 meals</span><span>$89.00</span></div><div class="li"><span>Week of 1 Dec · 6 meals</span><span>$69.00</span></div></div>
+        <div class="sm" style="margin-top:8px">Tap a week to see each day&#39;s dishes and nutrition.</div></div>
+      <div class="tile"><div class="lbl">My allergies &amp; address</div>
+        <div class="chipsx"><span class="on">Nuts</span><span>Dairy</span><span>Gluten</span><span class="on">Shellfish</span><span>Eggs</span><span>Soy</span><span>Sesame</span></div>
+        <div class="sm" style="margin-top:12px;color:#1c1c1c">12 Park Lane, Flat 4 · Leave at front door</div>
+        <div class="sm" style="margin-top:8px">Dishes with these allergens are flagged on the menu. Customers can still add or remove anything.</div></div>
     </div>
   </section>
 
   <div class="rules">
-    <div class="r"><div class="k">New menu weekly</div><p>A fresh menu every week, so customers come back to choose new dishes.</p></div>
-    <div class="r"><div class="k">No subscription</div><p>Each order covers one week. Order the weeks you want, skip the rest. Nothing to cancel.</p></div>
+    <div class="r"><div class="k">New menu weekly</div><p>A fresh menu every week, so every order starts from this week&#39;s dishes.</p></div>
+    <div class="r"><div class="k">Week by week</div><p>Each order covers one week. Days and meals per day are chosen fresh each time. Nothing renews automatically.</p></div>
     <div class="r"><div class="k">Fresh daily</div><p>Each chosen day is cooked the night before and delivered 6–10am that morning.</p></div>
-    <div class="r"><div class="k">Phone only</div><p>An account needs just a phone number. Address and card are saved only if the customer chooses.</p></div>
+    <div class="r"><div class="k">Phone only</div><p>Logging in needs just a phone number. It remembers allergies and address, and lists past orders.</p></div>
   </div>
 
   <section class="part" style="margin-top:32px">
     <div class="part-head"><b>Why</b><h2>Design decisions</h2></div>
     <div class="why" style="margin-top:22px">
-      <div><h3>Weekly orders, not a subscription</h3><p>The menu changes every week, and &quot;no commitment&quot; lowers the fear of trying. There&#39;s no pause or cancel flow to design.</p></div>
-      <div><h3>Guest first, account after</h3><p>The account is offered after the first order is placed, as a time saver, so it never stands between the customer and their food.</p></div>
-      <div><h3>Favourites, not &quot;repeat last week&quot;</h3><p>Last week&#39;s dishes may not return, so the account remembers what customers loved and highlights it when it&#39;s back.</p></div>
+      <div><h3>No subscription</h3><p>The menu changes every week, so each order is a fresh choice. &quot;No commitment&quot; lowers the fear of trying, and there&#39;s no pause or cancel flow.</p></div>
+      <div><h3>The menu is the shop</h3><p>Ordering happens on the Menus page, with &quot;Your week&quot; beside the dishes, instead of a separate multi-page form.</p></div>
+      <div><h3>Remember only what helps</h3><p>Allergies and address are the only things worth saving. Favourites and usual days don&#39;t fit a menu that changes every week.</p></div>
+    </div>
+  </section>
+
+  <section class="part">
+    <div class="part-head"><b>Build</b><h2>How the prototype works, and the build plan</h2></div>
+    <p class="part-intro">This is a portfolio project, so everything runs in the visitor&#39;s browser. It looks and behaves like the real product, and nothing is sent anywhere.</p>
+    <div class="plan">
+      <div class="how">
+        <div><h3>Sample weekly menu</h3><p>Dishes, photos and nutrition come from a data file on the site, labelled with this week&#39;s dates.</p></div>
+        <div><h3>Browser storage</h3><p>The current order, the &quot;account&quot;, allergies, address and past orders are kept in the visitor&#39;s own browser only.</p></div>
+        <div><h3>Demo login code</h3><p>Any phone number works. The screen shows the code (123456) instead of sending an SMS.</p></div>
+        <div><h3>Demo payment</h3><p>A realistic checkout, but no money is taken. Login and checkout carry a small &quot;Demo&quot; tag.</p></div>
+      </div>
+      <div class="steps">
+        <div class="bstep is-done"><div class="n">0</div><div><h3>Homepage</h3><p>Landing page, menus preview, pricing, reviews, FAQ.</p></div><span class="st done">Done</span></div>
+        <div class="bstep"><div class="n">1</div><div><h3>Menus / ordering page</h3><p>Week setup bar, 7 menus with filters, dish details, &quot;Your week&quot; panel.</p></div><span class="st next">Next</span></div>
+        <div class="bstep"><div class="n">2</div><div><h3>Checkout</h3><p>Details, delivery area check, demo payment, confirmation.</p></div><span class="st todo">To do</span></div>
+        <div class="bstep"><div class="n">3</div><div><h3>Save for next time &amp; log in</h3><p>Phone number and demo code. Name appears in the nav.</p></div><span class="st todo">To do</span></div>
+        <div class="bstep"><div class="n">4</div><div><h3>My orders</h3><p>Current and past weeks, with each day&#39;s dishes.</p></div><span class="st todo">To do</span></div>
+        <div class="bstep"><div class="n">5</div><div><h3>My allergies &amp; address</h3><p>Allergen chips and address, used by the menu and checkout.</p></div><span class="st todo">To do</span></div>
+        <div class="bstep"><div class="n">6</div><div><h3>Connect everything</h3><p>Homepage buttons lead into ordering; final checks on phone and desktop.</p></div><span class="st todo">To do</span></div>
+      </div>
     </div>
   </section>
 </div>
