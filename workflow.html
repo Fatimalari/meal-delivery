@@ -1,0 +1,213 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Greenbite: subscription workflow</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=Newsreader:opsz,wght@6..72,400;6..72,500&display=swap" rel="stylesheet">
+<style>
+  :root { --g: #0b4f3a; --g2: #0e6249; --soft: #e7f0ea; --lime: #cdee55; --ink: #1c1c1c; --muted: #5b5b5b; --line: #dcdcd6; --orange: #c2552d; --bg: #f6f5f1; }
+  * { box-sizing: border-box; }
+  body { margin: 0; background: var(--bg); font-family: Inter, system-ui, sans-serif; color: var(--ink); -webkit-font-smoothing: antialiased; }
+  h1, h2, h3 { font-family: Newsreader, Georgia, serif; font-weight: 400; margin: 0; }
+  .wrap { width: min(1320px, 100% - 64px); margin: 0 auto; padding: 72px 0 96px; }
+  .top { display: flex; justify-content: space-between; align-items: end; gap: 40px; margin-bottom: 56px; }
+  .eyebrow { font-size: 13px; letter-spacing: .14em; text-transform: uppercase; color: var(--g); margin: 0 0 10px; font-weight: 600; }
+  h1 { font-size: 56px; line-height: 1.05; color: var(--g); }
+  .top p { max-width: 460px; font-size: 16px; line-height: 1.6; color: var(--muted); margin: 0; }
+  .legend { display: flex; gap: 22px; flex-wrap: wrap; font-size: 13px; color: var(--muted); margin-top: 18px; }
+  .legend span { display: flex; align-items: center; gap: 8px; }
+  .legend i { width: 14px; height: 14px; border-radius: 4px; display: inline-block; }
+
+  .part { background: #fff; border: 1px solid var(--line); border-radius: 22px; padding: 40px 40px 44px; margin-bottom: 36px; }
+  .part-head { display: flex; align-items: baseline; gap: 16px; margin-bottom: 32px; }
+  .part-head b { font-size: 12px; font-weight: 600; background: var(--g); color: #fff; padding: 6px 12px; border-radius: 99px; letter-spacing: .04em; }
+  .part-head h2 { font-size: 32px; }
+  .part-head span { font-size: 14px; color: var(--muted); }
+
+  /* step row */
+  .flow { display: grid; gap: 0; align-items: stretch; }
+  .flow.six { grid-template-columns: repeat(6, 1fr); }
+  .step { position: relative; padding: 0 14px; }
+  .step:not(:last-child)::after { content: ""; position: absolute; top: 25px; right: -7px; width: 14px; height: 14px; border-top: 2px solid var(--g); border-right: 2px solid var(--g); transform: rotate(45deg); }
+  .step:not(:last-child)::before { content: ""; position: absolute; top: 32px; left: 66px; right: 0; height: 2px; background: var(--g); opacity: .25; }
+  .num { width: 52px; height: 52px; border-radius: 50%; background: var(--g); color: var(--lime); display: grid; place-items: center; font-family: Newsreader, serif; font-size: 24px; position: relative; z-index: 1; }
+  .step h3 { font-size: 22px; margin: 18px 0 8px; line-height: 1.15; }
+  .step p { font-size: 13.5px; line-height: 1.55; color: var(--muted); margin: 0 0 14px; }
+  .ui { background: var(--bg); border: 1px solid var(--line); border-radius: 12px; padding: 12px; font-size: 12px; }
+  .ui .lbl { font-size: 10.5px; text-transform: uppercase; letter-spacing: .1em; color: var(--muted); margin-bottom: 8px; font-weight: 600; }
+  .chips { display: flex; flex-wrap: wrap; gap: 5px; }
+  .chip { padding: 5px 8px; border-radius: 99px; background: #fff; border: 1px solid var(--line); font-size: 11.5px; }
+  .chip.on { background: var(--g); border-color: var(--g); color: #fff; }
+  .chip.alt { background: var(--lime); border-color: var(--lime); color: var(--g); font-weight: 600; }
+  .days { display: grid; grid-template-columns: repeat(7, 1fr); gap: 4px; }
+  .days span { text-align: center; padding: 6px 0; border-radius: 6px; background: #fff; border: 1px solid var(--line); font-size: 10.5px; }
+  .days span.on { background: var(--g); color: #fff; border-color: var(--g); }
+  .row { display: flex; justify-content: space-between; gap: 10px; padding: 4px 0; border-bottom: 1px dashed var(--line); }
+  .row:last-child { border: 0; }
+  .row strong { font-weight: 600; text-align: right; }
+  .tot { margin-top: 6px; padding-top: 6px; border-top: 1px solid var(--line); display: flex; justify-content: space-between; font-weight: 600; color: var(--g); }
+  .dec { margin-top: 10px; background: #fff7e6; border: 1px solid #f1d9a6; border-radius: 10px; padding: 9px 10px; font-size: 12px; line-height: 1.45; color: #6b4b12; }
+  .dec b { color: #8a5a00; }
+
+  /* weekly loop */
+  .loop { display: grid; grid-template-columns: repeat(5, 1fr); gap: 16px; position: relative; }
+  .card { border-radius: 16px; padding: 20px 18px 18px; background: var(--soft); position: relative; }
+  .card .when { font-size: 11px; font-weight: 600; letter-spacing: .1em; text-transform: uppercase; color: var(--g2); }
+  .card h3 { font-size: 21px; margin: 8px 0 8px; color: var(--g); }
+  .card p { font-size: 13.5px; line-height: 1.55; color: #3d4a44; margin: 0; }
+  .card.auto { background: #fff7e6; }
+  .card.auto .when, .card.auto h3 { color: #8a5a00; }
+  .card.dark { background: var(--g); }
+  .card.dark .when { color: var(--lime); }
+  .card.dark h3 { color: #fff; }
+  .card.dark p { color: #cfe0d6; }
+  .loop-back { margin-top: 18px; display: flex; align-items: center; gap: 12px; font-size: 13.5px; color: var(--g); font-weight: 500; }
+  .loop-back svg { flex: none; }
+
+  /* day timeline */
+  .timeline { display: grid; grid-template-columns: repeat(7, 1fr); gap: 10px; }
+  .day { border: 1px solid var(--line); border-radius: 14px; padding: 14px 12px; min-height: 150px; background: #fff; }
+  .day .d { font-family: Newsreader, serif; font-size: 20px; }
+  .day .s { font-size: 11px; color: var(--muted); margin: 2px 0 10px; }
+  .pill { display: block; font-size: 11.5px; padding: 6px 8px; border-radius: 8px; margin-bottom: 5px; line-height: 1.3; }
+  .p-del { background: var(--g); color: #fff; }
+  .p-meal { background: var(--soft); color: var(--g); }
+  .p-lock { background: #fdecec; color: #9a2b2b; }
+  .p-skip { background: #f0f0ec; color: var(--muted); }
+  .day.off { background: repeating-linear-gradient(135deg, #fafaf7 0 8px, #f3f3ee 8px 16px); }
+
+  /* account actions */
+  .actions { display: grid; grid-template-columns: repeat(4, 1fr); gap: 16px; }
+  .act { border: 1px solid var(--line); border-radius: 14px; padding: 18px; }
+  .act h3 { font-size: 20px; margin-bottom: 6px; }
+  .act p { font-size: 13.5px; color: var(--muted); line-height: 1.55; margin: 0; }
+  .act .rule { margin-top: 10px; font-size: 12px; font-weight: 600; color: var(--orange); }
+
+  .rules { display: grid; grid-template-columns: repeat(3, 1fr); gap: 16px; }
+  .r { background: var(--g); color: #fff; border-radius: 16px; padding: 22px; }
+  .r .k { font-family: Newsreader, serif; font-size: 34px; color: var(--lime); line-height: 1; }
+  .r p { margin: 8px 0 0; font-size: 14px; color: #d4e4da; line-height: 1.5; }
+</style>
+</head>
+<body>
+<div class="wrap">
+  <div class="top">
+    <div>
+      <p class="eyebrow">Greenbite · Product workflow</p>
+      <h1>How a customer subscribes,<br>chooses and gets fed daily</h1>
+      <div class="legend">
+        <span><i style="background:#0b4f3a"></i>Customer step</span>
+        <span><i style="background:#fff7e6;border:1px solid #f1d9a6"></i>Decision or automatic step</span>
+        <span><i style="background:#e7f0ea"></i>Weekly routine</span>
+      </div>
+    </div>
+    <p>Meals are cooked and delivered fresh every morning, so the customer chooses days and meals for the week, pays weekly, and can still change any day up to 48 hours before it arrives.</p>
+  </div>
+
+  <!-- PART 1 -->
+  <section class="part">
+    <div class="part-head"><b>Part 1</b><h2>Signing up</h2><span>First visit, about 3 minutes</span></div>
+    <div class="flow six">
+      <div class="step">
+        <div class="num">1</div>
+        <h3>Choose a plan</h3>
+        <p>Pick a fixed diet plan, or build your own from every menu.</p>
+        <div class="ui"><div class="lbl">Plan</div><div class="chips"><span class="chip">High protein</span><span class="chip on">Low carb</span><span class="chip">Keto</span><span class="chip alt">Build your own</span></div></div>
+        <div class="dec"><b>Fixed plan:</b> meals come from that diet's menu.<br><b>Build your own:</b> mix from all 7 menus.</div>
+      </div>
+      <div class="step">
+        <div class="num">2</div>
+        <h3>Pick delivery days</h3>
+        <p>Choose the days you want fresh meals. Each chosen day is a delivery.</p>
+        <div class="ui"><div class="lbl">Days</div><div class="days"><span class="on">M</span><span class="on">T</span><span class="on">W</span><span class="on">T</span><span class="on">F</span><span>S</span><span>S</span></div></div>
+        <div class="dec">Quick presets: <b>Weekdays</b>, <b>Full week</b>, or <b>custom days</b>.</div>
+      </div>
+      <div class="step">
+        <div class="num">3</div>
+        <h3>Meals per day</h3>
+        <p>Choose which meals each day covers. The price per meal drops as the box grows.</p>
+        <div class="ui"><div class="lbl">Each day</div><div class="chips"><span class="chip">Breakfast</span><span class="chip on">Lunch</span><span class="chip on">Dinner</span></div>
+          <div class="tot" style="margin-top:10px"><span>10 meals / week</span><span>$8.90 each</span></div></div>
+      </div>
+      <div class="step">
+        <div class="num">4</div>
+        <h3>Fill the week</h3>
+        <p>Add meals to each day, like a cart, or tap "Let us choose" to fill it with chef's picks.</p>
+        <div class="ui"><div class="lbl">Monday</div>
+          <div class="row"><span>Lunch</span><strong>Salmon Poke Bowl</strong></div>
+          <div class="row"><span>Dinner</span><strong>Green Goddess Bowl</strong></div>
+          <div class="tot"><span>8 of 10 chosen</span><span>avg 31g protein</span></div></div>
+        <div class="dec"><b>Not finished?</b> Empty slots are filled with chef's picks for your plan.</div>
+      </div>
+      <div class="step">
+        <div class="num">5</div>
+        <h3>Your details</h3>
+        <p>Address, delivery notes and allergies. Meals with your allergens are hidden from then on.</p>
+        <div class="ui"><div class="lbl">Delivery</div>
+          <div class="row"><span>Window</span><strong>6–10am</strong></div>
+          <div class="row"><span>Leave at</span><strong>Front door</strong></div>
+          <div class="row"><span>Allergies</span><strong>Nuts</strong></div></div>
+      </div>
+      <div class="step">
+        <div class="num">6</div>
+        <h3>Review &amp; pay</h3>
+        <p>Pay for the first week now. Every week after is charged automatically, only for what's in the box.</p>
+        <div class="ui"><div class="lbl">This week</div>
+          <div class="row"><span>10 meals × $8.90</span><strong>$89.00</strong></div>
+          <div class="row"><span>First week −10%</span><strong>−$8.90</strong></div>
+          <div class="row"><span>Delivery</span><strong>Free</strong></div>
+          <div class="tot"><span>Total</span><span>$80.10</span></div></div>
+      </div>
+    </div>
+  </section>
+
+  <!-- PART 2 -->
+  <section class="part">
+    <div class="part-head"><b>Part 2</b><h2>Every week after</h2><span>Runs automatically; the customer only steps in to make changes</span></div>
+    <div class="loop">
+      <div class="card"><div class="when">Friday</div><h3>Next week opens</h3><p>Next week's menu goes live. The box is pre-filled with your last choices or chef's picks.</p></div>
+      <div class="card"><div class="when">Saturday · Sunday</div><h3>Reminder</h3><p>"Your meals for next week are ready. Swap anything you like." One tap to review.</p></div>
+      <div class="card"><div class="when">Any time</div><h3>Swap, add, skip</h3><p>Change meals, add extras or skip a day. Each day locks 48 hours before delivery.</p></div>
+      <div class="card auto"><div class="when">Saturday night</div><h3>Weekly charge</h3><p>The coming week is charged for exactly what's booked. Skipped days aren't charged; later changes are adjusted next week.</p></div>
+      <div class="card dark"><div class="when">Each chosen day, 6–10am</div><h3>Fresh delivery</h3><p>That day's meals, cooked the night before, arrive at the door with heating steps on every label.</p></div>
+    </div>
+    <div class="loop-back"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M4 12a8 8 0 0113.7-5.7M20 12a8 8 0 01-13.7 5.7M17 3v4h-4M7 21v-4h4"/></svg>Then it repeats for the next week, until the customer pauses or cancels.</div>
+  </section>
+
+  <!-- PART 3 -->
+  <section class="part">
+    <div class="part-head"><b>Part 3</b><h2>A week with daily delivery</h2><span>Example: weekdays, lunch and dinner</span></div>
+    <div class="timeline">
+      <div class="day"><div class="d">Mon</div><div class="s">Delivery 6–10am</div><span class="pill p-del">Delivered</span><span class="pill p-meal">Lunch · Salmon Poke</span><span class="pill p-meal">Dinner · Green Goddess</span></div>
+      <div class="day"><div class="d">Tue</div><div class="s">Delivery 6–10am</div><span class="pill p-del">Delivered</span><span class="pill p-meal">Lunch · Kale Crunch</span><span class="pill p-meal">Dinner · Herb Salmon</span></div>
+      <div class="day"><div class="d">Wed</div><div class="s">Delivery 6–10am</div><span class="pill p-del">Delivered</span><span class="pill p-meal">Lunch · Egg &amp; Avocado</span><span class="pill p-meal">Dinner · Coconut Curry</span><span class="pill p-lock">Friday is now locked</span></div>
+      <div class="day"><div class="d">Thu</div><div class="s">Skipped by customer</div><span class="pill p-skip">Skipped, not charged</span></div>
+      <div class="day"><div class="d">Fri</div><div class="s">Delivery 6–10am</div><span class="pill p-del">Delivered</span><span class="pill p-meal">Lunch · Poke Bowl</span><span class="pill p-meal">Dinner · Chef's pick</span></div>
+      <div class="day off"><div class="d">Sat</div><div class="s">No delivery</div></div>
+      <div class="day off"><div class="d">Sun</div><div class="s">No delivery</div></div>
+    </div>
+  </section>
+
+  <!-- PART 4 -->
+  <section class="part">
+    <div class="part-head"><b>Part 4</b><h2>What the customer can change</h2><span>From their account, any time</span></div>
+    <div class="actions">
+      <div class="act"><h3>Swap a meal</h3><p>Replace any meal with another from your plan, or from any menu on Build your own.</p><div class="rule">Until 48h before that day</div></div>
+      <div class="act"><h3>Skip a day or week</h3><p>No delivery and no charge for the skipped days. Ideal for travel or a dinner out.</p><div class="rule">Until 48h before that day</div></div>
+      <div class="act"><h3>Change days or plan</h3><p>Move to weekends, add breakfast, or switch from Keto to Build your own.</p><div class="rule">Starts from next week</div></div>
+      <div class="act"><h3>Pause or cancel</h3><p>Pause for up to 4 weeks, or cancel with no fee. Already-locked days are still delivered.</p><div class="rule">Any time, no contract</div></div>
+    </div>
+  </section>
+
+  <!-- RULES -->
+  <div class="rules">
+    <div class="r"><div class="k">48 hours</div><p>Each day locks 48 hours before delivery, so the kitchen knows exactly what to cook.</p></div>
+    <div class="r"><div class="k">Never empty</div><p>If the customer doesn't choose, the slot is filled with chef's picks that fit their plan and allergies.</p></div>
+    <div class="r"><div class="k">Pay weekly</div><p>Charged once a week for exactly what's booked. Skipped days are never charged.</p></div>
+  </div>
+</div>
+</body>
+</html>
