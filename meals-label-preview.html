@@ -77,11 +77,12 @@
 .g2 .wk-info { display: grid; gap: 3px; }
 .g2 .wk-info strong { font-family: Newsreader, Georgia, serif; font-weight: 400; font-size: 22px; line-height: 1.15; color: #0b4f3a; }
 .g2 .wk-meta { font-size: 13.5px; color: var(--muted); }
-.g2 .wk-new2 { display: inline-flex; align-items: center; gap: 8px; font-size: 13.5px; color: var(--muted); margin-top: 6px; }
-.g2 .btn { margin-left: auto; }
+.g2 .wk-new2 { display: inline-flex; align-items: center; gap: 8px; font-size: 13.5px; color: var(--muted); margin-left: auto; }
+.g2 .btn { margin-left: 8px; }
 @media (max-width: 900px) {
   .wk-bar.g2 { flex-wrap: wrap; gap: 14px 14px; }
   .g2 .wk-info { flex: 1; }
+  .g2 .wk-new2 { flex-basis: 100%; margin: -6px 0 0 66px; }
   .g2 .btn { margin-left: 0; width: 100%; justify-content: center; }
 }
 </style>
@@ -207,8 +208,8 @@
       <div class="wk-info">
         <strong>This week&#39;s menu</strong>
         <span class="wk-meta">21–27 December · 23 dishes</span>
-        <span class="wk-new2"><span class="new-chip">New</span>8 new dishes this week</span>
       </div>
+      <span class="wk-new2"><span class="new-chip">New</span>8 new dishes this week</span>
       <a class="btn btn-sm" href="#pricing">Subscribe this week</a>
     </div>
     <div class="menu-layout">
