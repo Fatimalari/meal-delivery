@@ -77,7 +77,16 @@
   <div class="wrap">
     <div class="head">
       <h2>A glimpse into yummiest diet friendly meals</h2>
-      <p class="small">Every meal shows its calories, protein, carbs and fat, so you always know what you're eating.</p>
+      <p class="small meals-sub">Every meal shows its calories, protein, carbs and fat, so you always know what you're eating. A new menu arrives every Friday.</p>
+    </div>
+    <div class="wk-bar">
+      <span class="wk-cal"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="5" width="18" height="16" rx="2"/><path d="M3 10h18M8 3v4M16 3v4"/></svg></span>
+      <div class="wk-info">
+        <strong>This week&#39;s menu</strong>
+        <span class="wk-meta">21–27 December · 23 dishes</span>
+      </div>
+      <span class="wk-new"><span class="new-chip">New</span>8 new dishes this week</span>
+      <a class="btn btn-sm" href="#pricing">Subscribe this week</a>
     </div>
     <div class="menu-layout">
       <div class="menu-list" role="tablist" aria-label="Menus" aria-orientation="vertical" id="menu-list"></div>
@@ -266,6 +275,7 @@ const dishes = {
   'v-jar':       ['Tofu Quinoa Jar Salad', 'Layers of quinoa, tomatoes, red cabbage, avocado and marinated tofu.', 430, 21, 40],
   'v-rainbow':   ['Rainbow Build-Your-Own Bowl', 'Pick your base, beans, greens and toppings from a dozen fresh vegetables.', 410, 16, 46],
 };
+const newThisWeek = new Set(['hp-chicken', 'meal-3', 'hp-shrimp', 'lc-poke', 'k-curry', 'veg-paneer', 'v-chickpea', 'v-jar']);
 const menus = [
   ['protein',    'High protein',    '35–46g protein in every meal, for active days and muscle recovery.', ['hp-chicken', 'meal-2', 'meal-3', 'hp-burrito', 'hp-shrimp', 'hp-wrap']],
   ['lowcarb',    'Low carb',        'Lighter, carb-conscious meals with under 30g carbs each.', ['meal-1', 'lc-poke', 'lc-kale', 'plan-lowcarb', 'meal-4', 'lc-herb']],
@@ -302,6 +312,7 @@ function showMenu(key, focus) {
       const [name, desc, kcal, p, c] = dishes[id];
       return `
       <article class="meal">
+        ${newThisWeek.has(id) ? '<span class="new-badge">New</span>' : ''}
         <img src="assets/${id}.jpg" alt="${name}">
         <h3>${name}</h3>
         <p>${desc}</p>
