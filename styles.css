@@ -222,6 +222,11 @@ html { scroll-padding-top: 110px; }
 .price.featured .btn { background: #fff; color: var(--dark); }
 .price.featured .btn:hover { background: #cdee55; }
 .badge { position: absolute; top: -14px; left: 50%; transform: translateX(-50%); background: #cdee55; color: #0b3d2e; font-size: 12px; font-weight: 600; letter-spacing: .04em; padding: 7px 14px; border-radius: 999px; white-space: nowrap; box-shadow: 0 6px 14px rgba(0, 0, 0, .12); }
+/* Two plans */
+.price-grid.two { grid-template-columns: repeat(2, 1fr); max-width: 860px; gap: 22px; }
+.price-grid.two .price { padding: 32px 30px 28px; }
+.price-grid.two .amount { font-size: 58px; }
+.price-grid.two h3 { font-size: 28px; }
 /* Build your own */
 .price.flex { background: #f3f8f5; border: 1.5px dashed #9bbcab; }
 .price.flex .badge { background: #fff; color: var(--dark); border: 1px solid #9bbcab; box-shadow: none; }
@@ -314,7 +319,7 @@ html { scroll-padding-top: 110px; }
 .footer a:focus-visible { outline: 2px solid #b6d9a2; outline-offset: 3px; border-radius: 4px; }
 
 /* Responsive */
-@media (max-width: 1200px) and (min-width: 901px) { .price-grid { grid-template-columns: repeat(2, 1fr); gap: 28px 18px; } }
+
 @media (max-width: 1100px) {
   .nav { padding-left: 18px; gap: 12px; }
   .nav-links { display: none; position: absolute; top: calc(100% + 8px); left: 0; right: 0; flex-direction: column; gap: 2px; padding: 10px; background: #2b2826; border-radius: 18px; box-shadow: 0 14px 34px rgba(0, 0, 0, .18); }
@@ -344,6 +349,7 @@ html { scroll-padding-top: 110px; }
   .meal-grid, .price-grid, .rev-slider, .faq-b { grid-template-columns: 1fr; }
   .price-grid { gap: 32px; }
   .price.featured { order: -1; }
+  .price-grid.two { grid-template-columns: 1fr; gap: 32px; }
   .amount { font-size: 54px; }
   .rev-slider, .faq-b { gap: 40px; }
   .rev-photo img { aspect-ratio: 4 / 3; }
