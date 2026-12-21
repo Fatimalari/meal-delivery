@@ -1,0 +1,96 @@
+<!DOCTYPE html>
+<html lang="en" class="accent">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Preview: How it works · Greenbite: High protein and low carb meals, delivered weekly</title>
+<meta name="description" content="Fresh high protein and low carb meals, cooked for your diet plan and delivered weekly.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=Newsreader:opsz,wght@6..72,400;6..72,500&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="styles.css">
+<link rel="stylesheet" href="annotations.css">
+<link rel="stylesheet" href="theme-accent.css">
+<style>
+.optlab { display: flex; gap: 12px; align-items: baseline; padding-top: 56px; }
+.optlab b { font-size: 12px; background: #111; color: #fff; padding: 5px 10px; border-radius: 99px; white-space: nowrap; }
+.optlab span { font-size: 14px; color: var(--muted); }
+.hiw { padding: 64px 0 96px; border-bottom: 1px solid var(--line); }
+.hiw h3 { font-family: Newsreader, Georgia, serif; font-weight: 400; }
+/* A */
+.hw-a { display: grid; grid-template-columns: repeat(4, 1fr); gap: 32px; position: relative; }
+.hw-a::before { content: ""; position: absolute; top: 32px; left: 12%; right: 12%; border-top: 2px dashed #c9dccf; }
+.hw-a .st { text-align: center; position: relative; }
+.hw-a .ic { width: 64px; height: 64px; border-radius: 50%; background: var(--dark); color: #cdee55; display: grid; place-items: center; margin: 0 auto 20px; position: relative; box-shadow: 0 0 0 8px #fff; }
+.hw-a .ic span { position: absolute; top: -4px; right: -4px; width: 22px; height: 22px; border-radius: 50%; background: #cdee55; color: #0b3d2e; font-size: 12px; font-weight: 700; display: grid; place-items: center; }
+.hw-a h3 { font-size: 22px; margin-bottom: 8px; }
+.hw-a p { font-size: 14px; color: var(--muted); line-height: 1.55; margin: 0 auto; max-width: 240px; }
+/* B */
+.hw-b { display: grid; grid-template-columns: repeat(4, 1fr); gap: 22px; }
+.hw-b .ph { position: relative; border-radius: 16px; overflow: hidden; aspect-ratio: 4/3.4; margin-bottom: 18px; }
+.hw-b .ph img { width: 100%; height: 100%; object-fit: cover; }
+.hw-b .ph span { position: absolute; left: 12px; bottom: 10px; font-family: Newsreader, Georgia, serif; font-size: 44px; color: #fff; text-shadow: 0 2px 12px rgba(0,0,0,.35); }
+.hw-b h3 { font-size: 22px; margin-bottom: 6px; }
+.hw-b p { font-size: 14px; color: var(--muted); line-height: 1.55; margin: 0; }
+/* C */
+.hw-c { display: grid; grid-template-columns: 1fr 1fr; gap: 72px; align-items: center; }
+.tl { list-style: none; padding: 0; margin: 0 0 32px; display: grid; gap: 0; }
+.tl li { display: grid; grid-template-columns: 44px 1fr; gap: 18px; position: relative; padding-bottom: 26px; }
+.tl li:not(:last-child)::before { content: ""; position: absolute; left: 21px; top: 44px; bottom: 0; width: 2px; background: #dbe8df; }
+.tl .n { width: 44px; height: 44px; border-radius: 50%; border: 2px solid var(--dark); color: var(--dark); display: grid; place-items: center; font-family: Newsreader, Georgia, serif; font-size: 20px; background: #fff; }
+.tl h3 { font-size: 22px; margin: 6px 0 4px; }
+.tl p { font-size: 14.5px; color: var(--muted); margin: 0; line-height: 1.55; }
+.c-img { width: 100%; aspect-ratio: 4/5; object-fit: cover; border-radius: 20px; }
+/* D */
+.hiw.dark { background: var(--dark); color: #fff; border: 0; padding-top: 90px; }
+.hiw.dark h2 { color: #fff; } .hiw.dark .small { color: rgba(255,255,255,.72); }
+.hw-d { display: grid; grid-template-columns: repeat(4, 1fr); gap: 0; }
+.hw-d .st { padding: 6px 28px 6px 0; border-left: 1px solid rgba(255,255,255,.16); padding-left: 28px; }
+.hw-d .st:first-child { border-left: 0; padding-left: 0; }
+.hw-d .big { font-family: Newsreader, Georgia, serif; font-size: 72px; line-height: 1; color: #cdee55; }
+.hw-d h3 { font-size: 24px; color: #fff; margin: 18px 0 8px; }
+.hw-d p { font-size: 14px; color: rgba(255,255,255,.72); line-height: 1.55; margin: 0; }
+/* E */
+.hw-e { max-width: 1100px; margin: 0 auto; }
+.track { display: grid; grid-template-columns: 1fr 2.4fr 5fr; gap: 6px; margin-bottom: 30px; }
+.seg { border-radius: 12px; padding: 14px 16px; }
+.seg b { display: block; font-size: 12px; font-weight: 600; letter-spacing: .1em; text-transform: uppercase; }
+.seg span { font-size: 13.5px; }
+.s1 { background: #cdee55; color: #0b3d2e; }
+.s2 { background: #e7f0ea; color: var(--dark); }
+.s3 { background: var(--dark); color: #fff; }
+.s3 span { color: rgba(255,255,255,.8); }
+.ev { display: grid; grid-template-columns: repeat(4, 1fr); gap: 18px; }
+.evc { display: flex; gap: 14px; align-items: flex-start; }
+.evc .ic { width: 42px; height: 42px; flex: none; border-radius: 12px; background: #e7f0ea; color: var(--dark); display: grid; place-items: center; }
+.evc h3 { font-size: 19px; margin: 2px 0 4px; }
+.evc p { font-size: 13.5px; color: var(--muted); line-height: 1.5; margin: 0; }
+/* F */
+.hw-f { display: grid; grid-template-columns: repeat(4, 1fr); gap: 18px; }
+.hw-f .st { background: #f3f8f5; border-radius: 18px; padding: 28px 24px; }
+.hw-f .ic { width: 52px; height: 52px; border-radius: 14px; background: #fff; color: var(--dark); display: grid; place-items: center; margin-bottom: 22px; box-shadow: 0 4px 12px rgba(11,79,58,.08); }
+.hw-f .num { font-size: 12px; font-weight: 600; letter-spacing: .1em; text-transform: uppercase; color: var(--dark); }
+.hw-f h3 { font-size: 22px; margin: 8px 0 8px; }
+.hw-f p { font-size: 14px; color: var(--muted); line-height: 1.55; margin: 0; }
+@media (max-width: 900px) {
+  .hw-a, .hw-b, .hw-d, .ev, .hw-f, .hw-c { grid-template-columns: 1fr; gap: 28px; }
+  .hw-a::before { display: none; }
+  .hw-d .st { border-left: 0; padding-left: 0; border-top: 1px solid rgba(255,255,255,.16); padding-top: 22px; }
+  .hw-d .st:first-child { border-top: 0; padding-top: 0; }
+  .track { grid-template-columns: 1fr; }
+  .c-img { aspect-ratio: 4/3; }
+}
+</style>
+</head>
+<body>
+<div class="wrap optlab"><b>Option A</b><span>Four icon steps in a row, joined by a dashed line. Simple and familiar.</span></div><section class="hiw"><div class="wrap"><div class="head center"><h2>How it works</h2><p class="small">Healthy meals for your week, in four simple steps.</p></div><div class="hw-a"><div class="st"><div class="ic"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="5" width="18" height="16" rx="2"/><path d="M3 10h18M8 3v4M16 3v4"/></svg><span>1</span></div><h3>A new menu every Friday</h3><p>23 dishes each week, 8 of them new. Browse before you choose.</p></div><div class="st"><div class="ic"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 5h10M9 12h10M9 19h10M4 5h.01M4 12h.01M4 19h.01"/></svg><span>2</span></div><h3>Choose your plan</h3><p>The Weekly plan with 14 meals, or build your own week.</p></div><div class="st"><div class="ic"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 13h18M5 13a7 7 0 0114 0M12 6V4M2 17h20"/></svg><span>3</span></div><h3>Pick your diet and dishes</h3><p>Any menu, same price. Dishes with your allergens are flagged.</p></div><div class="st"><div class="ic"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 7h11v9H3zM14 10h4l3 3v3h-7M7 19a2 2 0 100-4 2 2 0 000 4zM17 19a2 2 0 100-4 2 2 0 000 4z"/></svg><span>4</span></div><h3>Fresh every morning</h3><p>Cooked the night before, at your door 6–10am. Heat and eat.</p></div></div></div></section><div class="wrap optlab"><b>Option B</b><span>Photo steps: each step has an image with a big number. Warmer and more visual.</span></div><section class="hiw"><div class="wrap"><div class="head"><h2>How it works</h2><p class="small">Healthy meals for your week, in four simple steps.</p></div><div class="hw-b"><div class="st"><div class="ph"><img src="assets/lc-poke.jpg" alt=""><span>01</span></div><h3>A new menu every Friday</h3><p>23 dishes each week, 8 of them new. Browse before you choose.</p></div><div class="st"><div class="ph"><img src="assets/subscribe.jpg" alt=""><span>02</span></div><h3>Choose your plan</h3><p>The Weekly plan with 14 meals, or build your own week.</p></div><div class="st"><div class="ph"><img src="assets/meal-1.jpg" alt=""><span>03</span></div><h3>Pick your diet and dishes</h3><p>Any menu, same price. Dishes with your allergens are flagged.</p></div><div class="st"><div class="ph"><img src="assets/cta.jpg" alt=""><span>04</span></div><h3>Fresh every morning</h3><p>Cooked the night before, at your door 6–10am. Heat and eat.</p></div></div></div></section><div class="wrap optlab"><b>Option C</b><span>Numbered timeline on the left with a photo on the right, plus a Subscribe button.</span></div><section class="hiw"><div class="wrap hw-c"><div><div class="head"><h2>How it works</h2><p class="small">Healthy meals for your week, in four simple steps.</p></div><ol class="tl"><li><span class="n">1</span><div><h3>A new menu every Friday</h3><p>23 dishes each week, 8 of them new. Browse before you choose.</p></div></li><li><span class="n">2</span><div><h3>Choose your plan</h3><p>The Weekly plan with 14 meals, or build your own week.</p></div></li><li><span class="n">3</span><div><h3>Pick your diet and dishes</h3><p>Any menu, same price. Dishes with your allergens are flagged.</p></div></li><li><span class="n">4</span><div><h3>Fresh every morning</h3><p>Cooked the night before, at your door 6–10am. Heat and eat.</p></div></li></ol><a class="btn" href="#pricing">Subscribe this week</a></div><img class="c-img" src="assets/about.jpg" alt=""></div></section><div class="wrap optlab"><b>Option D</b><span>Dark green band with large serif numbers. Bold, matches the footer.</span></div><section class="hiw dark"><div class="wrap"><div class="head center"><h2>How it works</h2><p class="small">Healthy meals for your week, in four simple steps.</p></div><div class="hw-d"><div class="st"><span class="big">01</span><h3>A new menu every Friday</h3><p>23 dishes each week, 8 of them new. Browse before you choose.</p></div><div class="st"><span class="big">02</span><h3>Choose your plan</h3><p>The Weekly plan with 14 meals, or build your own week.</p></div><div class="st"><span class="big">03</span><h3>Pick your diet and dishes</h3><p>Any menu, same price. Dishes with your allergens are flagged.</p></div><div class="st"><span class="big">04</span><h3>Fresh every morning</h3><p>Cooked the night before, at your door 6–10am. Heat and eat.</p></div></div></div></section><div class="wrap optlab"><b>Option E</b><span>A week timeline: Friday menu, the weekend to choose, then daily delivery. Explains the weekly rhythm.</span></div><section class="hiw"><div class="wrap"><div class="head center"><h2>How it works</h2><p class="small">Healthy meals for your week, in four simple steps.</p></div>
+<div class="hw-e">
+  <div class="track">
+    <div class="seg s1"><b>Fri</b><span>New menu</span></div>
+    <div class="seg s2"><b>Fri – Sun</b><span>Choose your plan, diet and dishes</span></div>
+    <div class="seg s3"><b>Mon – Sun</b><span>Fresh delivery every morning, 6–10am</span></div>
+  </div>
+  <div class="ev"><div class="evc"><div class="ic"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="5" width="18" height="16" rx="2"/><path d="M3 10h18M8 3v4M16 3v4"/></svg></div><div><h3>A new menu every Friday</h3><p>23 dishes each week, 8 of them new. Browse before you choose.</p></div></div><div class="evc"><div class="ic"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 5h10M9 12h10M9 19h10M4 5h.01M4 12h.01M4 19h.01"/></svg></div><div><h3>Choose your plan</h3><p>The Weekly plan with 14 meals, or build your own week.</p></div></div><div class="evc"><div class="ic"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 13h18M5 13a7 7 0 0114 0M12 6V4M2 17h20"/></svg></div><div><h3>Pick your diet and dishes</h3><p>Any menu, same price. Dishes with your allergens are flagged.</p></div></div><div class="evc"><div class="ic"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 7h11v9H3zM14 10h4l3 3v3h-7M7 19a2 2 0 100-4 2 2 0 000 4zM17 19a2 2 0 100-4 2 2 0 000 4z"/></svg></div><div><h3>Fresh every morning</h3><p>Cooked the night before, at your door 6–10am. Heat and eat.</p></div></div></div>
+</div></div></section><div class="wrap optlab"><b>Option F</b><span>Four soft cards with an icon, step label and short text.</span></div><section class="hiw"><div class="wrap"><div class="head center"><h2>How it works</h2><p class="small">Healthy meals for your week, in four simple steps.</p></div><div class="hw-f"><div class="st"><div class="ic"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="5" width="18" height="16" rx="2"/><path d="M3 10h18M8 3v4M16 3v4"/></svg></div><span class="num">Step 1</span><h3>A new menu every Friday</h3><p>23 dishes each week, 8 of them new. Browse before you choose.</p></div><div class="st"><div class="ic"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 5h10M9 12h10M9 19h10M4 5h.01M4 12h.01M4 19h.01"/></svg></div><span class="num">Step 2</span><h3>Choose your plan</h3><p>The Weekly plan with 14 meals, or build your own week.</p></div><div class="st"><div class="ic"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 13h18M5 13a7 7 0 0114 0M12 6V4M2 17h20"/></svg></div><span class="num">Step 3</span><h3>Pick your diet and dishes</h3><p>Any menu, same price. Dishes with your allergens are flagged.</p></div><div class="st"><div class="ic"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 7h11v9H3zM14 10h4l3 3v3h-7M7 19a2 2 0 100-4 2 2 0 000 4zM17 19a2 2 0 100-4 2 2 0 000 4z"/></svg></div><span class="num">Step 4</span><h3>Fresh every morning</h3><p>Cooked the night before, at your door 6–10am. Heat and eat.</p></div></div></div></section>
+</body>
+</html>
