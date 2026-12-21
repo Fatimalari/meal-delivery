@@ -223,9 +223,48 @@
   .split, .typo { grid-template-columns: 1fr; gap: 28px; }
   .or, .ty-or { flex-direction: row; } .or::before, .or::after, .ty-or::before, .ty-or::after { height: 1px; width: auto; margin: 0 12px; }
 }
+
+.price-grid.two { grid-template-columns: repeat(2, 1fr); max-width: 860px; gap: 22px; }
+.price-grid.two .price { padding: 32px 30px 28px; }
+.price-grid.two .amount { font-size: 58px; }
+.price-grid.two h3 { font-size: 28px; }
+@media (max-width: 900px) { .price-grid.two { grid-template-columns: 1fr; gap: 32px; } }
 </style>
 </head>
 <body>
+<div class="wrap optlab"><b>Option J</b><span>Your current pricing card style, with just the two plans.</span></div>
+<section class="pricing optsec2"><div class="wrap">
+    <div class="head center">
+      <h2>A weekly plan that works around you.</h2>
+      <p class="small">Two ways to subscribe: the full week at our best price, or your own week.<br>Whichever diet you choose, the price stays the same.</p>
+    </div>
+    <div class="price-grid two">
+      <article class="price featured">
+        <span class="badge">Best value</span>
+        <div class="price-top"><img src="assets/plan-lowcarb.jpg" alt=""><div><h3>Weekly plan</h3><p class="desc">Every day of the week, two fresh meals a day, from any menu.</p></div></div>
+        <p class="from">14 meals a week</p>
+        <div class="amount"><span class="cur">$</span>119<span class="per">/ week</span></div>
+        <p class="per-meal">That&#39;s $8.50 a meal<br>Any diet, same price</p>
+        <ul><li><span class="tick" aria-hidden="true"><svg viewBox="0 0 16 16" width="10" height="10"><path d="M3.5 8.5l3 3 6-6.5" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg></span>7 days, delivered fresh every morning</li><li><span class="tick" aria-hidden="true"><svg viewBox="0 0 16 16" width="10" height="10"><path d="M3.5 8.5l3 3 6-6.5" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg></span>Any 2 meals a day</li><li><span class="tick" aria-hidden="true"><svg viewBox="0 0 16 16" width="10" height="10"><path d="M3.5 8.5l3 3 6-6.5" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg></span>One diet for the week, from any menu</li><li><span class="tick" aria-hidden="true"><svg viewBox="0 0 16 16" width="10" height="10"><path d="M3.5 8.5l3 3 6-6.5" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg></span>Nutrition label on every meal</li></ul>
+        <a class="btn btn-block" href="#">Choose weekly plan</a>
+      </article>
+      <article class="price flex">
+        <span class="badge">Most flexible</span>
+        <div class="price-top"><img src="assets/v-rainbow.jpg" alt=""><div><h3>Build your own</h3><p class="desc">Your days, your meals, dishes from every menu.</p></div></div>
+        <p class="from">From</p>
+        <div class="amount"><span class="cur">$</span>10.50<span class="per">/ meal</span></div>
+        <p class="per-meal">e.g. weekdays, lunch only<br>5 meals · $52.50 that week</p>
+        <ul><li><span class="tick" aria-hidden="true"><svg viewBox="0 0 16 16" width="10" height="10"><path d="M3.5 8.5l3 3 6-6.5" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg></span>Choose any days of the week</li><li><span class="tick" aria-hidden="true"><svg viewBox="0 0 16 16" width="10" height="10"><path d="M3.5 8.5l3 3 6-6.5" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg></span>1 to 3 meals a day</li><li><span class="tick" aria-hidden="true"><svg viewBox="0 0 16 16" width="10" height="10"><path d="M3.5 8.5l3 3 6-6.5" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg></span>Mix dishes from all 7 menus</li><li><span class="tick" aria-hidden="true"><svg viewBox="0 0 16 16" width="10" height="10"><path d="M3.5 8.5l3 3 6-6.5" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg></span>Minimum 5 meals a week</li></ul>
+        <a class="btn btn-block btn-outline" href="#">Build your week</a>
+      </article>
+    </div>
+    <div class="p2-menus"><span class="lbl">Works with every menu</span><div class="chips"><span>High protein</span><span>Low carb</span><span>Keto friendly</span><span>Vegetarian</span><span>Vegan</span><span>Gluten free</span><span>Calorie smart</span></div></div>
+    <ul class="price-notes">
+      <li><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 6L9 17l-5-5"/></svg>Subscribe one week at a time</li>
+      <li><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 7h11v9H3zM14 10h4l3 3v3h-7M7 19a2 2 0 100-4 2 2 0 000 4zM17 19a2 2 0 100-4 2 2 0 000 4z"/></svg>Free morning delivery</li>
+      <li><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 12v8H4v-8M2 7h20v5H2zM12 22V7M12 7H7.5a2.5 2.5 0 110-5C11 2 12 7 12 7zM12 7h4.5a2.5 2.5 0 100-5C13 2 12 7 12 7z"/></svg>10% off your first week</li>
+    </ul>
+</div></section>
 <div class="wrap optlab"><b>Option A</b><span>Two cards side by side, with a week strip on each.</span></div>
 <section class="pricing" id="pricing">
   <div class="wrap">
