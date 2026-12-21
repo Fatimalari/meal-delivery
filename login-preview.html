@@ -1,0 +1,172 @@
+<!DOCTYPE html>
+<html lang="en" class="accent">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Preview: Log in button · Greenbite: High protein and low carb meals, delivered weekly</title>
+<meta name="description" content="Fresh high protein and low carb meals, cooked for your diet plan and delivered weekly.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=Newsreader:opsz,wght@6..72,400;6..72,500&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="styles.css">
+<link rel="stylesheet" href="annotations.css">
+<link rel="stylesheet" href="theme-accent.css">
+<style>
+body { background: #eef2ef; padding-bottom: 80px; }
+.optlab { display: flex; gap: 12px; align-items: baseline; padding-top: 40px; padding-bottom: 14px; }
+.optlab b { font-size: 12px; background: #111; color: #fff; padding: 5px 10px; border-radius: 99px; white-space: nowrap; }
+.optlab span { font-size: 14px; color: var(--muted); }
+.navdemo { position: relative; padding: 0; }
+.navdemo .nav { position: relative; }
+.navdemo.tall { height: 230px; }
+.nav-actions { gap: 14px; }
+.li-a { color: #e9f1ec; text-decoration: none; font-size: 15px; font-weight: 500; padding: 10px 6px; }
+.li-a:hover { color: #fff; text-decoration: underline; text-underline-offset: 4px; }
+.li-b { color: #fff; text-decoration: none; font-size: 15px; font-weight: 500; padding: 12px 22px; border-radius: 999px; box-shadow: inset 0 0 0 1.5px rgba(255,255,255,.55); }
+.li-b:hover { background: rgba(255,255,255,.1); }
+.li-c { display: flex; align-items: center; gap: 8px; color: #e9f1ec; text-decoration: none; font-size: 15px; font-weight: 500; padding: 10px 12px; border-radius: 10px; }
+.li-c svg { color: #cdee55; }
+.li-c:hover { background: rgba(255,255,255,.08); }
+.li-d { width: 46px; height: 46px; border-radius: 50%; display: grid; place-items: center; color: #fff; background: rgba(255,255,255,.1); }
+.li-e { display: flex; align-items: center; gap: 8px; color: #fff; text-decoration: none; font-size: 15px; font-weight: 500; padding: 6px 12px 6px 6px; border-radius: 999px; background: rgba(255,255,255,.1); }
+.li-e .av { width: 32px; height: 32px; border-radius: 50%; background: #cdee55; color: #0b3d2e; display: grid; place-items: center; font-weight: 700; font-size: 14px; }
+.dd { position: absolute; right: calc((100vw - min(1340px, 100vw - 32px)) / 2 + 190px); top: 86px; width: 240px; background: #fff; border-radius: 14px; box-shadow: 0 16px 36px rgba(0,0,0,.14); padding: 8px; }
+.dd a { display: block; padding: 11px 12px; border-radius: 8px; color: #1c1c1c; text-decoration: none; font-size: 14.5px; }
+.dd a:first-child { background: #e7f0ea; color: var(--dark); }
+.dd hr { border: 0; border-top: 1px solid var(--line); margin: 6px 0; }
+.phone-demo { width: 360px; margin: 0 auto 0 32px; border-radius: 18px; overflow: hidden; background: var(--dark); color: #fff; }
+.pd-bar { display: flex; align-items: center; gap: 10px; padding: 12px 12px 12px 18px; }
+.pd-bar .lg { font-family: Newsreader, Georgia, serif; font-size: 22px; margin-right: auto; }
+.pd-bar .sb { background: #fff; color: var(--dark); font-size: 14px; font-weight: 500; padding: 10px 16px; border-radius: 999px; }
+.pd-bar .x { width: 40px; height: 40px; border-radius: 50%; background: rgba(255,255,255,.1); display: grid; place-items: center; }
+.pd-menu { padding: 6px 10px 14px; display: grid; }
+.pd-menu a { color: #e9f1ec; text-decoration: none; font-size: 16px; padding: 12px 10px; border-radius: 10px; }
+.pd-login { display: flex; align-items: center; gap: 10px; background: rgba(255,255,255,.08); color: #fff !important; font-weight: 500; margin-bottom: 6px; }
+.pd-login svg { color: #cdee55; }
+</style>
+</head>
+<body>
+<div class="wrap optlab"><b>Option A</b><span>Text link: "Log in" in plain text before the button. The quietest option.</span></div>
+<div class="navdemo"><nav class="nav" aria-label="Main">
+    <a class="logo" href="#" aria-label="Greenbite home">
+      <svg width="26" height="26" viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M4 20c0-9 6-15 16-16 0 10-6 16-16 16z" fill="currentColor"/><path d="M4 20l8-8" stroke="#2b2826" stroke-width="1.6" stroke-linecap="round"/></svg>
+      <span>Greenbite</span>
+    </a>
+    <ul class="nav-links" id="nav-links">
+      <li><a href="#menu">Menus</a></li>
+      <li><a href="#how">How it works</a></li>
+      <li><a href="#why">Why Greenbite</a></li>
+      <li><a href="#pricing">Pricing</a></li>
+      <li><a href="#reviews">Reviews</a></li>
+      <li><a href="#faq">FAQ</a></li>
+    </ul>
+    <div class="nav-actions">
+      <a class="li-a" href="#">Log in</a>
+      <a class="nav-cta" href="#pricing"><span class="cta-long">Subscribe this week</span><span class="cta-short">Subscribe</span></a>
+      <button class="nav-toggle" type="button" aria-label="Open menu" aria-expanded="false" aria-controls="nav-links"><span></span><span></span></button>
+    </div>
+  </nav></div>
+<div class="wrap optlab"><b>Option B</b><span>Outline pill: same shape as the Subscribe button, but outlined. Clear but secondary.</span></div>
+<div class="navdemo"><nav class="nav" aria-label="Main">
+    <a class="logo" href="#" aria-label="Greenbite home">
+      <svg width="26" height="26" viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M4 20c0-9 6-15 16-16 0 10-6 16-16 16z" fill="currentColor"/><path d="M4 20l8-8" stroke="#2b2826" stroke-width="1.6" stroke-linecap="round"/></svg>
+      <span>Greenbite</span>
+    </a>
+    <ul class="nav-links" id="nav-links">
+      <li><a href="#menu">Menus</a></li>
+      <li><a href="#how">How it works</a></li>
+      <li><a href="#why">Why Greenbite</a></li>
+      <li><a href="#pricing">Pricing</a></li>
+      <li><a href="#reviews">Reviews</a></li>
+      <li><a href="#faq">FAQ</a></li>
+    </ul>
+    <div class="nav-actions">
+      <a class="li-b" href="#">Log in</a>
+      <a class="nav-cta" href="#pricing"><span class="cta-long">Subscribe this week</span><span class="cta-short">Subscribe</span></a>
+      <button class="nav-toggle" type="button" aria-label="Open menu" aria-expanded="false" aria-controls="nav-links"><span></span><span></span></button>
+    </div>
+  </nav></div>
+<div class="wrap optlab"><b>Option C</b><span>Icon with label: a person icon and "Log in". Recognisable at a glance.</span></div>
+<div class="navdemo"><nav class="nav" aria-label="Main">
+    <a class="logo" href="#" aria-label="Greenbite home">
+      <svg width="26" height="26" viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M4 20c0-9 6-15 16-16 0 10-6 16-16 16z" fill="currentColor"/><path d="M4 20l8-8" stroke="#2b2826" stroke-width="1.6" stroke-linecap="round"/></svg>
+      <span>Greenbite</span>
+    </a>
+    <ul class="nav-links" id="nav-links">
+      <li><a href="#menu">Menus</a></li>
+      <li><a href="#how">How it works</a></li>
+      <li><a href="#why">Why Greenbite</a></li>
+      <li><a href="#pricing">Pricing</a></li>
+      <li><a href="#reviews">Reviews</a></li>
+      <li><a href="#faq">FAQ</a></li>
+    </ul>
+    <div class="nav-actions">
+      <a class="li-c" href="#"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="8" r="4"/><path d="M4 21c1.5-4 4.5-6 8-6s6.5 2 8 6"/></svg><span>Log in</span></a>
+      <a class="nav-cta" href="#pricing"><span class="cta-long">Subscribe this week</span><span class="cta-short">Subscribe</span></a>
+      <button class="nav-toggle" type="button" aria-label="Open menu" aria-expanded="false" aria-controls="nav-links"><span></span><span></span></button>
+    </div>
+  </nav></div>
+<div class="wrap optlab"><b>Option D</b><span>Icon only: a round person button, like the old bag icon. Takes the least space.</span></div>
+<div class="navdemo"><nav class="nav" aria-label="Main">
+    <a class="logo" href="#" aria-label="Greenbite home">
+      <svg width="26" height="26" viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M4 20c0-9 6-15 16-16 0 10-6 16-16 16z" fill="currentColor"/><path d="M4 20l8-8" stroke="#2b2826" stroke-width="1.6" stroke-linecap="round"/></svg>
+      <span>Greenbite</span>
+    </a>
+    <ul class="nav-links" id="nav-links">
+      <li><a href="#menu">Menus</a></li>
+      <li><a href="#how">How it works</a></li>
+      <li><a href="#why">Why Greenbite</a></li>
+      <li><a href="#pricing">Pricing</a></li>
+      <li><a href="#reviews">Reviews</a></li>
+      <li><a href="#faq">FAQ</a></li>
+    </ul>
+    <div class="nav-actions">
+      <a class="li-d" href="#" aria-label="Log in"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="8" r="4"/><path d="M4 21c1.5-4 4.5-6 8-6s6.5 2 8 6"/></svg></a>
+      <a class="nav-cta" href="#pricing"><span class="cta-long">Subscribe this week</span><span class="cta-short">Subscribe</span></a>
+      <button class="nav-toggle" type="button" aria-label="Open menu" aria-expanded="false" aria-controls="nav-links"><span></span><span></span></button>
+    </div>
+  </nav></div>
+<div class="wrap optlab"><b>Option E</b><span>Logged in: how the nav changes after login, with the name and a menu.</span></div>
+<div class="navdemo"><nav class="nav" aria-label="Main">
+    <a class="logo" href="#" aria-label="Greenbite home">
+      <svg width="26" height="26" viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M4 20c0-9 6-15 16-16 0 10-6 16-16 16z" fill="currentColor"/><path d="M4 20l8-8" stroke="#2b2826" stroke-width="1.6" stroke-linecap="round"/></svg>
+      <span>Greenbite</span>
+    </a>
+    <ul class="nav-links" id="nav-links">
+      <li><a href="#menu">Menus</a></li>
+      <li><a href="#how">How it works</a></li>
+      <li><a href="#why">Why Greenbite</a></li>
+      <li><a href="#pricing">Pricing</a></li>
+      <li><a href="#reviews">Reviews</a></li>
+      <li><a href="#faq">FAQ</a></li>
+    </ul>
+    <div class="nav-actions">
+      <a class="li-e" href="#"><span class="av">S</span>Sara<svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 9l6 6 6-6"/></svg></a>
+      <a class="nav-cta" href="#pricing"><span class="cta-long">Subscribe this week</span><span class="cta-short">Subscribe</span></a>
+      <button class="nav-toggle" type="button" aria-label="Open menu" aria-expanded="false" aria-controls="nav-links"><span></span><span></span></button>
+    </div>
+  </nav></div>
+<div class="wrap optlab"><b>Option E · open</b><span>The menu under the name when tapped.</span></div>
+<div class="navdemo tall"><nav class="nav" aria-label="Main">
+    <a class="logo" href="#" aria-label="Greenbite home">
+      <svg width="26" height="26" viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M4 20c0-9 6-15 16-16 0 10-6 16-16 16z" fill="currentColor"/><path d="M4 20l8-8" stroke="#2b2826" stroke-width="1.6" stroke-linecap="round"/></svg>
+      <span>Greenbite</span>
+    </a>
+    <ul class="nav-links" id="nav-links">
+      <li><a href="#menu">Menus</a></li>
+      <li><a href="#how">How it works</a></li>
+      <li><a href="#why">Why Greenbite</a></li>
+      <li><a href="#pricing">Pricing</a></li>
+      <li><a href="#reviews">Reviews</a></li>
+      <li><a href="#faq">FAQ</a></li>
+    </ul>
+    <div class="nav-actions">
+      <a class="li-e" href="#"><span class="av">S</span>Sara<svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 9l6 6 6-6"/></svg></a>
+      <a class="nav-cta" href="#pricing"><span class="cta-long">Subscribe this week</span><span class="cta-short">Subscribe</span></a>
+      <button class="nav-toggle" type="button" aria-label="Open menu" aria-expanded="false" aria-controls="nav-links"><span></span><span></span></button>
+    </div>
+  </nav><div class="dd"><a href="#">My subscriptions</a><a href="#">My allergies &amp; address</a><hr><a href="#">Log out</a></div></div>
+<div class="wrap optlab"><b>On phones</b><span>Log in moves into the menu, as the first item above the links.</span></div>
+<div class="phone-demo"><div class="pd-bar"><span class="lg">Greenbite</span><span class="sb">Subscribe</span><span class="x">✕</span></div>
+<div class="pd-menu"><a class="pd-login" href="#"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="8" r="4"/><path d="M4 21c1.5-4 4.5-6 8-6s6.5 2 8 6"/></svg>Log in</a><a href="#">Menus</a><a href="#">How it works</a><a href="#">Why Greenbite</a><a href="#">Pricing</a><a href="#">Reviews</a><a href="#">FAQ</a></div></div>
+</body></html>
