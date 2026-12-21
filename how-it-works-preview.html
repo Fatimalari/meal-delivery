@@ -81,18 +81,19 @@
   .c-img { aspect-ratio: 4/3; }
 }
 
-.hw-g-sec { background: #f7f6f0; }
+.hw-g-sec { background: #f3f8f5; }
 .hw-g-sec .head { margin-bottom: 44px; }
 .hw-g { display: grid; grid-template-columns: repeat(3, 1fr); gap: 28px; max-width: 1180px; margin: 0 auto; }
 .hw-g .st { text-align: center; }
-.hw-g .ph { position: relative; aspect-ratio: 16 / 9.4; border-radius: 16px 16px 0 0; margin-bottom: 44px; }
-.hw-g .ph > img { width: 100%; height: 100%; object-fit: cover; border-radius: 16px 16px 0 0; display: block; }
-.hw-g .num { position: absolute; left: 50%; bottom: -20px; transform: translateX(-50%); width: 42px; height: 42px; border-radius: 50%; background: var(--dark); color: #fff; font-family: Newsreader, Georgia, serif; font-size: 22px; display: grid; place-items: center; box-shadow: 0 0 0 4px #f7f6f0; z-index: 2; }
-.hw-g h3 { font-family: Inter, sans-serif; font-weight: 600; font-size: 18px; margin-bottom: 6px; }
-.hw-g p { font-size: 15px; color: #3d3d3d; line-height: 1.6; margin: 0 auto; max-width: 310px; }
+.hw-g .ph { position: relative; aspect-ratio: 16 / 9.4; border-radius: 18px; margin-bottom: 44px; }
+.hw-g .ph > img { width: 100%; height: 100%; object-fit: cover; border-radius: 18px; display: block; }
+.hw-g .num { position: absolute; left: 50%; bottom: -20px; transform: translateX(-50%); width: 42px; height: 42px; border-radius: 50%; background: var(--dark); color: #fff; font-family: Newsreader, Georgia, serif; font-size: 22px; display: grid; place-items: center; box-shadow: 0 0 0 4px #f3f8f5; z-index: 2; }
+.hw-g h3 { font-family: Newsreader, Georgia, serif; font-weight: 400; font-size: 26px; color: var(--ink); margin-bottom: 8px; }
+.hw-g p { font-size: 15px; color: var(--muted); line-height: 1.6; margin: 0 auto; max-width: 320px; }
 /* phone */
 .phone-bg { background: linear-gradient(160deg, #cfe3d6, #9fc3ad); }
-.phone { position: absolute; left: 50%; transform: translateX(-50%); top: 12%; width: 54%; height: 88%; background: #fff; border-radius: 26px 26px 0 0; border: 6px solid #1c1c1c; border-bottom: 0; overflow: hidden; box-shadow: 0 -6px 30px rgba(0,0,0,.18); }
+.phone-bg .clip { position: absolute; inset: 0; overflow: hidden; border-radius: 18px; }
+.phone { position: absolute; left: 50%; transform: translateX(-50%); top: 12%; width: 54%; height: 100%; background: #fff; border-radius: 26px 26px 0 0; border: 6px solid #1c1c1c; border-bottom: 0; overflow: hidden; box-shadow: 0 -6px 30px rgba(0,0,0,.18); }
 .ph-top { background: var(--dark); color: #fff; display: flex; justify-content: space-between; align-items: center; padding: 6px 12px 4px; font-size: 9px; font-weight: 600; }
 .ph-top .notch { width: 44px; height: 12px; background: #1c1c1c; border-radius: 99px; }
 .ph-days { background: var(--dark); display: grid; grid-template-columns: repeat(3, 1fr); gap: 4px; padding: 4px 8px 8px; }
@@ -113,21 +114,21 @@
 <body>
 <div class="wrap optlab"><b>Option G</b><span>Three photo steps with the number on the image edge, inspired by your reference. Step 1 shows the Greenbite subscribe screen on a phone.</span></div>
 <section class="hiw hw-g-sec"><div class="wrap">
-  <div class="head center"><h2>How it works</h2></div>
+  <div class="head center"><h2>How it works</h2><p class="small">A new menu every Friday, fresh meals every morning.</p></div>
   <div class="hw-g">
     <div class="st">
       <div class="ph phone-bg">
-        <div class="phone">
+        <div class="clip"><div class="phone">
           <div class="ph-top"><span>9:41</span><span class="notch"></span><span>5G</span></div>
-          <div class="ph-days"><div class="skip"><small>Skipped</small><b>Sun 21</b></div><div><small>Mon</small><b>Dec 22</b></div><div class="on"><small>Tue</small><b>Dec 23</b></div></div>
+          <div class="ph-days"><div><small>Mon</small><b>Dec 22</b></div><div class="on"><small>Tue</small><b>Dec 23</b></div><div><small>Wed</small><b>Dec 24</b></div></div>
           <div class="ph-tabs"><span class="on">This week&#39;s menu</span><span>High protein</span><span>Low carb</span></div>
           <div class="ph-chips"><span>Gluten free</span><span>High protein</span><span>Keto</span></div>
           <img src="assets/lc-poke.jpg" alt="">
-        </div>
+        </div></div>
         <span class="num">1</span>
       </div>
       <h3>Pick your plan and dishes</h3>
-      <p>Choose the Weekly plan or build your own, then pick from this week&#39;s menu.</p>
+      <p>Every Friday, choose your plan and dishes from the new menu.</p>
     </div>
     <div class="st">
       <div class="ph"><img src="assets/subscribe.jpg" alt=""><span class="num">2</span></div>
