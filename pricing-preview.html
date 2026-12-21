@@ -229,6 +229,10 @@
 .price-grid.two .amount { font-size: 58px; }
 .price-grid.two h3 { font-size: 28px; }
 @media (max-width: 900px) { .price-grid.two { grid-template-columns: 1fr; gap: 32px; } }
+
+.first-off { display: flex; align-items: center; justify-content: center; gap: 8px; margin: 22px auto 0; font-size: 15px; color: var(--muted); }
+.first-off svg { color: var(--dark); }
+.first-off b { color: var(--dark); font-weight: 600; }
 </style>
 </head>
 <body>
@@ -259,11 +263,7 @@
       </article>
     </div>
     <div class="p2-menus"><span class="lbl">Works with every menu</span><div class="chips"><span>High protein</span><span>Low carb</span><span>Keto friendly</span><span>Vegetarian</span><span>Vegan</span><span>Gluten free</span><span>Calorie smart</span></div></div>
-    <ul class="price-notes">
-      <li><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 6L9 17l-5-5"/></svg>Subscribe one week at a time</li>
-      <li><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 7h11v9H3zM14 10h4l3 3v3h-7M7 19a2 2 0 100-4 2 2 0 000 4zM17 19a2 2 0 100-4 2 2 0 000 4z"/></svg>Free morning delivery</li>
-      <li><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 12v8H4v-8M2 7h20v5H2zM12 22V7M12 7H7.5a2.5 2.5 0 110-5C11 2 12 7 12 7zM12 7h4.5a2.5 2.5 0 100-5C13 2 12 7 12 7z"/></svg>10% off your first week</li>
-    </ul>
+    <p class="first-off"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 12v8H4v-8M2 7h20v5H2zM12 22V7M12 7H7.5a2.5 2.5 0 110-5C11 2 12 7 12 7zM12 7h4.5a2.5 2.5 0 100-5C13 2 12 7 12 7z"/></svg><span><b>10% off</b> your first delivery</span></p>
 </div></section>
 <div class="wrap optlab"><b>Option A</b><span>Two cards side by side, with a week strip on each.</span></div>
 <section class="pricing" id="pricing">
