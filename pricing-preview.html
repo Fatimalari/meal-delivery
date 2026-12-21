@@ -1,0 +1,103 @@
+<!DOCTYPE html>
+<html lang="en" class="accent">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Preview: two-plan pricing · Greenbite: High protein and low carb meals, delivered weekly</title>
+<meta name="description" content="Fresh high protein and low carb meals, cooked for your diet plan and delivered weekly.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=Newsreader:opsz,wght@6..72,400;6..72,500&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="styles.css">
+<link rel="stylesheet" href="annotations.css">
+<link rel="stylesheet" href="theme-accent.css">
+<style>
+.pricing { padding-top: 80px; }
+.p2-grid { display: grid; grid-template-columns: 1.08fr 1fr; gap: 22px; max-width: 980px; margin: 0 auto; padding-top: 14px; align-items: stretch; }
+.p2 { position: relative; display: flex; flex-direction: column; border-radius: 20px; padding: 34px 32px 30px; border: 1px solid var(--line); background: #fff; }
+.p2 .badge { position: absolute; top: -14px; left: 32px; transform: none; }
+.p2 h3 { font-size: 32px; line-height: 1.1; }
+.p2 .desc { font-size: 14.5px; color: var(--muted); margin: 8px 0 0; line-height: 1.5; }
+.p2-week { display: grid; grid-template-columns: repeat(7, 1fr); gap: 6px; margin: 24px 0 0; }
+.p2-week div { border-radius: 10px; padding: 8px 0 7px; text-align: center; background: #f1f1ee; color: #9a9a94; }
+.p2-week b { display: block; font-size: 11px; font-weight: 600; letter-spacing: .06em; }
+.p2-week span { font-size: 10px; letter-spacing: 2px; line-height: 1.6; }
+.p2-week div.on { background: #e7f0ea; color: var(--dark); }
+.p2-price { margin-top: 24px; padding: 22px 0; border-top: 1px solid var(--line); border-bottom: 1px solid var(--line); }
+.p2 .from { font-size: 12px; font-weight: 600; letter-spacing: .1em; text-transform: uppercase; color: var(--muted); margin: 0 0 4px; }
+.p2 .amount { font-size: 60px; }
+.p2 .per-meal { border: 0; padding: 0; margin: 10px 0 0; font-size: 14px; }
+.p2 .per-meal b { font-weight: 600; color: var(--ink); }
+.p2 ul { list-style: none; padding: 0; margin: 24px 0 28px; display: grid; gap: 13px; font-size: 15px; flex: 1; align-content: start; }
+.p2 li { display: flex; align-items: center; gap: 12px; }
+.p2 .btn { padding: 15px 22px; }
+/* best */
+.p2.best { background: var(--dark); border-color: var(--dark); color: #fff; box-shadow: 0 24px 50px rgba(0,0,0,.16); }
+.p2.best h3, .p2.best .amount, .p2.best .per-meal b { color: #fff; }
+.p2.best .desc, .p2.best .per-meal, .p2.best .amount .per { color: rgba(255,255,255,.72); }
+.p2.best .p2-price { border-color: rgba(255,255,255,.14); }
+.p2.best .p2-week div.on { background: rgba(255,255,255,.12); color: #cdee55; }
+.p2.best .p2-week b { color: #fff; }
+.p2.best .tick { background: rgba(255,255,255,.14); color: #cdee55; }
+.p2.best .btn { background: #fff; color: var(--dark); }
+.p2.best .btn:hover { background: #cdee55; }
+/* flex */
+.p2.flex { background: #f3f8f5; border: 1.5px dashed #9bbcab; }
+.p2.flex .badge { background: #fff; color: var(--dark); border: 1px solid #9bbcab; box-shadow: none; }
+.p2.flex .p2-price { border-color: #d6e4dc; }
+.p2.flex .p2-week div { background: #fff; }
+.p2.flex .p2-week div.on { background: #dbeae1; }
+/* menus */
+.p2-menus { max-width: 980px; margin: 30px auto 0; display: flex; align-items: center; gap: 16px; flex-wrap: wrap; justify-content: center; }
+.p2-menus .lbl { font-size: 12px; font-weight: 600; letter-spacing: .1em; text-transform: uppercase; color: var(--muted); }
+.p2-menus .chips { display: flex; gap: 8px; flex-wrap: wrap; justify-content: center; }
+.p2-menus .chips span { font-size: 13px; padding: 7px 12px; border-radius: 99px; border: 1px solid var(--line); background: #fff; }
+.price-notes { margin-top: 26px; }
+@media (max-width: 900px) {
+  .p2-grid { grid-template-columns: 1fr; gap: 34px; }
+  .p2 { padding: 30px 22px 24px; }
+  .p2 .badge { left: 22px; }
+  .p2 .amount { font-size: 52px; }
+}
+</style>
+</head>
+<body>
+<section class="pricing" id="pricing">
+  <div class="wrap">
+    <div class="head center">
+      <h2>A weekly plan that works around you.</h2>
+      <p class="small">Two ways to subscribe. Take the full week at our best price, or build your own week.<br>Whichever diet you choose, the price stays the same.</p>
+    </div>
+    <div class="p2-grid">
+      <article class="p2 best">
+        <span class="badge">Best value</span>
+        <div class="p2-top"><div><h3>Weekly plan</h3><p class="desc">Every day of the week, two meals a day. Any diet, same price.</p></div></div>
+        <div class="p2-week"><div class="on"><b>M</b><span>●●</span></div><div class="on"><b>T</b><span>●●</span></div><div class="on"><b>W</b><span>●●</span></div><div class="on"><b>T</b><span>●●</span></div><div class="on"><b>F</b><span>●●</span></div><div class="on"><b>S</b><span>●●</span></div><div class="on"><b>S</b><span>●●</span></div></div>
+        <div class="p2-price"><div class="amount"><span class="cur">$</span>119<span class="per">/ week</span></div>
+        <p class="per-meal">14 meals · <b>$8.50 a meal</b></p></div>
+        <ul><li><span class="tick" aria-hidden="true"><svg viewBox="0 0 16 16" width="10" height="10"><path d="M3.5 8.5l3 3 6-6.5" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg></span>7 days, delivered fresh every morning</li><li><span class="tick" aria-hidden="true"><svg viewBox="0 0 16 16" width="10" height="10"><path d="M3.5 8.5l3 3 6-6.5" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg></span>Any 2 meals a day: breakfast, lunch or dinner</li><li><span class="tick" aria-hidden="true"><svg viewBox="0 0 16 16" width="10" height="10"><path d="M3.5 8.5l3 3 6-6.5" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg></span>Pick one diet for the week from any menu</li><li><span class="tick" aria-hidden="true"><svg viewBox="0 0 16 16" width="10" height="10"><path d="M3.5 8.5l3 3 6-6.5" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg></span>Nutrition label on every meal</li></ul>
+        <a class="btn btn-block" href="#">Choose weekly plan</a>
+      </article>
+      <article class="p2 flex">
+        <span class="badge">Most flexible</span>
+        <div class="p2-top"><div><h3>Build your own</h3><p class="desc">Your days, your meals, dishes from every menu.</p></div></div>
+        <div class="p2-week"><div class="on"><b>M</b><span>●</span></div><div class="on"><b>T</b><span>●</span></div><div class="on"><b>W</b><span>●</span></div><div class="on"><b>T</b><span>●</span></div><div class="on"><b>F</b><span>●</span></div><div class=""><b>S</b><span>–</span></div><div class=""><b>S</b><span>–</span></div></div>
+        <div class="p2-price"><p class="from">From</p><div class="amount"><span class="cur">$</span>10.50<span class="per">/ meal</span></div>
+        <p class="per-meal">e.g. weekdays, lunch only · 5 meals · <b>$52.50</b></p></div>
+        <ul><li><span class="tick" aria-hidden="true"><svg viewBox="0 0 16 16" width="10" height="10"><path d="M3.5 8.5l3 3 6-6.5" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg></span>Choose any days of the week</li><li><span class="tick" aria-hidden="true"><svg viewBox="0 0 16 16" width="10" height="10"><path d="M3.5 8.5l3 3 6-6.5" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg></span>1 to 3 meals a day</li><li><span class="tick" aria-hidden="true"><svg viewBox="0 0 16 16" width="10" height="10"><path d="M3.5 8.5l3 3 6-6.5" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg></span>Mix dishes from all 7 menus</li><li><span class="tick" aria-hidden="true"><svg viewBox="0 0 16 16" width="10" height="10"><path d="M3.5 8.5l3 3 6-6.5" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg></span>Minimum 5 meals a week</li></ul>
+        <a class="btn btn-block btn-outline" href="#">Build your week</a>
+      </article>
+    </div>
+    <div class="p2-menus">
+      <span class="lbl">Works with every menu</span>
+      <div class="chips"><span>High protein</span><span>Low carb</span><span>Keto friendly</span><span>Vegetarian</span><span>Vegan</span><span>Gluten free</span><span>Calorie smart</span></div>
+    </div>
+    <ul class="price-notes">
+      <li><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 6L9 17l-5-5"/></svg>Subscribe one week at a time</li>
+      <li><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 7h11v9H3zM14 10h4l3 3v3h-7M7 19a2 2 0 100-4 2 2 0 000 4zM17 19a2 2 0 100-4 2 2 0 000 4z"/></svg>Free morning delivery</li>
+      <li><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 12v8H4v-8M2 7h20v5H2zM12 22V7M12 7H7.5a2.5 2.5 0 110-5C11 2 12 7 12 7zM12 7h4.5a2.5 2.5 0 100-5C13 2 12 7 12 7z"/></svg>10% off your first week</li>
+    </ul>
+  </div>
+</section>
+</body>
+</html>
