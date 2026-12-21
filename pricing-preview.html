@@ -143,6 +143,86 @@
   .cdays button { width: 42px; }
   .seg button { padding: 10px 14px; font-size: 14px; }
 }
+
+/* F */
+.rows { max-width: 1080px; margin: 0 auto; display: grid; gap: 16px; }
+.prow { display: grid; grid-template-columns: 1.2fr 1.1fr 1fr; gap: 28px; align-items: center; padding: 26px 28px; border-radius: 18px; border: 1px solid var(--line); }
+.prow h3 { font-size: 28px; }
+.prow .pr-a p { font-size: 14px; color: var(--muted); margin: 6px 0 0; }
+.prow .badge.static { margin-bottom: 10px; }
+.prow .p2-week { margin: 0; }
+.prow .pr-c { text-align: right; }
+.prow .amount { font-size: 44px; justify-content: flex-end; }
+.prow .pr-c p { font-size: 13px; color: var(--muted); margin: 6px 0 14px; }
+.prow.best { background: var(--dark); color: #fff; border-color: var(--dark); }
+.prow.best h3, .prow.best .amount { color: #fff; }
+.prow.best p, .prow.best .amount .per { color: rgba(255,255,255,.72) !important; }
+.prow.best .p2-week div.on { background: rgba(255,255,255,.12); color: #cdee55; }
+.prow.best .p2-week b { color: #fff; }
+.pricing .prow.best .btn { background: #fff; color: var(--dark); }
+.prow.flex { background: #f3f8f5; border: 1.5px dashed #9bbcab; }
+.prow.flex .badge { background: #fff; color: var(--dark); border: 1px solid #9bbcab; }
+.prow.flex .p2-week div { background: #fff; }
+.prow.flex .p2-week div.on { background: #dbeae1; }
+/* G */
+.wkshow { max-width: 1180px; margin: 0 auto; display: grid; grid-template-columns: 2.2fr 1fr; gap: 18px; }
+.ws-main { background: var(--dark); color: #fff; border-radius: 22px; padding: 32px; }
+.ws-top { display: flex; justify-content: space-between; align-items: flex-end; gap: 20px; }
+.ws-main h3 { font-size: 34px; color: #fff; }
+.ws-main .desc { color: rgba(255,255,255,.75); font-size: 14.5px; margin: 8px 0 0; }
+.ws-price { text-align: right; }
+.ws-main .amount { font-size: 52px; color: #fff; justify-content: flex-end; }
+.ws-main .amount .per, .ws-price p { color: rgba(255,255,255,.72); }
+.ws-price p { font-size: 13.5px; margin: 6px 0 0; }
+.ws-grid { display: grid; grid-template-columns: repeat(7, 1fr); gap: 8px; margin: 26px 0; }
+.wd { display: grid; gap: 6px; }
+.wd b { font-size: 11px; font-weight: 600; letter-spacing: .08em; text-transform: uppercase; color: #cdee55; text-align: center; }
+.wd img { width: 100%; aspect-ratio: 1; object-fit: cover; border-radius: 10px; }
+.pricing .ws-main .btn { background: #cdee55; color: #0b3d2e; }
+.ws-side { background: #f3f8f5; border: 1.5px dashed #9bbcab; border-radius: 22px; padding: 32px 26px; display: flex; flex-direction: column; align-items: flex-start; }
+.ws-side .badge { background: #fff; color: var(--dark); border: 1px solid #9bbcab; }
+.ws-side h3 { font-size: 28px; }
+.ws-side .desc { font-size: 14px; color: var(--muted); margin: 8px 0 22px; line-height: 1.55; }
+.ws-side .amount { font-size: 48px; }
+.ws-side .sm { font-size: 13px; color: var(--muted); margin: 8px 0 auto; padding-bottom: 22px; }
+/* H */
+.dark-sec { background: var(--dark); color: #fff; padding: 90px 0; }
+.dark-sec h2 { color: #fff; }
+.dark-sec .head .small { color: rgba(255,255,255,.72); }
+.split { max-width: 1000px; margin: 0 auto; display: grid; grid-template-columns: 1fr auto 1fr; gap: 0 40px; align-items: stretch; }
+.sp h3 { font-size: 34px; color: #fff; }
+.sp .desc { color: rgba(255,255,255,.72); margin: 8px 0 22px; font-size: 15px; }
+.sp .amount { font-size: 56px; color: #fff; }
+.sp .amount .per, .sp .sm { color: rgba(255,255,255,.72); }
+.sp .sm { font-size: 13.5px; margin: 8px 0 0; }
+.sp ul { list-style: none; padding: 0; margin: 22px 0 28px; display: grid; gap: 12px; font-size: 15px; }
+.sp li { display: flex; gap: 12px; align-items: center; }
+.sp .tick { background: rgba(255,255,255,.14); color: #cdee55; }
+.pricing .sp .btn { background: #cdee55; color: #0b3d2e; }
+.pricing .sp .btn-ghost { background: transparent; color: #fff; box-shadow: inset 0 0 0 1.5px rgba(255,255,255,.6); }
+.badge.static.ghost { background: transparent; color: #cdee55; border: 1px solid rgba(205,238,85,.5); box-shadow: none; }
+.or { display: flex; flex-direction: column; align-items: center; justify-content: center; color: rgba(255,255,255,.6); font-family: Newsreader, Georgia, serif; font-size: 22px; font-style: italic; position: relative; }
+.or::before, .or::after { content: ""; flex: 1; width: 1px; background: rgba(255,255,255,.2); margin: 10px 0; }
+/* I */
+.typo { max-width: 1000px; margin: 20px auto 0; display: grid; grid-template-columns: 1fr auto 1fr; gap: 0 48px; align-items: start; }
+.ty-k { font-size: 13px; font-weight: 600; letter-spacing: .12em; text-transform: uppercase; color: var(--dark); margin: 0 0 26px; }
+.ty-k em { font-style: normal; background: #cdee55; color: #0b3d2e; padding: 2px 8px; border-radius: 99px; letter-spacing: .04em; }
+.ty-big { font-family: Newsreader, Georgia, serif; font-size: clamp(72px, 8vw, 112px); line-height: .95; color: var(--dark); }
+.ty-big span { font-family: Inter, sans-serif; font-size: 16px; color: var(--muted); margin-left: 8px; }
+.ty-big.muted { color: #6d8b7d; }
+.ty-d { font-size: 15.5px; color: var(--muted); line-height: 1.6; margin: 20px 0 22px; max-width: 380px; }
+.ty-link { font-size: 15px; font-weight: 600; color: var(--dark); text-decoration: none; border-bottom: 2px solid #cdee55; padding-bottom: 3px; }
+.ty-or { align-self: stretch; display: flex; flex-direction: column; align-items: center; color: var(--muted); font-family: Newsreader, Georgia, serif; font-style: italic; font-size: 22px; }
+.ty-or::before, .ty-or::after { content: ""; flex: 1; width: 1px; background: var(--line); margin: 10px 0; }
+@media (max-width: 900px) {
+  .prow { grid-template-columns: 1fr; gap: 18px; }
+  .prow .pr-c { text-align: left; } .prow .amount { justify-content: flex-start; }
+  .wkshow { grid-template-columns: 1fr; }
+  .ws-main { padding: 24px 18px; } .ws-top { flex-direction: column; align-items: flex-start; } .ws-price { text-align: left; } .ws-main .amount { justify-content: flex-start; }
+  .ws-grid { grid-template-columns: repeat(4, 1fr); }
+  .split, .typo { grid-template-columns: 1fr; gap: 28px; }
+  .or, .ty-or { flex-direction: row; } .or::before, .or::after, .ty-or::before, .ty-or::after { height: 1px; width: auto; margin: 0 12px; }
+}
 </style>
 </head>
 <body>
@@ -260,6 +340,79 @@
         <p class="per-meal" id="cper">$8.50 a meal</p>
         <p class="csave" id="csave">You&#39;re on the Weekly plan, our best price.</p>
         <a class="btn btn-block" href="#" id="cbtn">Choose weekly plan</a>
+      </div>
+    </div>
+</div></section>
+<div class="wrap optlab"><b>Option F</b><span>Two wide rows: name, week strip and price in a line. Easy to scan top to bottom.</span></div>
+<section class="pricing optsec2"><div class="wrap">
+    <div class="head center">
+      <h2>A weekly plan that works around you.</h2>
+      <p class="small">Two ways to subscribe. Whichever diet you choose, the price stays the same.</p>
+    </div>
+    <div class="rows">
+      <div class="prow best"><div class="pr-a"><span class="badge static">Best value</span><h3>Weekly plan</h3><p>Every day, two meals a day. Any diet, same price.</p></div>
+        <div class="p2-week"><div class="on"><b>M</b><span>●●</span></div><div class="on"><b>T</b><span>●●</span></div><div class="on"><b>W</b><span>●●</span></div><div class="on"><b>T</b><span>●●</span></div><div class="on"><b>F</b><span>●●</span></div><div class="on"><b>S</b><span>●●</span></div><div class="on"><b>S</b><span>●●</span></div></div>
+        <div class="pr-c"><div class="amount"><span class="cur">$</span>119<span class="per">/ week</span></div><p>14 meals · $8.50 a meal</p><a class="btn" href="#">Choose weekly plan</a></div></div>
+      <div class="prow flex"><div class="pr-a"><span class="badge static">Most flexible</span><h3>Build your own</h3><p>Your days, your meals, dishes from every menu.</p></div>
+        <div class="p2-week"><div class="on"><b>M</b><span>●</span></div><div class="on"><b>T</b><span>●</span></div><div class="on"><b>W</b><span>●</span></div><div class="on"><b>T</b><span>●</span></div><div class="on"><b>F</b><span>●</span></div><div class=""><b>S</b><span>–</span></div><div class=""><b>S</b><span>–</span></div></div>
+        <div class="pr-c"><div class="amount"><span class="cur">$</span>10.50<span class="per">/ meal</span></div><p>e.g. weekdays, lunch · $52.50</p><a class="btn btn-outline" href="#">Build your week</a></div></div>
+    </div>
+</div></section>
+<div class="wrap optlab"><b>Option G</b><span>Show the week: the Weekly plan with all 14 dishes laid out by day, and Build your own beside it.</span></div>
+<section class="pricing optsec2"><div class="wrap">
+    <div class="head center">
+      <h2>A weekly plan that works around you.</h2>
+      <p class="small">Two ways to subscribe. Whichever diet you choose, the price stays the same.</p>
+    </div>
+    <div class="wkshow">
+      <div class="ws-main">
+        <div class="ws-top"><div><span class="badge static">Best value</span><h3>Weekly plan</h3><p class="desc">Here&#39;s a week: 7 days, 2 fresh meals a day, from any menu.</p></div>
+          <div class="ws-price"><div class="amount"><span class="cur">$</span>119<span class="per">/ week</span></div><p>14 meals · $8.50 a meal</p></div></div>
+        <div class="ws-grid"><div class="wd"><b>Mon</b><img src="assets/hp-chicken.jpg" alt=""><img src="assets/lc-poke.jpg" alt=""></div><div class="wd"><b>Tue</b><img src="assets/meal-3.jpg" alt=""><img src="assets/k-curry.jpg" alt=""></div><div class="wd"><b>Wed</b><img src="assets/plan-lowcarb.jpg" alt=""><img src="assets/hp-shrimp.jpg" alt=""></div><div class="wd"><b>Thu</b><img src="assets/meal-1.jpg" alt=""><img src="assets/k-steak.jpg" alt=""></div><div class="wd"><b>Fri</b><img src="assets/v-chickpea.jpg" alt=""><img src="assets/meal-6.jpg" alt=""></div><div class="wd"><b>Sat</b><img src="assets/lc-kale.jpg" alt=""><img src="assets/hp-burrito.jpg" alt=""></div><div class="wd"><b>Sun</b><img src="assets/veg-paneer.jpg" alt=""><img src="assets/v-jar.jpg" alt=""></div></div>
+        <a class="btn" href="#">Choose weekly plan</a>
+      </div>
+      <div class="ws-side">
+        <span class="badge static">Most flexible</span>
+        <h3>Build your own</h3>
+        <p class="desc">Pick your days, 1 to 3 meals a day, and mix dishes from all 7 menus.</p>
+        <div class="amount"><span class="cur">$</span>10.50<span class="per">/ meal</span></div>
+        <p class="sm">Minimum 5 meals a week</p>
+        <a class="btn btn-outline btn-block" href="#">Build your week</a>
+      </div>
+    </div>
+</div></section>
+<div class="wrap optlab"><b>Option H</b><span>Dark green band split in two, with an &quot;or&quot; in the middle. Bold and premium.</span></div>
+<section class="pricing optsec2 dark-sec"><div class="wrap">
+    <div class="head center"><h2>A weekly plan that works around you.</h2><p class="small">Two ways to subscribe. Whichever diet you choose, the price stays the same.</p></div>
+    <div class="split">
+      <div class="sp"><span class="badge static">Best value</span><h3>Weekly plan</h3><p class="desc">Every day of the week, two meals a day.</p>
+        <div class="amount"><span class="cur">$</span>119<span class="per">/ week</span></div><p class="sm">14 meals · $8.50 a meal</p>
+        <ul><li><span class="tick" aria-hidden="true"><svg viewBox="0 0 16 16" width="10" height="10"><path d="M3.5 8.5l3 3 6-6.5" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg></span>Delivered fresh every morning</li><li><span class="tick" aria-hidden="true"><svg viewBox="0 0 16 16" width="10" height="10"><path d="M3.5 8.5l3 3 6-6.5" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg></span>Any 2 meals a day</li><li><span class="tick" aria-hidden="true"><svg viewBox="0 0 16 16" width="10" height="10"><path d="M3.5 8.5l3 3 6-6.5" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg></span>One diet for the week</li></ul><a class="btn" href="#">Choose weekly plan</a></div>
+      <div class="or">or</div>
+      <div class="sp"><span class="badge static ghost">Most flexible</span><h3>Build your own</h3><p class="desc">Your days, your meals, every menu.</p>
+        <div class="amount"><span class="cur">$</span>10.50<span class="per">/ meal</span></div><p class="sm">From 5 meals a week</p>
+        <ul><li><span class="tick" aria-hidden="true"><svg viewBox="0 0 16 16" width="10" height="10"><path d="M3.5 8.5l3 3 6-6.5" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg></span>Choose any days</li><li><span class="tick" aria-hidden="true"><svg viewBox="0 0 16 16" width="10" height="10"><path d="M3.5 8.5l3 3 6-6.5" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg></span>1 to 3 meals a day</li><li><span class="tick" aria-hidden="true"><svg viewBox="0 0 16 16" width="10" height="10"><path d="M3.5 8.5l3 3 6-6.5" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg></span>Mix all 7 menus</li></ul><a class="btn btn-ghost" href="#">Build your week</a></div>
+    </div>
+</div></section>
+<div class="wrap optlab"><b>Option I</b><span>Editorial: no cards, just two big prices with an &quot;or&quot;. The most minimal.</span></div>
+<section class="pricing optsec2"><div class="wrap">
+    <div class="head center">
+      <h2>A weekly plan that works around you.</h2>
+      <p class="small">Two ways to subscribe. Whichever diet you choose, the price stays the same.</p>
+    </div>
+    <div class="typo">
+      <div class="ty">
+        <p class="ty-k">Weekly plan · <em>Best value</em></p>
+        <div class="ty-big">$119<span>/week</span></div>
+        <p class="ty-d">7 days, 2 meals a day. 14 meals at $8.50 each, from any menu.</p>
+        <a class="ty-link" href="#">Choose weekly plan →</a>
+      </div>
+      <div class="ty-or"><span>or</span></div>
+      <div class="ty">
+        <p class="ty-k">Build your own</p>
+        <div class="ty-big muted">$10.50<span>/meal</span></div>
+        <p class="ty-d">Your days, 1 to 3 meals a day, dishes from every menu. From 5 meals.</p>
+        <a class="ty-link" href="#">Build your week →</a>
       </div>
     </div>
 </div></section>
