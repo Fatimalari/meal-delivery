@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Weekly plan menu · Greenbite</title>
+<title>Weekly plan · Greenbite</title>
 <meta name="description" content="Greenbite's menu for 21–27 December. Pick your plan, choose your days and add dishes to your week.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -11,9 +11,117 @@
 <link rel="stylesheet" href="styles.css">
 <link rel="stylesheet" href="theme-accent.css">
 <link rel="stylesheet" href="menus.css">
+<style>
+.sw-head { padding-bottom: 24px !important; }
+.sw-top { display: flex; justify-content: space-between; align-items: flex-end; gap: 30px; }
+.sw-price { text-align: right; padding-bottom: 6px; }
+.sw-price b { display: block; font-family: Newsreader, Georgia, serif; font-weight: 400; font-size: 52px; line-height: 1; color: var(--dark); }
+.sw-price span { font-size: 13.5px; color: var(--muted); }
+.sw { padding: 0 0 100px !important; }
+.sw-bar { display: flex; justify-content: space-between; align-items: center; gap: 20px; flex-wrap: wrap; padding: 16px 0; border-top: 1px solid var(--line); }
+.sw-tabs { display: flex; gap: 6px; flex-wrap: wrap; }
+.sw-tabs button { font: 500 14px Inter, sans-serif; padding: 10px 18px; border-radius: 999px; border: 1px solid var(--line); background: #fff; cursor: pointer; color: var(--ink); }
+.sw-tabs button[aria-selected="true"] { background: var(--dark); border-color: var(--dark); color: #fff; }
+.sw-alt { font-size: 14px; color: var(--dark); text-decoration: none; font-weight: 500; }
+.sw-desc { font-size: 14px; color: var(--muted); margin: 0 0 22px; }
+.sw-week { display: grid; grid-template-columns: repeat(7, 1fr); gap: 12px; }
+.sw-day { display: grid; gap: 10px; align-content: start; }
+.sw-dh { display: flex; align-items: baseline; gap: 6px; padding: 10px 12px; border-radius: 12px; background: #f3f8f5; }
+.sw-dh b { font-size: 13px; font-weight: 600; color: var(--dark); text-transform: uppercase; letter-spacing: .06em; }
+.sw-dh span { font-size: 12.5px; color: var(--muted); }
+.sw-meal { display: grid; gap: 3px; text-align: left; padding: 0; border: 0; background: none; cursor: pointer; font-family: inherit; }
+.sw-im { position: relative; display: block; border-radius: 12px; overflow: hidden; margin-bottom: 6px; }
+.sw-im img { width: 100%; aspect-ratio: 1; object-fit: cover; display: block; transition: transform .35s ease; }
+.sw-meal:hover img { transform: scale(1.05); }
+.sw-im em { position: absolute; top: 7px; left: 7px; font-style: normal; font-size: 10.5px; font-weight: 600; background: #cdee55; color: #0b3d2e; padding: 2px 8px; border-radius: 99px; }
+.sw-meal small { font-size: 11px; font-weight: 600; letter-spacing: .08em; text-transform: uppercase; color: var(--muted); }
+.sw-meal b { font-size: 13.5px; font-weight: 500; line-height: 1.3; color: var(--ink); }
+.sw-meal > span:last-child { font-size: 11.5px; color: var(--muted); }
+.sw-foot { display: grid; grid-template-columns: auto 1fr auto; gap: 24px; align-items: center; margin-top: 34px; padding: 20px 22px; border-radius: 18px; background: #f3f8f5; border: 1px solid #dbe8df; }
+.sw-stats { display: flex; gap: 26px; }
+.sw-stats b { display: block; font-family: Newsreader, Georgia, serif; font-weight: 400; font-size: 26px; color: var(--dark); line-height: 1.1; }
+.sw-stats span { font-size: 12px; color: var(--muted); }
+.sw-allergy { display: flex; gap: 10px; align-items: flex-start; font-size: 13px; color: var(--muted); line-height: 1.5; max-width: 420px; justify-self: center; }
+.sw-allergy svg { color: var(--dark); flex: none; margin-top: 1px; }
+.sw-allergy b { color: var(--ink); font-weight: 600; }
+.sw-cta { display: flex; align-items: center; gap: 16px; }
+.sw-cta b { display: block; font-size: 16px; }
+.sw-cta span { font-size: 12.5px; color: #4f8a4b; }
+@media (max-width: 1100px) {
+  .sw-week { grid-template-columns: repeat(4, 1fr); }
+  .sw-foot { grid-template-columns: 1fr; }
+  .sw-allergy { justify-self: start; }
+}
+@media (max-width: 700px) {
+  .sw-top { flex-direction: column; align-items: flex-start; }
+  .sw-price { text-align: left; }
+  .sw-tabs { flex-wrap: nowrap; overflow-x: auto; width: 100%; scrollbar-width: none; }
+  .sw-tabs button { flex: none; }
+  .sw-week { grid-template-columns: 1fr; gap: 16px; }
+  .sw-day { grid-template-columns: 1fr 1fr; gap: 10px; }
+  .sw-dh { grid-column: 1 / -1; }
+  .sw-stats { flex-wrap: wrap; gap: 16px 24px; }
+  .sw-cta { flex-direction: column; align-items: stretch; }
+}
+.wk-switch { display: flex; width: max-content; gap: 4px; padding: 4px; margin: 6px 0 22px; background: #f3f8f5; border: 1px solid #dbe8df; border-radius: 16px; }
+.wk-switch button { position: relative; display: grid; gap: 1px; text-align: left; padding: 9px 18px 9px 16px; border: 0; border-radius: 12px; background: transparent; cursor: pointer; font-family: inherit; color: var(--ink); }
+.wk-switch small { font-size: 11px; font-weight: 600; letter-spacing: .08em; text-transform: uppercase; color: var(--muted); }
+.wk-switch b { font-family: Newsreader, Georgia, serif; font-weight: 400; font-size: 18px; }
+.wk-switch em { position: absolute; top: -9px; right: -6px; font-style: normal; font-size: 10.5px; font-weight: 600; background: #cdee55; color: #0b3d2e; padding: 2px 8px; border-radius: 99px; box-shadow: 0 3px 8px rgba(0,0,0,.1); }
+.wk-switch button[aria-selected="true"] { background: var(--dark); color: #fff; box-shadow: 0 6px 14px rgba(11,79,58,.2); }
+.wk-switch button[aria-selected="true"] small { color: #cdee55; }
+.nx-note { display: flex; align-items: center; gap: 14px; padding: 14px 18px; margin: -6px 0 22px; border-radius: 14px; background: #fbfde9; border: 1px solid #e6f1a8; }
+.nx-note[hidden] { display: none; }
+.nx-ic { width: 40px; height: 40px; flex: none; border-radius: 10px; background: #cdee55; color: #0b3d2e; display: grid; place-items: center; }
+.nx-note b { font-size: 15px; color: var(--ink); }
+.nx-note span#nx-sub { font-size: 14px; color: var(--muted); }
+.nx-count { margin-left: auto; font-size: 13px; font-weight: 600; color: var(--dark); background: #fff; border: 1px solid #dbe8df; padding: 7px 12px; border-radius: 99px; white-space: nowrap; }
+.nx-teaser { display: flex; align-items: center; gap: 18px; width: 100%; margin-top: 16px; padding: 14px 20px 14px 14px; border: 1.5px dashed #9bbcab; border-radius: 16px; background: #fff; cursor: pointer; font-family: inherit; text-align: left; transition: background .2s ease; }
+.nx-teaser:hover { background: #f3f8f5; }
+.nx-teaser[hidden] { display: none; }
+.nx-thumbs { display: flex; }
+.nx-thumbs img { width: 46px; height: 46px; border-radius: 50%; object-fit: cover; border: 3px solid #fff; margin-left: -12px; }
+.nx-thumbs img:first-child { margin-left: 0; }
+.nx-t { display: grid; gap: 2px; }
+.nx-t small { font-size: 11.5px; font-weight: 600; letter-spacing: .08em; text-transform: uppercase; color: var(--dark); }
+.nx-t b { font-family: Newsreader, Georgia, serif; font-weight: 400; font-size: 19px; color: var(--ink); }
+.nx-go { margin-left: auto; font-size: 14px; font-weight: 600; color: var(--dark); white-space: nowrap; }
+@media (max-width: 700px) {
+  .wk-switch { width: 100%; } .wk-switch button { flex: 1; }
+  .nx-note { display: grid; grid-template-columns: 40px 1fr; align-items: start; } .nx-count { grid-column: 2; margin: 0; justify-self: start; }
+  .nx-teaser { flex-wrap: wrap; } .nx-go { margin-left: 0; }
+}
+.wk-tl { display: grid; grid-template-columns: repeat(3, 1fr); margin: 26px 0 4px; border: 1px solid var(--line); border-radius: 18px; overflow: hidden; }
+.wk-tl > * { display: grid; gap: 3px; text-align: left; padding: 16px 20px; border: 0; border-left: 1px solid var(--line); background: #fff; font-family: inherit; color: var(--ink); }
+.wk-tl > :first-child { border-left: 0; }
+.wk-tl button { cursor: pointer; transition: background .2s ease; }
+.wk-tl button:hover { background: #f7faf8; }
+.wk-tl small { font-size: 11.5px; font-weight: 600; letter-spacing: .1em; text-transform: uppercase; color: var(--muted); }
+.wk-tl b { font-family: Newsreader, Georgia, serif; font-weight: 400; font-size: 24px; }
+.wk-tl span { display: flex; align-items: center; gap: 5px; font-size: 13px; color: var(--muted); }
+.wk-tl .new { width: max-content; background: #cdee55; color: #0b3d2e; font-weight: 600; font-size: 12px; padding: 2px 10px; border-radius: 99px; }
+.wk-tl button[aria-selected="true"] { background: var(--dark); color: #fff; }
+.wk-tl button[aria-selected="true"] small { color: #cdee55; }
+.wk-tl button[aria-selected="true"] span:not(.new) { color: rgba(255, 255, 255, .75); }
+.wk-tl button:focus-visible { outline: 2px solid var(--dark); outline-offset: -3px; }
+.wk-tl .lk { background: #fafaf7; color: #a5a29c; cursor: default; }
+.sw-foot.sticky { position: sticky; bottom: 16px; z-index: 30; box-shadow: 0 14px 34px rgba(11, 79, 58, .14); background: #f3f8f5; }
+.sw-cta small { display: block; font-size: 11.5px; font-weight: 600; letter-spacing: .08em; text-transform: uppercase; color: var(--dark); margin-bottom: 2px; }
+@media (max-width: 700px) {
+  .wk-tl { grid-template-columns: 1fr 1fr; }
+  .wk-tl .lk { display: none; }
+  .wk-tl > * { padding: 12px 14px; } .wk-tl b { font-size: 19px; }
+  .sw-foot.sticky { bottom: 10px; padding: 12px 14px; gap: 10px; }
+  .sw-foot.sticky .sw-stats, .sw-foot.sticky .sw-allergy { display: none; }
+  .sw-cta { flex-direction: row !important; align-items: center !important; justify-content: space-between; }
+  .sw-cta > div > span { display: none; }
+  .sw-cta small { font-size: 10.5px; white-space: nowrap; }
+  .sw-cta b { font-size: 15px; }
+  #sw-btn { white-space: nowrap; font-size: 13.5px; padding: 12px 14px; }
+}
+</style>
 </head>
-<body class="menus-page no-setup">
-
+<body class="menus-page">
 <!-- Navigation -->
 <header class="nav-wrap">
   <nav class="nav" aria-label="Main">
@@ -41,63 +149,48 @@
     </div>
   </nav>
 </header>
-
-
 <main>
-<section class="mp-head">
+<section class="mp-head sw-head">
+  <div class="wrap sw-top">
+    <div>
+      <p class="mp-eyebrow">Weekly plan · Chef-planned</p>
+      <h1>Your week of meals</h1>
+      <p class="small">Choose your diet and we plan the whole week: 14 fresh meals, lunch and dinner, Monday to Sunday. No choosing, and no dish more than twice.</p>
+    </div>
+    <div class="sw-price"><b>$119</b><span>/ week · 14 meals · $8.50 a meal</span></div>
+  </div>
   <div class="wrap">
-    <p class="mp-eyebrow"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="5" width="18" height="16" rx="2"/><path d="M3 10h18M8 3v4M16 3v4"/></svg>Weekly plan · Chef&#39;s set menu</p>
-    <h1>21–27 December</h1>
-    <p class="small">10 dishes chosen by our chef this week. Pick your 14 meals: lunch and dinner, every day, for $119.</p>
+    <div class="wk-tl" id="wk-switch" role="tablist" aria-label="Choose week">
+      <button type="button" role="tab" data-w="0" aria-selected="true"><small>This week</small><b>21–27 Dec</b><span>Ordering open</span></button>
+      <button type="button" role="tab" data-w="1" aria-selected="false"><small>Next week</small><b>28 Dec – 3 Jan</b><span class="new">New menu</span></button>
+      <div class="lk" aria-disabled="true"><small>In 2 weeks</small><b>4–10 Jan</b><span><svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="5" y="11" width="14" height="10" rx="2"/><path d="M8 11V7a4 4 0 018 0v4"/></svg> Out Fri 2 Jan</span></div>
+    </div>
   </div>
 </section>
 
-
-<div class="wrap mp-layout">
-  <aside class="mp-filters" aria-label="Filters">
-    <p class="f-label" id="menu-label">Menus</p>
-    <div class="menu-filter" id="menu-filter"></div>
-    <p class="f-desc" id="menu-desc"></p>
-    <p class="f-label">Hide dishes with</p>
-    <div class="chips wrap-chips" id="avoid"></div>
-    <p class="f-label">Quick filters</p>
-    <div class="chips wrap-chips" id="quick">
-      <button type="button" class="chip sm" data-q="protein">30g+ protein</button>
-      <button type="button" class="chip sm" data-q="light">Under 450 kcal</button>
-      <button type="button" class="chip sm" data-q="lowcarb">Under 15g carbs</button>
+<section class="sw">
+  <div class="wrap">
+    <div class="sw-bar">
+      <div class="sw-tabs" id="sw-tabs" role="tablist" aria-label="Choose your diet"></div>
+      <a class="sw-alt" href="build.html">Prefer to pick every meal? <u>Build your own</u> →</a>
     </div>
-  </aside>
+    <p class="sw-desc" id="sw-desc"></p>
 
-  <section class="mp-dishes" aria-label="Dishes">
-    <div class="dishes-head"><h2>Dishes</h2><span id="dish-count"></span></div>
-    <div class="dish-grid" id="dishes"></div>
-  </section>
+    <div class="sw-week" id="sw-week"></div>
 
-  <aside class="mp-week" id="week" aria-label="Your week">
-    <div class="wk-head">
-      <div><h2>Your week</h2><span id="wk-plan"></span></div>
-      <button type="button" class="wk-close" id="wk-close" aria-label="Close">×</button>
+    <div class="sw-foot sticky">
+      <div class="sw-stats" id="sw-stats"></div>
+      <div class="sw-allergy"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3l7 3v5c0 4.5-3 8.5-7 10-4-1.5-7-5.5-7-10V6z"/></svg><span><b>Allergic to something?</b> Tell us at checkout and we swap any meal that contains it for a safe dish from the same diet.</span></div>
+      <div class="sw-cta"><div><small id="sw-week-label">This week · 21–27 Dec</small><b>14 meals · $119</b><span>10% off your first subscription</span></div><a class="btn" href="#" id="sw-btn">Subscribe to this week</a></div>
     </div>
-    <p class="wk-progress" id="wk-progress"></p>
-    <div class="wk-track"><span id="wk-bar"></span></div>
-    <div class="wk-days" id="wk-days"></div>
-    <div class="wk-tools"><button type="button" class="link" id="wk-fill">Let us choose the rest</button><button type="button" class="link muted" id="wk-clear">Clear week</button></div>
-    <div class="wk-lines" id="wk-lines"></div>
-    <p class="wk-warn" id="wk-warn"></p>
-    <button type="button" class="btn btn-block" id="wk-go">Continue to checkout</button>
-    <p class="wk-demo">Portfolio prototype: your week is saved in this browser only.</p>
-  </aside>
-</div>
+  </div>
+</section>
 </main>
-
-<div class="mobile-bar"><span id="mb-text"></span><button type="button" class="btn btn-sm" id="mb-open">View week</button></div>
 
 <dialog class="dish-dialog" id="dish-dialog" aria-labelledby="dd-title">
   <button type="button" class="dd-close" aria-label="Close">×</button>
   <div class="dd-body" id="dd-body"></div>
 </dialog>
-
-<div class="toast" id="toast" role="status" aria-live="polite"></div>
 
 <!-- Footer -->
 <footer class="footer">
@@ -147,10 +240,67 @@
   </div>
 </footer>
 
-
-<script>window.GB_MODE = "weekly";</script>
 <script src="menu-data.js"></script>
-<script src="menus.js"></script>
+<script>
+const TRACKS = WEEKLY_TRACKS.map(t => t[0]);
+const fat = id => { const [, , k, p, c] = DISHES[id]; return Math.max(0, Math.round((k - 4 * p - 4 * c) / 9)); };
+const menuOf = k => (wk ? NEXT_TRACKS : WEEKLY_TRACKS).find(m => m[0] === k);
+let cur = 'protein', wk = 0;
+const NEXT_TRACKS = [
+  ['protein',    'High protein',  '30g+ protein in every meal.',    ['k-skewers', 'k-rocket', 'hp-burrito', 'lc-poke', 'k-steak', 'hp-chicken', 'plan-keto']],
+  ['keto',       'Keto friendly', 'Under 10g carbs in every meal.', ['k-skewers', 'k-rocket', 'meal-6', 'k-nicoise', 'plan-keto', 'k-steak', 'k-curry']],
+  ['vegetarian', 'Vegetarian',    'No meat or fish.',               ['v-jar', 'k-avocado', 'v-rainbow', 'veg-paneer', 'plan-lowcarb', 'lc-herb', 'meal-5']],
+  ['calorie',    'Calorie smart', 'Every meal under 450 kcal.',     ['v-jar', 'v-rainbow', 'lc-kale', 'meal-4', 'lc-herb', 'plan-lowcarb', 'meal-1']]
+];
+const NEXT_NEW = ['k-skewers', 'k-rocket', 'v-jar', 'v-rainbow', 'k-avocado'];
+const DAYS = [WEEK.map(([d, n]) => [d, n + ' Dec']), [['Mon', '28 Dec'], ['Tue', '29 Dec'], ['Wed', '30 Dec'], ['Thu', '31 Dec'], ['Fri', '1 Jan'], ['Sat', '2 Jan'], ['Sun', '3 Jan']]];
+const isNew = id => (wk ? NEXT_NEW : NEW_THIS_WEEK).includes(id);
+function plan(k) {
+  const ids = menuOf(k)[3], n = ids.length;
+  return WEEK.map((d, i) => [ids[i % n], ids[(i + 3) % n]]);
+}
+function renderWeek() {
+  document.querySelectorAll('#wk-switch button').forEach(b => b.setAttribute('aria-selected', +b.dataset.w === wk));
+  document.getElementById('sw-btn').textContent = wk ? 'Subscribe to next week' : 'Subscribe to this week';
+  document.getElementById('sw-week-label').textContent = wk ? 'Next week · 28 Dec – 3 Jan' : 'This week · 21–27 Dec';
+}
+function render() {
+  renderWeek();
+  document.getElementById('sw-tabs').innerHTML = TRACKS.map(k => `<button type="button" role="tab" aria-selected="${k === cur}" data-k="${k}">${menuOf(k)[1]}</button>`).join('');
+  document.getElementById('sw-desc').textContent = menuOf(cur)[2] + (wk ? ' Planned by our chef for next week.' : ' Planned by our chef for this week.');
+  const week = plan(cur);
+  document.getElementById('sw-week').innerHTML = week.map((pair, i) => `
+    <div class="sw-day">
+      <div class="sw-dh"><b>${DAYS[wk][i][0]}</b><span>${DAYS[wk][i][1]}</span></div>
+      ${pair.map((id, j) => { const [n, , kc, p] = DISHES[id]; return `<button type="button" class="sw-meal" data-open="${id}">
+        <span class="sw-im"><img src="assets/${id}.jpg" alt="">${isNew(id) ? '<em>New</em>' : ''}</span>
+        <small>${j ? 'Dinner' : 'Lunch'}</small><b>${n}</b><span>${kc} kcal · ${p}g protein</span></button>`; }).join('')}
+    </div>`).join('');
+  const all = week.flat(), uniq = new Set(all).size;
+  const cnt = {}; all.forEach(id => cnt[id] = (cnt[id] || 0) + 1); const maxRep = Math.max(...Object.values(cnt));
+  const avg = key => Math.round(all.reduce((s, id) => s + DISHES[id][key], 0) / 7);
+  document.getElementById('sw-stats').innerHTML = `
+    <div><b>${avg(2)}</b><span>kcal a day</span></div>
+    <div><b>${avg(3)}g</b><span>protein a day</span></div>
+    <div><b>${uniq}</b><span>different dishes</span></div>
+    <div><b>${maxRep}×</b><span>most a dish repeats</span></div>`;
+}
+document.getElementById('wk-switch').addEventListener('click', e => { const b = e.target.closest('button'); if (b) { wk = +b.dataset.w; render(); } });
+document.getElementById('sw-tabs').addEventListener('click', e => { const b = e.target.closest('button'); if (b) { cur = b.dataset.k; render(); } });
+const dlg = document.getElementById('dish-dialog');
+document.getElementById('sw-week').addEventListener('click', e => {
+  const b = e.target.closest('[data-open]'); if (!b) return;
+  const id = b.dataset.open, [n, d, k, p, c, al, ing, cold] = DISHES[id];
+  document.getElementById('dd-body').innerHTML = `<img class="dd-img" src="assets/${id}.jpg" alt="${n}"><div class="dd-info">
+    ${isNew(id) ? '<span class="new-chip">New this week</span>' : ''}<h2 id="dd-title">${n}</h2><p class="dd-desc">${d}</p>
+    <div class="dd-macros"><div><b>${k}</b><span>kcal</span></div><div><b>${p}g</b><span>protein</span></div><div><b>${c}g</b><span>carbs</span></div><div><b>${fat(id)}g</b><span>fat</span></div></div>
+    <h4>Ingredients</h4><p>${ing}.</p><h4>Allergens</h4><p>${al.length ? al.join(', ') : 'No major allergens'}</p>
+    <h4>How to enjoy</h4><p>${cold ? 'Best served chilled.' : 'Microwave 2–3 minutes, or oven at 180°C for 12 minutes.'}</p></div>`;
+  dlg.showModal();
+});
+dlg.addEventListener('click', e => { if (e.target === dlg || e.target.closest('.dd-close')) dlg.close(); });
+render();
+</script>
 <script>
 const navToggle = document.querySelector('.nav-toggle');
 const navLinks = document.getElementById('nav-links');
