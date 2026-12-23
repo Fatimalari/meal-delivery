@@ -213,3 +213,7 @@ html.accent .ch-card.best .btn { background: #fff; color: var(--dark); }
   .ch-grid { grid-template-columns: 1fr; gap: 34px; }
   .plan-info { width: 100%; }
 }
+
+/* Weekly plan page: no setup bar */
+.no-setup .mp-filters, .no-setup .mp-week { top: 120px; }
+.no-setup .mp-week { max-height: calc(100vh - 140px); }

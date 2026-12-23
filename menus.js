@@ -45,19 +45,20 @@
 
   // ---------- Setup bar ----------
   function renderSetup() {
+    if (!$('#days')) return;
     $('#days').innerHTML = WEEK.map(([d, n], i) => `<button type="button" class="chip-day${state.days[i] ? ' on' : ''}" data-i="${i}" ${state.plan === 'weekly' ? 'disabled' : ''} aria-pressed="${!!state.days[i]}"><b>${d}</b><span>${n}</span></button>`).join('');
     $('#meals').innerHTML = MEAL_TYPES.map(([k, l]) => `<button type="button" class="chip${state.meals.includes(k) ? ' on' : ''}" data-m="${k}" aria-pressed="${state.meals.includes(k)}">${l}</button>`).join('');
     $('#setup-note').textContent = state.plan === 'weekly'
       ? 'All 7 days, any 2 meals a day. Pick your 14 meals from this week\u2019s set menu.'
       : 'Any days, 1 to 3 meals a day, from the full menu. Minimum 5 meals a week.';
   }
-  $('#days').addEventListener('click', e => {
+  $('#days') && $('#days').addEventListener('click', e => {
     const b = e.target.closest('.chip-day'); if (!b || state.plan === 'weekly') return;
     const i = +b.dataset.i; state.days[i] = state.days[i] ? 0 : 1;
     if (!state.days.some(Boolean)) { state.days[i] = 1; toast('Choose at least one day.'); return; }
     pruneSlots(); render();
   });
-  $('#meals').addEventListener('click', e => {
+  $('#meals') && $('#meals').addEventListener('click', e => {
     const b = e.target.closest('.chip'); if (!b) return;
     const m = b.dataset.m, on = state.meals.includes(m);
     if (state.plan === 'weekly') {
