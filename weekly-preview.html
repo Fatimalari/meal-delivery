@@ -99,7 +99,7 @@
     <div>
       <p class="mp-eyebrow">Weekly plan · Your chef-planned week</p>
       <h1>21–27 December</h1>
-      <p class="small">Choose your diet and we plan the whole week: 14 fresh meals, lunch and dinner, Monday to Sunday. No choosing, just a varied week planned for you.</p>
+      <p class="small">Choose your diet and we plan the whole week: 14 fresh meals, lunch and dinner, Monday to Sunday. No choosing, and no dish more than twice.</p>
     </div>
     <div class="sw-price"><b>$119</b><span>/ week · 14 meals · $8.50 a meal</span></div>
   </div>
@@ -179,9 +179,9 @@
 
 <script src="menu-data.js"></script>
 <script>
-const TRACKS = ['protein', 'lowcarb', 'keto', 'vegetarian', 'vegan'];
+const TRACKS = WEEKLY_TRACKS.map(t => t[0]);
 const fat = id => { const [, , k, p, c] = DISHES[id]; return Math.max(0, Math.round((k - 4 * p - 4 * c) / 9)); };
-const menuOf = k => MENUS.find(m => m[0] === k);
+const menuOf = k => WEEKLY_TRACKS.find(m => m[0] === k);
 let cur = 'protein';
 function plan(k) {
   const ids = menuOf(k)[3], n = ids.length;

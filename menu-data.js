@@ -23,16 +23,18 @@ const DISHES = {
   'meal-5':       ['Spicy Tomato Penne', 'Whole wheat penne, slow-cooked tomato sauce, basil and parmesan.', 520, 22, 64, ['Gluten', 'Dairy'], 'Wholewheat penne, tomatoes, garlic, chilli, basil, parmesan, olive oil'],
   'v-chickpea':   ['Mediterranean Chickpea Bowl', 'Chickpeas, cucumber, tomatoes, olives, herbs and toasted pita.', 470, 17, 52, ['Gluten'], 'Chickpeas, cucumber, tomatoes, red onion, olives, parsley, mint, wholewheat pita, lemon', true],
   'v-jar':        ['Tofu Quinoa Jar Salad', 'Layers of quinoa, tomatoes, red cabbage, avocado and marinated tofu.', 430, 21, 40, ['Soy'], 'Quinoa, marinated tofu, tomatoes, red cabbage, avocado, sweetcorn, lime', true],
+  'k-skewers':    ['Chargrilled Chicken Skewers', 'Herb-marinated chicken and lamb skewers with charred peppers, aubergine and garlic yoghurt.', 520, 45, 8, ['Dairy'], 'Chicken thigh, lamb, red pepper, aubergine, garlic, oregano, olive oil, Greek yoghurt'],
+  'k-rocket':     ['Sirloin & Rocket Salad', 'Sliced sirloin over rocket and cherry tomatoes with shaved parmesan and balsamic.', 470, 40, 7, ['Dairy'], 'Beef sirloin, rocket, cherry tomatoes, parmesan, olive oil, balsamic vinegar', true],
   'v-rainbow':    ['Rainbow Build-Your-Own Bowl', 'Pick your base, beans, greens and toppings from a dozen fresh vegetables.', 410, 16, 46, [], 'Brown rice, black beans, kale, carrot, beetroot, red pepper, sweetcorn, cucumber, lime dressing']
 };
 
 const MENUS = [
   ['protein',    'High protein',  '35–46g protein in every meal.', ['hp-chicken', 'meal-2', 'meal-3', 'hp-burrito', 'hp-shrimp', 'hp-wrap']],
   ['lowcarb',    'Low carb',      'Under 30g carbs in every meal.', ['meal-1', 'lc-poke', 'lc-kale', 'plan-lowcarb', 'meal-4', 'lc-herb']],
-  ['keto',       'Keto friendly', 'Under 10g carbs in every meal.', ['plan-keto', 'k-curry', 'k-steak', 'k-avocado', 'meal-6', 'k-nicoise']],
+  ['keto',       'Keto friendly', 'Under 10g carbs in every meal.', ['plan-keto', 'k-curry', 'k-steak', 'k-avocado', 'meal-6', 'k-nicoise', 'k-skewers', 'k-rocket']],
   ['vegetarian', 'Vegetarian',    'No meat or fish.', ['veg-paneer', 'k-nicoise', 'meal-4', 'lc-kale', 'meal-5', 'lc-herb']],
   ['vegan',      'Vegan',         '100% plant-based.', ['meal-1', 'v-chickpea', 'plan-lowcarb', 'v-jar', 'k-avocado', 'v-rainbow']],
-  ['glutenfree', 'Gluten free',   'No wheat, barley or rye.', ['hp-chicken', 'meal-2', 'plan-keto', 'k-curry', 'hp-burrito', 'meal-6']],
+  ['glutenfree', 'Gluten free',   'No wheat, barley or rye.', ['hp-chicken', 'meal-2', 'plan-keto', 'k-curry', 'hp-burrito', 'meal-6', 'k-skewers', 'k-rocket']],
   ['calorie',    'Calorie smart', 'Every meal under 450 kcal.', ['lc-herb', 'lc-kale', 'meal-4', 'plan-lowcarb', 'meal-2', 'meal-1']]
 ];
 
@@ -44,3 +46,11 @@ const PRICES = { weekly: 119, perMeal: 10.5, discount: 0.10, minBuild: 5 };
 
 // Weekly plan: the chef's set menu for this week (customers pick their 14 meals from these)
 const SET_MENU = ['hp-chicken', 'meal-3', 'hp-burrito', 'lc-poke', 'plan-lowcarb', 'k-curry', 'k-steak', 'veg-paneer', 'v-chickpea', 'meal-6'];
+
+// Weekly plan: the chef plans the week for each diet (7 dishes, each served twice)
+const WEEKLY_TRACKS = [
+  ['protein',    'High protein',  '30g+ protein in every meal.',     ['hp-chicken', 'meal-2', 'meal-3', 'hp-burrito', 'hp-shrimp', 'hp-wrap', 'lc-poke']],
+  ['keto',       'Keto friendly', 'Under 10g carbs in every meal.',  ['plan-keto', 'k-curry', 'k-steak', 'meal-6', 'k-nicoise', 'k-skewers', 'k-rocket']],
+  ['vegetarian', 'Vegetarian',    'No meat or fish.',                ['veg-paneer', 'k-nicoise', 'meal-4', 'lc-kale', 'meal-5', 'meal-1', 'v-chickpea']],
+  ['calorie',    'Calorie smart', 'Every meal under 450 kcal.',      ['lc-herb', 'lc-kale', 'meal-4', 'plan-lowcarb', 'meal-2', 'meal-1', 'v-rainbow']]
+];
