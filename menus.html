@@ -1,0 +1,181 @@
+<!DOCTYPE html>
+<html lang="en" class="accent">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>This week's menu · Greenbite</title>
+<meta name="description" content="Greenbite's menu for 21–27 December. Pick your plan, choose your days and add dishes to your week.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=Newsreader:opsz,wght@6..72,400;6..72,500&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="styles.css">
+<link rel="stylesheet" href="theme-accent.css">
+<link rel="stylesheet" href="menus.css">
+</head>
+<body class="menus-page">
+
+<!-- Navigation -->
+<header class="nav-wrap">
+  <nav class="nav" aria-label="Main">
+    <a class="logo" href="index.html" aria-label="Greenbite home">
+      <svg width="26" height="26" viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M4 20c0-9 6-15 16-16 0 10-6 16-16 16z" fill="currentColor"/><path d="M4 20l8-8" stroke="#2b2826" stroke-width="1.6" stroke-linecap="round"/></svg>
+      <span>Greenbite</span>
+    </a>
+    <ul class="nav-links" id="nav-links">
+      <li class="m-login"><a href="#"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="8" r="4"/><path d="M4 21c1.5-4 4.5-6 8-6s6.5 2 8 6"/></svg>Log in</a></li>
+      <li><a href="menus.html" aria-current="page">Menus</a></li>
+      <li><a href="index.html#how">How it works</a></li>
+      <li><a href="index.html#why">Why Greenbite</a></li>
+      <li><a href="index.html#pricing">Pricing</a></li>
+      <li><a href="index.html#reviews">Reviews</a></li>
+      <li><a href="index.html#faq">FAQ</a></li>
+    </ul>
+    <div class="nav-actions">
+      <a class="nav-login" href="#"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="8" r="4"/><path d="M4 21c1.5-4 4.5-6 8-6s6.5 2 8 6"/></svg><span>Log in</span></a>
+      <a class="nav-cta" href="menus.html"><span class="cta-long">Subscribe this week</span><span class="cta-short">Subscribe</span></a>
+      <button class="nav-toggle" type="button" aria-label="Open menu" aria-expanded="false" aria-controls="nav-links"><span></span><span></span></button>
+    </div>
+  </nav>
+</header>
+
+
+<main>
+<section class="mp-head">
+  <div class="wrap">
+    <p class="mp-eyebrow"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="5" width="18" height="16" rx="2"/><path d="M3 10h18M8 3v4M16 3v4"/></svg>This week&#39;s menu</p>
+    <h1>21–27 December</h1>
+    <p class="small">23 dishes, 8 of them new. Choose your plan, then add dishes to your week. A new menu arrives every Friday.</p>
+  </div>
+</section>
+
+<section class="mp-setup" aria-label="Set up your week">
+  <div class="wrap setup">
+    <div class="st-group">
+      <span class="st-label">1 · Plan</span>
+      <div class="plan-switch" id="plan-switch">
+        <button type="button" class="plan-opt" data-plan="weekly"><b>Weekly plan</b><span>14 meals · $119 / week</span></button>
+        <button type="button" class="plan-opt" data-plan="build"><b>Build your own</b><span>From $10.50 / meal</span></button>
+      </div>
+    </div>
+    <div class="st-group">
+      <span class="st-label">2 · Days</span>
+      <div class="days" id="days"></div>
+    </div>
+    <div class="st-group">
+      <span class="st-label">3 · Meals a day</span>
+      <div class="chips" id="meals"></div>
+    </div>
+    <p class="setup-note" id="setup-note"></p>
+  </div>
+</section>
+
+<div class="wrap mp-layout">
+  <aside class="mp-filters" aria-label="Filters">
+    <p class="f-label" id="menu-label">Menus</p>
+    <div class="menu-filter" id="menu-filter"></div>
+    <p class="f-desc" id="menu-desc"></p>
+    <p class="f-label">Hide dishes with</p>
+    <div class="chips wrap-chips" id="avoid"></div>
+    <p class="f-label">Quick filters</p>
+    <div class="chips wrap-chips" id="quick">
+      <button type="button" class="chip sm" data-q="protein">30g+ protein</button>
+      <button type="button" class="chip sm" data-q="light">Under 450 kcal</button>
+      <button type="button" class="chip sm" data-q="lowcarb">Under 15g carbs</button>
+    </div>
+  </aside>
+
+  <section class="mp-dishes" aria-label="Dishes">
+    <div class="dishes-head"><h2>Dishes</h2><span id="dish-count"></span></div>
+    <div class="dish-grid" id="dishes"></div>
+  </section>
+
+  <aside class="mp-week" id="week" aria-label="Your week">
+    <div class="wk-head">
+      <div><h2>Your week</h2><span id="wk-plan"></span></div>
+      <button type="button" class="wk-close" id="wk-close" aria-label="Close">×</button>
+    </div>
+    <p class="wk-progress" id="wk-progress"></p>
+    <div class="wk-track"><span id="wk-bar"></span></div>
+    <div class="wk-days" id="wk-days"></div>
+    <div class="wk-tools"><button type="button" class="link" id="wk-fill">Let us choose the rest</button><button type="button" class="link muted" id="wk-clear">Clear week</button></div>
+    <div class="wk-lines" id="wk-lines"></div>
+    <p class="wk-warn" id="wk-warn"></p>
+    <button type="button" class="btn btn-block" id="wk-go">Continue to checkout</button>
+    <p class="wk-demo">Portfolio prototype: your week is saved in this browser only.</p>
+  </aside>
+</div>
+</main>
+
+<div class="mobile-bar"><span id="mb-text"></span><button type="button" class="btn btn-sm" id="mb-open">View week</button></div>
+
+<dialog class="dish-dialog" id="dish-dialog" aria-labelledby="dd-title">
+  <button type="button" class="dd-close" aria-label="Close">×</button>
+  <div class="dd-body" id="dd-body"></div>
+</dialog>
+
+<div class="toast" id="toast" role="status" aria-live="polite"></div>
+
+<!-- Footer -->
+<footer class="footer">
+  <div class="wrap">
+    <div class="footer-top">
+      <div class="footer-brand">
+        <a class="logo footer-logo" href="index.html" aria-label="Greenbite home">
+          <svg width="34" height="34" viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M4 20c0-9 6-15 16-16 0 10-6 16-16 16z" fill="currentColor"/><path d="M4 20l8-8" stroke="#1f1d1b" stroke-width="1.6" stroke-linecap="round"/></svg>
+          <span>Greenbite</span>
+        </a>
+        <h2>Healthy eating<br>you can count on.</h2>
+        <p>Chef-cooked meals planned around your goals, delivered fresh every morning. No shopping, no prep, no guesswork.</p>
+        <a class="footer-cta" href="menus.html">Subscribe this week</a>
+      </div>
+      <nav class="footer-cols" aria-label="Footer">
+        <div>
+          <h3>Menus</h3>
+          <ul>
+            <li><a href="menus.html?menu=protein">High protein</a></li>
+            <li><a href="menus.html?menu=lowcarb">Low carb</a></li>
+            <li><a href="menus.html?menu=keto">Keto friendly</a></li>
+            <li><a href="menus.html?menu=vegan">Vegan</a></li>
+          </ul>
+        </div>
+        <div>
+          <h3>Company</h3>
+          <ul>
+            <li><a href="index.html#about">About</a></li>
+            <li><a href="index.html#why">Why Greenbite</a></li>
+            <li><a href="index.html#pricing">Pricing</a></li>
+            <li><a href="index.html#faq">FAQs</a></li>
+            <li><a href="workflow.html">Product workflow</a></li>
+          </ul>
+        </div>
+      </nav>
+    </div>
+  </div>
+  <div class="footer-bottom">
+    <div class="wrap footer-bottom-in">
+      <ul>
+        <li><a href="#">Terms of Service</a></li>
+        <li><a href="#">Privacy Policy</a></li>
+        <li><a href="#">Cookie Preferences</a></li>
+      </ul>
+      <p>Copyright © <span id="year">2026</span> Greenbite. All rights reserved.</p>
+    </div>
+  </div>
+</footer>
+
+
+<script src="menu-data.js"></script>
+<script src="menus.js"></script>
+<script>
+const navToggle = document.querySelector('.nav-toggle');
+const navLinks = document.getElementById('nav-links');
+navToggle.addEventListener('click', () => {
+  const open = navToggle.getAttribute('aria-expanded') !== 'true';
+  navToggle.setAttribute('aria-expanded', open);
+  navToggle.setAttribute('aria-label', open ? 'Close menu' : 'Open menu');
+  navLinks.classList.toggle('open', open);
+});
+document.getElementById('year').textContent = new Date().getFullYear();
+</script>
+</body>
+</html>
