@@ -1,0 +1,229 @@
+<!DOCTYPE html>
+<html lang="en" class="accent">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Preview: Build your own with menu pills · Greenbite</title>
+<meta name="description" content="Greenbite's menu for 21–27 December. Pick your plan, choose your days and add dishes to your week.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=Newsreader:opsz,wght@6..72,400;6..72,500&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="styles.css">
+<link rel="stylesheet" href="theme-accent.css">
+<link rel="stylesheet" href="menus.css">
+<style>
+.mp-layout.nofilter { grid-template-columns: minmax(0, 1fr) 340px; }
+.pill-bar { margin: 4px 0 12px; }
+.menu-pills { display: flex; gap: 6px; flex-wrap: wrap; }
+.menu-pills .mf { display: inline-flex; align-items: center; gap: 6px; width: auto; padding: 9px 13px; border: 1px solid var(--line); border-radius: 99px; background: #fff; font: 500 13.5px Inter, sans-serif; color: var(--ink); cursor: pointer; transition: background .2s ease, border-color .2s ease; }
+.menu-pills .mf:hover { border-color: #9bbcab; }
+.menu-pills .mf em { font-style: normal; font-size: 12px; color: var(--muted); }
+.menu-pills .mf.on { background: var(--dark); border-color: var(--dark); color: #fff; }
+.menu-pills .mf.on em { color: #cdee55; }
+.pill-sub { display: flex; justify-content: space-between; align-items: center; gap: 16px; margin-bottom: 22px; padding-bottom: 16px; border-bottom: 1px solid var(--line); }
+.pill-sub .f-desc { margin: 0; font-size: 14px; color: var(--muted); }
+.pill-tools { display: flex; gap: 8px; }
+.pop-wrap { position: relative; }
+.tool { display: inline-flex; align-items: center; gap: 7px; padding: 9px 14px; border: 1px solid var(--line); border-radius: 12px; background: #fff; font: 500 13.5px Inter, sans-serif; color: var(--ink); cursor: pointer; }
+.tool svg:first-child { color: var(--dark); }
+.tool em { font-style: normal; font-size: 11.5px; font-weight: 600; background: var(--dark); color: #fff; min-width: 18px; height: 18px; border-radius: 99px; display: none; place-items: center; padding: 0 5px; }
+.tool em.on { display: inline-grid; }
+.pop-wrap.open .tool { border-color: var(--dark); }
+.pop { position: absolute; right: 0; top: calc(100% + 8px); width: 300px; padding: 16px; background: #fff; border-radius: 16px; box-shadow: 0 18px 40px rgba(0,0,0,.14); border: 1px solid var(--line); z-index: 40; display: none; }
+.pop-wrap.open .pop { display: block; }
+.pop p { margin: 0 0 10px; font-size: 11.5px; font-weight: 600; letter-spacing: .1em; text-transform: uppercase; color: var(--muted); }
+@media (max-width: 1100px) { .mp-layout.nofilter { grid-template-columns: minmax(0, 1fr); } }
+@media (max-width: 700px) {
+  .menu-pills { flex-wrap: nowrap; overflow-x: auto; scrollbar-width: none; }
+  .menu-pills .mf { flex: none; }
+  .pill-sub { flex-direction: column; align-items: flex-start; }
+  .pop { left: 0; right: auto; width: min(300px, 80vw); }
+}
+</style>
+</head>
+<body class="menus-page">
+
+<!-- Navigation -->
+<header class="nav-wrap">
+  <nav class="nav" aria-label="Main">
+    <a class="logo" href="index.html" aria-label="Greenbite home">
+      <svg width="26" height="26" viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M4 20c0-9 6-15 16-16 0 10-6 16-16 16z" fill="currentColor"/><path d="M4 20l8-8" stroke="#2b2826" stroke-width="1.6" stroke-linecap="round"/></svg>
+      <span>Greenbite</span>
+    </a>
+    <ul class="nav-links" id="nav-links">
+      <li class="m-login"><a href="#"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="8" r="4"/><path d="M4 21c1.5-4 4.5-6 8-6s6.5 2 8 6"/></svg>Log in</a></li>
+      <li class="has-dd active"><button type="button" class="dd-btn" aria-expanded="false" aria-haspopup="true">Menus <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 9l6 6 6-6"/></svg></button>
+        <div class="dd-menu">
+          <a href="weekly.html"><img src="assets/hp-chicken.jpg" alt=""><b>Weekly plan</b></a>
+          <a href="build.html" aria-current="page"><img src="assets/v-rainbow.jpg" alt=""><b>Build your own</b></a>
+        </div></li>
+      <li><a href="index.html#how">How it works</a></li>
+      <li><a href="index.html#why">Why Greenbite</a></li>
+      <li><a href="index.html#pricing">Pricing</a></li>
+      <li><a href="index.html#reviews">Reviews</a></li>
+      <li><a href="index.html#faq">FAQ</a></li>
+    </ul>
+    <div class="nav-actions">
+      <a class="nav-login" href="#"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="8" r="4"/><path d="M4 21c1.5-4 4.5-6 8-6s6.5 2 8 6"/></svg><span>Log in</span></a>
+      <a class="nav-cta" href="menus.html"><span class="cta-long">Subscribe this week</span><span class="cta-short">Subscribe</span></a>
+      <button class="nav-toggle" type="button" aria-label="Open menu" aria-expanded="false" aria-controls="nav-links"><span></span><span></span></button>
+    </div>
+  </nav>
+</header>
+
+
+<main>
+<section class="mp-head">
+  <div class="wrap">
+    <p class="mp-eyebrow"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="5" width="18" height="16" rx="2"/><path d="M3 10h18M8 3v4M16 3v4"/></svg>Build your own · Full menu</p>
+    <h1>21–27 December</h1>
+    <p class="small">All 23 dishes from every menu, 8 of them new. Choose your days and meals, from $10.50 a meal.</p>
+  </div>
+</section>
+
+<section class="mp-setup" aria-label="Set up your week">
+  <div class="wrap setup">
+    <div class="st-group">
+      <span class="st-label">1 · Plan</span>
+<div class="plan-info"><b>Build your own</b><span>From $10.50 / meal</span></div>
+    </div>
+    <div class="st-group">
+      <span class="st-label">2 · Days</span>
+      <div class="days" id="days"></div>
+    </div>
+    <div class="st-group">
+      <span class="st-label">3 · Meals a day</span>
+      <div class="chips" id="meals"></div>
+    </div>
+    <p class="setup-note" id="setup-note"></p>
+    <a class="plan-other" href="weekly.html">Want the best price? <u>Weekly plan</u> →</a>
+  </div>
+</section>
+
+<div class="wrap mp-layout nofilter">
+
+  <section class="mp-dishes" aria-label="Dishes">
+    <div class="dishes-head"><h2>Dishes</h2><span id="dish-count"></span></div>
+    <p class="f-label" id="menu-label" hidden>Menus</p>
+    <div class="pill-bar">
+      <div class="menu-pills" id="menu-filter" role="tablist" aria-label="Menus"></div>
+    </div>
+    <div class="pill-sub">
+      <p class="f-desc" id="menu-desc"></p>
+      <div class="pill-tools">
+        <div class="pop-wrap"><button type="button" class="tool" data-pop="al"><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3l7 3v5c0 4.5-3 8.5-7 10-4-1.5-7-5.5-7-10V6z"/></svg>Allergies<em id="al-n"></em><svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 9l6 6 6-6"/></svg></button>
+          <div class="pop" id="pop-al"><p>Hide dishes with</p><div class="chips wrap-chips" id="avoid"></div></div></div>
+        <div class="pop-wrap"><button type="button" class="tool" data-pop="q"><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" aria-hidden="true"><path d="M4 7h10M18 7h2M4 17h4M12 17h8"/><circle cx="16" cy="7" r="2"/><circle cx="10" cy="17" r="2"/></svg>Filters<em id="q-n"></em><svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 9l6 6 6-6"/></svg></button>
+          <div class="pop" id="pop-q"><p>Quick filters</p><div class="chips wrap-chips" id="quick">
+            <button type="button" class="chip sm" data-q="protein">30g+ protein</button>
+            <button type="button" class="chip sm" data-q="light">Under 450 kcal</button>
+            <button type="button" class="chip sm" data-q="lowcarb">Under 15g carbs</button></div></div></div>
+      </div>
+    </div>
+    <div class="dish-grid" id="dishes"></div>
+  </section>
+
+  <aside class="mp-week" id="week" aria-label="Your week">
+    <div class="wk-head">
+      <div><h2>Your week</h2><span id="wk-plan"></span></div>
+      <button type="button" class="wk-close" id="wk-close" aria-label="Close">×</button>
+    </div>
+    <p class="wk-progress" id="wk-progress"></p>
+    <div class="wk-track"><span id="wk-bar"></span></div>
+    <div class="wk-days" id="wk-days"></div>
+    <div class="wk-tools"><button type="button" class="link" id="wk-fill">Let us choose the rest</button><button type="button" class="link muted" id="wk-clear">Clear week</button></div>
+    <div class="wk-lines" id="wk-lines"></div>
+    <p class="wk-warn" id="wk-warn"></p>
+    <button type="button" class="btn btn-block" id="wk-go">Continue to checkout</button>
+    <p class="wk-demo">Portfolio prototype: your week is saved in this browser only.</p>
+  </aside>
+</div>
+</main>
+
+<div class="mobile-bar"><span id="mb-text"></span><button type="button" class="btn btn-sm" id="mb-open">View week</button></div>
+
+<dialog class="dish-dialog" id="dish-dialog" aria-labelledby="dd-title">
+  <button type="button" class="dd-close" aria-label="Close">×</button>
+  <div class="dd-body" id="dd-body"></div>
+</dialog>
+
+<div class="toast" id="toast" role="status" aria-live="polite"></div>
+
+<!-- Footer -->
+<footer class="footer">
+  <div class="wrap">
+    <div class="footer-top">
+      <div class="footer-brand">
+        <a class="logo footer-logo" href="index.html" aria-label="Greenbite home">
+          <svg width="34" height="34" viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M4 20c0-9 6-15 16-16 0 10-6 16-16 16z" fill="currentColor"/><path d="M4 20l8-8" stroke="#1f1d1b" stroke-width="1.6" stroke-linecap="round"/></svg>
+          <span>Greenbite</span>
+        </a>
+        <h2>Healthy eating<br>you can count on.</h2>
+        <p>Chef-cooked meals planned around your goals, delivered fresh every morning. No shopping, no prep, no guesswork.</p>
+        <a class="footer-cta" href="menus.html">Subscribe this week</a>
+      </div>
+      <nav class="footer-cols" aria-label="Footer">
+        <div>
+          <h3>Menus</h3>
+          <ul>
+            <li><a href="build.html?menu=protein">High protein</a></li>
+            <li><a href="build.html?menu=lowcarb">Low carb</a></li>
+            <li><a href="build.html?menu=keto">Keto friendly</a></li>
+            <li><a href="build.html?menu=vegan">Vegan</a></li>
+          </ul>
+        </div>
+        <div>
+          <h3>Company</h3>
+          <ul>
+            <li><a href="index.html#about">About</a></li>
+            <li><a href="index.html#why">Why Greenbite</a></li>
+            <li><a href="index.html#pricing">Pricing</a></li>
+            <li><a href="index.html#faq">FAQs</a></li>
+            <li><a href="workflow.html">Product workflow</a></li>
+          </ul>
+        </div>
+      </nav>
+    </div>
+  </div>
+  <div class="footer-bottom">
+    <div class="wrap footer-bottom-in">
+      <ul>
+        <li><a href="#">Terms of Service</a></li>
+        <li><a href="#">Privacy Policy</a></li>
+        <li><a href="#">Cookie Preferences</a></li>
+      </ul>
+      <p>Copyright © <span id="year">2026</span> Greenbite. All rights reserved.</p>
+    </div>
+  </div>
+</footer>
+
+
+<script>window.GB_MODE = "build";</script>
+<script src="menu-data.js"></script>
+<script src="menus.js"></script>
+<script>
+const navToggle = document.querySelector('.nav-toggle');
+const navLinks = document.getElementById('nav-links');
+navToggle.addEventListener('click', () => {
+  const open = navToggle.getAttribute('aria-expanded') !== 'true';
+  navToggle.setAttribute('aria-expanded', open);
+  navToggle.setAttribute('aria-label', open ? 'Close menu' : 'Open menu');
+  navLinks.classList.toggle('open', open);
+});
+document.querySelectorAll('.dd-btn').forEach(b => b.addEventListener('click', e => { e.stopPropagation(); const li = b.parentElement, open = !li.classList.contains('open'); document.querySelectorAll('.has-dd').forEach(x => { x.classList.remove('open'); x.querySelector('.dd-btn').setAttribute('aria-expanded', 'false'); }); li.classList.toggle('open', open); b.setAttribute('aria-expanded', open); }));
+document.addEventListener('click', () => document.querySelectorAll('.has-dd.open').forEach(x => { x.classList.remove('open'); x.querySelector('.dd-btn').setAttribute('aria-expanded', 'false'); }));
+document.addEventListener('keydown', e => { if (e.key === 'Escape') document.querySelectorAll('.has-dd.open').forEach(x => { x.classList.remove('open'); x.querySelector('.dd-btn').setAttribute('aria-expanded', 'false'); }); });
+document.getElementById('year').textContent = new Date().getFullYear();
+</script>
+<script>
+document.addEventListener('click', e => {
+  const t = e.target.closest('[data-pop]'), inside = e.target.closest('.pop');
+  if (t) { const w = t.parentElement, open = !w.classList.contains('open'); document.querySelectorAll('.pop-wrap').forEach(x => x.classList.remove('open')); w.classList.toggle('open', open); return; }
+  if (!inside) document.querySelectorAll('.pop-wrap').forEach(x => x.classList.remove('open'));
+});
+const upd = () => { const a = document.querySelectorAll('#avoid .chip.on').length, q = document.querySelectorAll('#quick .chip.on').length;
+  const an = document.getElementById('al-n'), qn = document.getElementById('q-n'); an.textContent = a; an.classList.toggle('on', a > 0); qn.textContent = q; qn.classList.toggle('on', q > 0); };
+['avoid', 'quick'].forEach(id => new MutationObserver(upd).observe(document.getElementById(id), { subtree: true, attributeFilter: ['class'], childList: true })); upd();
+</script>
+</body>
+</html>
