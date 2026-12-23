@@ -7,14 +7,16 @@
   const money = n => '$' + (Number.isInteger(n) ? n : n.toFixed(2));
   const params = new URLSearchParams(location.search);
 
-  const saved = JSON.parse(localStorage.getItem('gb-week') || 'null');
-  const state = saved || { plan: 'weekly', days: [1, 1, 1, 1, 1, 1, 1], meals: ['lunch', 'dinner'], diet: 'protein', slots: {} };
-  state.filter = 'all'; state.avoid = []; state.quick = '';
-  if (params.get('plan') === 'build' || params.get('plan') === 'weekly') state.plan = params.get('plan');
-  if (params.get('menu') && menuOf(params.get('menu'))) { state.diet = params.get('menu'); state.filter = params.get('menu'); }
-  if (state.plan === 'weekly') state.days = [1, 1, 1, 1, 1, 1, 1];
+  const MODE = window.GB_MODE === 'weekly' ? 'weekly' : 'build';
+  const KEY = 'gb-week-' + MODE;
+  const saved = JSON.parse(localStorage.getItem(KEY) || 'null');
+  const state = saved || { days: MODE === 'weekly' ? [1, 1, 1, 1, 1, 1, 1] : [1, 1, 1, 1, 1, 0, 0], meals: MODE === 'weekly' ? ['lunch', 'dinner'] : ['lunch'], slots: {} };
+  state.plan = MODE; state.filter = 'all'; state.avoid = []; state.quick = '';
+  if (params.get('menu') && menuOf(params.get('menu'))) state.filter = params.get('menu');
+  if (MODE === 'weekly') { state.days = [1, 1, 1, 1, 1, 1, 1]; if (state.meals.length !== 2) state.meals = ['lunch', 'dinner']; }
+  const BASE = MODE === 'weekly' ? SET_MENU : Object.keys(DISHES);
 
-  const save = () => localStorage.setItem('gb-week', JSON.stringify({ plan: state.plan, days: state.days, meals: state.meals, diet: state.diet, slots: state.slots }));
+  const save = () => localStorage.setItem(KEY, JSON.stringify({ days: state.days, meals: state.meals, slots: state.slots }));
   const mealOrder = () => MEAL_TYPES.map(m => m[0]).filter(m => state.meals.includes(m));
   const slotKeys = () => WEEK.flatMap((d, i) => state.days[i] ? mealOrder().map(m => i + '-' + m) : []);
   const planned = () => slotKeys().length;
@@ -28,14 +30,12 @@
   function pruneSlots() {
     const keys = new Set(slotKeys());
     Object.keys(state.slots).forEach(k => { if (!keys.has(k)) delete state.slots[k]; });
-    if (state.plan === 'weekly') {
-      const allowed = new Set(menuOf(state.diet)[3]);
-      Object.keys(state.slots).forEach(k => { if (!allowed.has(state.slots[k])) delete state.slots[k]; });
-    }
+    const allowed = new Set(BASE);
+    Object.keys(state.slots).forEach(k => { if (!allowed.has(state.slots[k])) delete state.slots[k]; });
   }
 
   function visibleDishes() {
-    let ids = state.plan === 'weekly' ? menuOf(state.diet)[3] : (state.filter === 'all' ? Object.keys(DISHES) : menuOf(state.filter)[3]);
+    let ids = state.filter === 'all' ? BASE : BASE.filter(id => menuOf(state.filter)[3].includes(id));
     ids = ids.filter(id => !DISHES[id][5].some(a => state.avoid.includes(a)));
     if (state.quick === 'protein') ids = ids.filter(id => DISHES[id][3] >= 30);
     if (state.quick === 'light') ids = ids.filter(id => DISHES[id][2] < 450);
@@ -45,19 +45,12 @@
 
   // ---------- Setup bar ----------
   function renderSetup() {
-    $$('.plan-opt').forEach(b => b.setAttribute('aria-pressed', b.dataset.plan === state.plan));
     $('#days').innerHTML = WEEK.map(([d, n], i) => `<button type="button" class="chip-day${state.days[i] ? ' on' : ''}" data-i="${i}" ${state.plan === 'weekly' ? 'disabled' : ''} aria-pressed="${!!state.days[i]}"><b>${d}</b><span>${n}</span></button>`).join('');
     $('#meals').innerHTML = MEAL_TYPES.map(([k, l]) => `<button type="button" class="chip${state.meals.includes(k) ? ' on' : ''}" data-m="${k}" aria-pressed="${state.meals.includes(k)}">${l}</button>`).join('');
     $('#setup-note').textContent = state.plan === 'weekly'
-      ? 'Weekly plan: all 7 days, any 2 meals a day, one diet for the week.'
-      : 'Build your own: any days, 1 to 3 meals a day, dishes from every menu. Minimum 5 meals.';
+      ? 'All 7 days, any 2 meals a day. Pick your 14 meals from this week\u2019s set menu.'
+      : 'Any days, 1 to 3 meals a day, from the full menu. Minimum 5 meals a week.';
   }
-  $('#plan-switch').addEventListener('click', e => {
-    const b = e.target.closest('.plan-opt'); if (!b || b.dataset.plan === state.plan) return;
-    state.plan = b.dataset.plan;
-    if (state.plan === 'weekly') { state.days = [1, 1, 1, 1, 1, 1, 1]; if (state.meals.length !== 2) state.meals = ['lunch', 'dinner']; state.filter = 'all'; }
-    pruneSlots(); render();
-  });
   $('#days').addEventListener('click', e => {
     const b = e.target.closest('.chip-day'); if (!b || state.plan === 'weekly') return;
     const i = +b.dataset.i; state.days[i] = state.days[i] ? 0 : 1;
@@ -80,9 +73,10 @@
   // ---------- Filters ----------
   function renderFilters() {
     const weekly = state.plan === 'weekly';
-    $('#menu-label').textContent = weekly ? 'Your diet this week' : 'Menus';
-    const items = (weekly ? [] : [['all', 'All dishes', 'Every dish on this week\u2019s menu.', Object.keys(DISHES)]]).concat(MENUS);
-    const current = weekly ? state.diet : state.filter;
+    $('#menu-label').textContent = weekly ? 'Filter by diet' : 'Menus';
+    const items = [['all', weekly ? 'Whole set menu' : 'All dishes', weekly ? 'All 10 dishes on this week\u2019s set menu.' : 'Every dish on this week\u2019s menu.', BASE]]
+      .concat(MENUS.map(([k, n, d, ids]) => [k, n, d, ids.filter(id => BASE.includes(id))]).filter(m => m[3].length));
+    const current = state.filter;
     $('#menu-filter').innerHTML = items.map(([k, n, d, ids]) => `<button type="button" class="mf${k === current ? ' on' : ''}" data-k="${k}" aria-pressed="${k === current}"><span>${n}</span><em>${ids.length}</em></button>`).join('');
     $('#menu-desc').textContent = (items.find(i => i[0] === current) || items[0])[2];
     $('#avoid').innerHTML = ALLERGENS.map(a => `<button type="button" class="chip sm${state.avoid.includes(a) ? ' on' : ''}" data-a="${a}" aria-pressed="${state.avoid.includes(a)}">${a}</button>`).join('');
@@ -90,12 +84,7 @@
   }
   $('#menu-filter').addEventListener('click', e => {
     const b = e.target.closest('.mf'); if (!b) return;
-    if (state.plan === 'weekly') {
-      if (b.dataset.k === state.diet) return;
-      const had = filled(); state.diet = b.dataset.k; pruneSlots();
-      if (filled() < had) toast('Diet changed. Dishes from the other menu were removed from your week.');
-    } else state.filter = b.dataset.k;
-    render();
+    state.filter = b.dataset.k; render();
   });
   $('#avoid').addEventListener('click', e => {
     const b = e.target.closest('.chip'); if (!b) return;
@@ -200,7 +189,7 @@
   }
   $('#wk-days').addEventListener('click', e => { const b = e.target.closest('[data-rm]'); if (b) { delete state.slots[b.dataset.rm]; render(); } });
   $('#wk-fill').addEventListener('click', () => {
-    let pool = visibleDishes(); if (!pool.length) pool = state.plan === 'weekly' ? menuOf(state.diet)[3] : Object.keys(DISHES);
+    let pool = visibleDishes(); if (!pool.length) pool = BASE;
     let n = 0; slotKeys().forEach((k, i) => { if (!state.slots[k]) { state.slots[k] = pool[(i * 7 + n++) % pool.length]; } });
     toast('Chef\u2019s picks added. Swap any you like.'); render();
   });

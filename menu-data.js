@@ -41,3 +41,6 @@ const ALLERGENS = ['Nuts', 'Dairy', 'Gluten', 'Eggs', 'Fish', 'Shellfish', 'Soy'
 const WEEK = [['Mon', 21], ['Tue', 22], ['Wed', 23], ['Thu', 24], ['Fri', 25], ['Sat', 26], ['Sun', 27]];
 const MEAL_TYPES = [['breakfast', 'Breakfast'], ['lunch', 'Lunch'], ['dinner', 'Dinner']];
 const PRICES = { weekly: 119, perMeal: 10.5, discount: 0.10, minBuild: 5 };
+
+// Weekly plan: the chef's set menu for this week (customers pick their 14 meals from these)
+const SET_MENU = ['hp-chicken', 'meal-3', 'hp-burrito', 'lc-poke', 'plan-lowcarb', 'k-curry', 'k-steak', 'veg-paneer', 'v-chickpea', 'meal-6'];
