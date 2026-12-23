@@ -417,18 +417,19 @@ html { scroll-padding-top: 110px; }
 .dd-btn:hover, .has-dd.open .dd-btn, .has-dd.active .dd-btn { background: rgba(255, 255, 255, .1); color: #fff; }
 .dd-btn svg { transition: transform .2s ease; }
 .has-dd.open .dd-btn svg { transform: rotate(180deg); }
-.dd-menu { position: absolute; top: calc(100% + 14px); left: 50%; transform: translateX(-50%); width: 300px; padding: 8px; background: #fff; border-radius: 16px; box-shadow: 0 18px 40px rgba(0, 0, 0, .18); display: none; z-index: 60; }
-.has-dd.open .dd-menu { display: grid; gap: 4px; }
-.nav-links .dd-menu a { display: grid; gap: 2px; padding: 12px 14px; border-radius: 10px; color: #1c1c1c; }
+.dd-menu { position: absolute; top: calc(100% + 14px); left: 50%; transform: translateX(-50%); width: 380px; padding: 10px; background: #fff; border-radius: 18px; box-shadow: 0 18px 40px rgba(0, 0, 0, .18); display: none; z-index: 60; }
+.has-dd.open .dd-menu { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; }
+.nav-links .dd-menu a { display: grid; gap: 10px; padding: 8px; border-radius: 12px; color: #1c1c1c; }
+.dd-menu img { width: 100%; aspect-ratio: 4 / 3; object-fit: cover; border-radius: 9px; display: block; transition: transform .3s ease; }
 .nav-links .dd-menu a:hover, .nav-links .dd-menu a[aria-current="page"] { background: #e7f0ea; color: #1c1c1c; }
-.dd-menu b { font-family: Newsreader, Georgia, serif; font-weight: 400; font-size: 19px; color: var(--dark); }
-.dd-menu span { font-size: 12.5px; color: var(--muted); }
+.nav-links .dd-menu a:hover img { transform: scale(1.03); }
+.dd-menu b { font-family: Newsreader, Georgia, serif; font-weight: 400; font-size: 19px; color: var(--dark); text-align: center; padding-bottom: 2px; }
 .dd-btn:focus-visible { outline: 2px solid #b6d9a2; outline-offset: 2px; }
 @media (max-width: 1100px) {
   .dd-btn { display: none; }
-  .dd-menu { position: static; transform: none; width: auto; display: grid; gap: 6px; padding: 0 0 8px; background: transparent; box-shadow: none; }
+  .dd-menu { position: static; transform: none; width: auto; display: grid; grid-template-columns: 1fr 1fr; gap: 8px; padding: 0 0 8px; background: transparent; box-shadow: none; }
+  .dd-menu img { aspect-ratio: 16 / 10; }
   .nav-links .dd-menu a { background: rgba(255, 255, 255, .08); color: #fff; }
   .nav-links .dd-menu a:hover, .nav-links .dd-menu a[aria-current="page"] { background: rgba(255, 255, 255, .16); color: #fff; }
   .dd-menu b { color: #fff; }
-  .dd-menu span { color: rgba(255, 255, 255, .7); }
 }
