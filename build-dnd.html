@@ -1,0 +1,445 @@
+<!DOCTYPE html>
+<html lang="en" class="accent">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Preview: Build your own, drag and drop · Greenbite</title>
+<meta name="description" content="Greenbite's menu for 21–27 December. Pick your plan, choose your days and add dishes to your week.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=Newsreader:opsz,wght@6..72,400;6..72,500&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="styles.css">
+<link rel="stylesheet" href="theme-accent.css">
+<link rel="stylesheet" href="menus.css">
+<style>
+.sw-head { padding-bottom: 24px !important; }
+.sw-top { display: flex; justify-content: space-between; align-items: flex-end; gap: 30px; }
+.sw-price { text-align: right; padding-bottom: 6px; }
+.sw-price b { display: block; font-family: Newsreader, Georgia, serif; font-weight: 400; font-size: 52px; line-height: 1; color: var(--dark); }
+.sw-price span { font-size: 13.5px; color: var(--muted); }
+.sw { padding: 0 0 100px !important; }
+.sw-bar { display: flex; justify-content: space-between; align-items: center; gap: 20px; flex-wrap: wrap; padding: 16px 0; border-top: 1px solid var(--line); }
+.sw-tabs { display: flex; gap: 6px; flex-wrap: wrap; }
+.sw-tabs button { font: 500 14px Inter, sans-serif; padding: 10px 18px; border-radius: 999px; border: 1px solid var(--line); background: #fff; cursor: pointer; color: var(--ink); }
+.sw-tabs button[aria-selected="true"] { background: var(--dark); border-color: var(--dark); color: #fff; }
+.sw-alt { font-size: 14px; color: var(--dark); text-decoration: none; font-weight: 500; }
+.sw-desc { font-size: 14px; color: var(--muted); margin: 0 0 22px; }
+.sw-week { display: grid; grid-template-columns: repeat(7, 1fr); gap: 12px; }
+.sw-day { display: grid; gap: 10px; align-content: start; }
+.sw-dh { display: flex; align-items: baseline; gap: 6px; padding: 10px 12px; border-radius: 12px; background: #f3f8f5; }
+.sw-dh b { font-size: 13px; font-weight: 600; color: var(--dark); text-transform: uppercase; letter-spacing: .06em; }
+.sw-dh span { font-size: 12.5px; color: var(--muted); }
+.sw-meal { display: grid; gap: 3px; text-align: left; padding: 0; border: 0; background: none; cursor: pointer; font-family: inherit; }
+.sw-im { position: relative; display: block; border-radius: 12px; overflow: hidden; margin-bottom: 6px; }
+.sw-im img { width: 100%; aspect-ratio: 1; object-fit: cover; display: block; transition: transform .35s ease; }
+.sw-meal:hover img { transform: scale(1.05); }
+.sw-im em { position: absolute; top: 7px; left: 7px; font-style: normal; font-size: 10.5px; font-weight: 600; background: #cdee55; color: #0b3d2e; padding: 2px 8px; border-radius: 99px; }
+.sw-meal small { font-size: 11px; font-weight: 600; letter-spacing: .08em; text-transform: uppercase; color: var(--muted); }
+.sw-meal b { font-size: 13.5px; font-weight: 500; line-height: 1.3; color: var(--ink); }
+.sw-meal > span:last-child { font-size: 11.5px; color: var(--muted); }
+.sw-foot { display: grid; grid-template-columns: auto 1fr auto; gap: 24px; align-items: center; margin-top: 34px; padding: 20px 22px; border-radius: 18px; background: #f3f8f5; border: 1px solid #dbe8df; }
+.sw-stats { display: flex; gap: 26px; }
+.sw-stats b { display: block; font-family: Newsreader, Georgia, serif; font-weight: 400; font-size: 26px; color: var(--dark); line-height: 1.1; }
+.sw-stats span { font-size: 12px; color: var(--muted); }
+.sw-allergy { display: flex; gap: 10px; align-items: flex-start; font-size: 13px; color: var(--muted); line-height: 1.5; max-width: 420px; justify-self: center; }
+.sw-allergy svg { color: var(--dark); flex: none; margin-top: 1px; }
+.sw-allergy b { color: var(--ink); font-weight: 600; }
+.sw-cta { display: flex; align-items: center; gap: 16px; }
+.sw-cta b { display: block; font-size: 16px; }
+.sw-cta span { font-size: 12.5px; color: #4f8a4b; }
+@media (max-width: 1100px) {
+  .sw-week { grid-template-columns: repeat(4, 1fr); }
+  .sw-foot { grid-template-columns: 1fr; }
+  .sw-allergy { justify-self: start; }
+}
+@media (max-width: 700px) {
+  .sw-top { flex-direction: column; align-items: flex-start; }
+  .sw-price { text-align: left; }
+  .sw-tabs { flex-wrap: nowrap; overflow-x: auto; width: 100%; scrollbar-width: none; }
+  .sw-tabs button { flex: none; }
+  .sw-week { grid-template-columns: 1fr; gap: 16px; }
+  .sw-day { grid-template-columns: 1fr 1fr; gap: 10px; }
+  .sw-dh { grid-column: 1 / -1; }
+  .sw-stats { flex-wrap: wrap; gap: 16px 24px; }
+  .sw-cta { flex-direction: column; align-items: stretch; }
+}
+.wk-switch { display: flex; width: max-content; gap: 4px; padding: 4px; margin: 6px 0 22px; background: #f3f8f5; border: 1px solid #dbe8df; border-radius: 16px; }
+.wk-switch button { position: relative; display: grid; gap: 1px; text-align: left; padding: 9px 18px 9px 16px; border: 0; border-radius: 12px; background: transparent; cursor: pointer; font-family: inherit; color: var(--ink); }
+.wk-switch small { font-size: 11px; font-weight: 600; letter-spacing: .08em; text-transform: uppercase; color: var(--muted); }
+.wk-switch b { font-family: Newsreader, Georgia, serif; font-weight: 400; font-size: 18px; }
+.wk-switch em { position: absolute; top: -9px; right: -6px; font-style: normal; font-size: 10.5px; font-weight: 600; background: #cdee55; color: #0b3d2e; padding: 2px 8px; border-radius: 99px; box-shadow: 0 3px 8px rgba(0,0,0,.1); }
+.wk-switch button[aria-selected="true"] { background: var(--dark); color: #fff; box-shadow: 0 6px 14px rgba(11,79,58,.2); }
+.wk-switch button[aria-selected="true"] small { color: #cdee55; }
+.nx-note { display: flex; align-items: center; gap: 14px; padding: 14px 18px; margin: -6px 0 22px; border-radius: 14px; background: #fbfde9; border: 1px solid #e6f1a8; }
+.nx-note[hidden] { display: none; }
+.nx-ic { width: 40px; height: 40px; flex: none; border-radius: 10px; background: #cdee55; color: #0b3d2e; display: grid; place-items: center; }
+.nx-note b { font-size: 15px; color: var(--ink); }
+.nx-note span#nx-sub { font-size: 14px; color: var(--muted); }
+.nx-count { margin-left: auto; font-size: 13px; font-weight: 600; color: var(--dark); background: #fff; border: 1px solid #dbe8df; padding: 7px 12px; border-radius: 99px; white-space: nowrap; }
+.nx-teaser { display: flex; align-items: center; gap: 18px; width: 100%; margin-top: 16px; padding: 14px 20px 14px 14px; border: 1.5px dashed #9bbcab; border-radius: 16px; background: #fff; cursor: pointer; font-family: inherit; text-align: left; transition: background .2s ease; }
+.nx-teaser:hover { background: #f3f8f5; }
+.nx-teaser[hidden] { display: none; }
+.nx-thumbs { display: flex; }
+.nx-thumbs img { width: 46px; height: 46px; border-radius: 50%; object-fit: cover; border: 3px solid #fff; margin-left: -12px; }
+.nx-thumbs img:first-child { margin-left: 0; }
+.nx-t { display: grid; gap: 2px; }
+.nx-t small { font-size: 11.5px; font-weight: 600; letter-spacing: .08em; text-transform: uppercase; color: var(--dark); }
+.nx-t b { font-family: Newsreader, Georgia, serif; font-weight: 400; font-size: 19px; color: var(--ink); }
+.nx-go { margin-left: auto; font-size: 14px; font-weight: 600; color: var(--dark); white-space: nowrap; }
+@media (max-width: 700px) {
+  .wk-switch { width: 100%; } .wk-switch button { flex: 1; }
+  .nx-note { display: grid; grid-template-columns: 40px 1fr; align-items: start; } .nx-count { grid-column: 2; margin: 0; justify-self: start; }
+  .nx-teaser { flex-wrap: wrap; } .nx-go { margin-left: 0; }
+}
+.wk-tl { display: grid; grid-template-columns: repeat(3, 1fr); margin: 26px 0 4px; border: 1px solid var(--line); border-radius: 18px; overflow: hidden; }
+.wk-tl > * { display: grid; gap: 3px; text-align: left; padding: 16px 20px; border: 0; border-left: 1px solid var(--line); background: #fff; font-family: inherit; color: var(--ink); }
+.wk-tl > :first-child { border-left: 0; }
+.wk-tl button { cursor: pointer; transition: background .2s ease; }
+.wk-tl button:hover { background: #f7faf8; }
+.wk-tl small { font-size: 11.5px; font-weight: 600; letter-spacing: .1em; text-transform: uppercase; color: var(--muted); }
+.wk-tl b { font-family: Newsreader, Georgia, serif; font-weight: 400; font-size: 24px; }
+.wk-tl span { display: flex; align-items: center; gap: 5px; font-size: 13px; color: var(--muted); }
+.wk-tl .new { width: max-content; background: #cdee55; color: #0b3d2e; font-weight: 600; font-size: 12px; padding: 2px 10px; border-radius: 99px; }
+.wk-tl button[aria-selected="true"] { background: var(--dark); color: #fff; }
+.wk-tl button[aria-selected="true"] small { color: #cdee55; }
+.wk-tl button[aria-selected="true"] span:not(.new) { color: rgba(255, 255, 255, .75); }
+.wk-tl button:focus-visible { outline: 2px solid var(--dark); outline-offset: -3px; }
+.wk-tl .lk { background: #fafaf7; color: #a5a29c; cursor: default; }
+.sw-foot.sticky { position: sticky; bottom: 16px; z-index: 30; box-shadow: 0 14px 34px rgba(11, 79, 58, .14); background: #f3f8f5; }
+.sw-cta small { display: block; font-size: 11.5px; font-weight: 600; letter-spacing: .08em; text-transform: uppercase; color: var(--dark); margin-bottom: 2px; }
+@media (max-width: 700px) {
+  .wk-tl { grid-template-columns: 1fr 1fr; }
+  .wk-tl .lk { display: none; }
+  .wk-tl > * { padding: 12px 14px; } .wk-tl b { font-size: 19px; }
+  .sw-foot.sticky { bottom: 10px; padding: 12px 14px; gap: 10px; }
+  .sw-foot.sticky .sw-stats, .sw-foot.sticky .sw-allergy { display: none; }
+  .sw-cta { flex-direction: row !important; align-items: center !important; justify-content: space-between; }
+  .sw-cta > div > span { display: none; }
+  .sw-cta small { font-size: 10.5px; white-space: nowrap; }
+  .sw-cta b { font-size: 15px; }
+  #sw-btn { white-space: nowrap; font-size: 13.5px; padding: 12px 14px; }
+}
+.sw-foot { grid-template-columns: auto 1fr; }
+.sw-cta { justify-self: end; }
+.al3 { display: flex; align-items: center; gap: 12px; margin: 26px 0 0; padding: 14px 18px; border-radius: 14px; border: 1px dashed #cfdcd3; font-size: 14px; color: var(--muted); line-height: 1.5; }
+.al3 svg { color: var(--dark); flex: none; } .al3 b { color: var(--ink); }
+@media (max-width: 1100px) { .sw-foot { grid-template-columns: 1fr; } .sw-cta { justify-self: stretch; } }
+@media (max-width: 700px) { .al3 { align-items: flex-start; font-size: 13.5px; } .al3 svg { margin-top: 3px; } }
+</style>
+<style>
+.dd-wrap { padding: 10px 0 110px; }
+.dd-layout { display: grid; grid-template-columns: minmax(0, 1fr) 420px; gap: 36px; align-items: start; }
+.dd-lh { display: flex; justify-content: space-between; align-items: baseline; margin: 8px 0 14px; }
+.dd-lh h2 { font-size: 30px; } .dd-lh span { font-size: 14px; color: var(--muted); }
+.bw-tabs { margin-bottom: 12px; }
+.bw-tabs button span { font-size: 12px; opacity: .6; margin-left: 2px; }
+.dd-hint { display: flex; align-items: center; gap: 8px; font-size: 13.5px; color: var(--muted); margin: 0 0 18px; }
+.dd-hint svg { color: var(--dark); } .dd-hint b { color: var(--ink); }
+.dd-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 20px 16px; }
+.dd-card { display: grid; gap: 4px; align-content: start; cursor: grab; border-radius: 16px; transition: transform .2s ease; }
+.dd-card:active { cursor: grabbing; }
+.dd-im { position: relative; border-radius: 14px; overflow: hidden; margin-bottom: 6px; outline: 2px solid transparent; outline-offset: -2px; }
+.dd-im img { width: 100%; aspect-ratio: 4/3; object-fit: cover; display: block; transition: transform .35s ease; }
+.dd-card:hover .dd-im img { transform: scale(1.04); }
+.dd-im em { position: absolute; top: 8px; left: 8px; font-style: normal; font-size: 11px; font-weight: 600; background: #cdee55; color: #0b3d2e; padding: 2px 8px; border-radius: 99px; }
+.dd-im i { position: absolute; top: 8px; right: 8px; width: 26px; height: 26px; border-radius: 50%; background: var(--dark); color: #fff; font-style: normal; font-size: 13px; font-weight: 600; display: grid; place-items: center; }
+.dd-im .grip { position: absolute; bottom: 8px; right: 8px; width: 30px; height: 30px; border-radius: 9px; background: rgba(255,255,255,.92); color: var(--dark); display: grid; place-items: center; font-size: 16px; opacity: 0; transition: opacity .2s ease; }
+.dd-card:hover .grip { opacity: 1; }
+.dd-card.sel .dd-im { outline-color: var(--dark); }
+.dd-meta b { display: block; font-size: 14.5px; font-weight: 500; } .dd-meta span { font-size: 12.5px; color: var(--muted); }
+.bw-add { justify-self: start; margin-top: 6px; padding: 7px 13px; border-radius: 10px; border: 1px solid var(--dark); background: #fff; color: var(--dark); font: 600 13px Inter, sans-serif; cursor: pointer; }
+.dd-panel { position: sticky; top: 110px; display: flex; flex-direction: column; max-height: calc(100vh - 130px); border: 1px solid var(--line); border-radius: 22px; background: #fff; box-shadow: 0 18px 44px rgba(11, 79, 58, .08); overflow: hidden; }
+.dp-h { display: flex; justify-content: space-between; align-items: baseline; padding: 20px 22px 0; }
+.dp-h h2 { font-size: 28px; } .dp-h span { font-size: 13.5px; color: var(--muted); }
+.dp-set { display: grid; gap: 10px; padding: 14px 22px 16px; border-bottom: 1px solid var(--line); }
+.bw-days, .bw-meals { display: flex; gap: 5px; }
+.bw-days button { flex: 1; padding: 5px 0; display: grid; justify-items: center; border-radius: 10px; border: 1px solid var(--line); background: #fff; cursor: pointer; font-family: inherit; color: var(--ink); }
+.bw-days small { font-size: 10.5px; font-weight: 600; } .bw-days b { font-family: Newsreader, Georgia, serif; font-weight: 400; font-size: 17px; line-height: 1.1; }
+.bw-meals button { flex: 1; padding: 8px 0; border-radius: 99px; border: 1px solid var(--line); background: #fff; cursor: pointer; font: 500 13px Inter, sans-serif; color: var(--ink); }
+.bw-days button[aria-pressed="true"], .bw-meals button[aria-pressed="true"] { background: var(--dark); border-color: var(--dark); color: #fff; }
+.dp-slots { flex: 1; overflow-y: auto; padding: 8px 22px; }
+.dp-day { display: grid; grid-template-columns: 54px 1fr; gap: 10px; padding: 10px 0; border-bottom: 1px solid #f0efea; }
+.dp-day:last-child { border-bottom: 0; }
+.dp-dl { display: grid; align-content: start; padding-top: 6px; } .dp-dl b { font-size: 12.5px; font-weight: 600; letter-spacing: .06em; text-transform: uppercase; color: var(--dark); } .dp-dl span { font-size: 11.5px; color: var(--muted); }
+.dp-row { display: grid; gap: 6px; }
+.dp-slot { position: relative; display: flex; align-items: center; gap: 10px; padding: 6px; border-radius: 12px; min-height: 54px; transition: background .15s ease, border-color .15s ease, transform .15s ease; }
+.dp-slot small { display: block; font-size: 10px; font-weight: 600; letter-spacing: .08em; text-transform: uppercase; color: var(--muted); }
+.dp-slot b { font-size: 13px; font-weight: 500; line-height: 1.25; }
+.dp-slot.full { background: #f3f8f5; cursor: grab; padding-right: 34px; }
+.dp-slot.full img { width: 42px; height: 42px; border-radius: 9px; object-fit: cover; flex: none; }
+.dp-x { position: absolute; right: 8px; top: 50%; transform: translateY(-50%); width: 24px; height: 24px; border-radius: 50%; border: 0; background: #fff; color: var(--ink); font-size: 15px; line-height: 1; cursor: pointer; }
+.dp-slot.empty { border: 1.5px dashed #c5d8cb; color: var(--dark); }
+.dp-slot.empty i { width: 42px; height: 42px; border-radius: 9px; background: #f3f8f5; display: grid; place-items: center; font-style: normal; font-size: 20px; flex: none; }
+.dp-slot.empty b { color: #9aaa9f; font-weight: 400; }
+.dragging .dp-slot.empty { border-color: #8fbf9f; background: #f7fbf8; }
+.dp-slot.over { border: 1.5px solid var(--dark) !important; background: #e7f0ea !important; transform: scale(1.02); }
+.dp-slot.over.empty b { color: var(--dark); font-weight: 600; }
+.dp-day.off .dp-dl { opacity: .5; }
+.dp-none { font-size: 12.5px; color: #a5a29c; padding: 12px; border-radius: 10px; background: repeating-linear-gradient(-45deg, #fafaf7 0 8px, #f3f2ee 8px 16px); }
+.dp-foot { padding: 14px 22px 18px; border-top: 1px solid var(--line); background: #f9fbfa; display: grid; gap: 12px; }
+.dp-acts { display: flex; justify-content: space-between; }
+.bw-link { border: 0; background: none; font: 600 13.5px Inter, sans-serif; color: var(--dark); cursor: pointer; text-decoration: underline; text-underline-offset: 3px; padding: 0; }
+.bw-link.mute { color: var(--muted); font-weight: 500; }
+.bw-prog { display: grid; grid-template-columns: auto 1fr; column-gap: 8px; align-items: baseline; }
+.bw-prog b { font-family: Newsreader, Georgia, serif; font-weight: 400; font-size: 22px; color: var(--dark); } .bw-prog span { font-size: 13px; color: var(--muted); }
+.bw-prog i { grid-column: 1 / -1; display: block; height: 6px; border-radius: 99px; background: #dbe8df; margin-top: 6px; overflow: hidden; }
+.bw-prog em { display: block; height: 100%; background: var(--dark); border-radius: 99px; transition: width .3s ease; }
+.dp-total { display: flex; justify-content: space-between; align-items: center; gap: 12px; }
+.dp-total b { display: block; font-size: 20px; } .dp-total span { font-size: 12px; color: #4f8a4b; }
+#bw-go.dis { background: #dbe8df; border-color: #dbe8df; color: #3d5c4b; cursor: default; }
+.al3 { display: flex; align-items: center; gap: 12px; margin: 30px 0 0; padding: 14px 18px; border-radius: 14px; border: 1px dashed #cfdcd3; font-size: 14px; color: var(--muted); line-height: 1.5; }
+.al3 svg { color: var(--dark); flex: none; } .al3 b { color: var(--ink); }
+.toast { position: fixed; left: 50%; bottom: 40px; transform: translate(-50%, 20px); opacity: 0; background: #1c1c1c; color: #fff; padding: 11px 18px; border-radius: 12px; font-size: 14px; transition: .25s ease; pointer-events: none; z-index: 90; }
+.toast.show { opacity: 1; transform: translate(-50%, 0); }
+.m-bar { display: none; }
+.ghost { position: absolute; z-index: 95; width: 200px; border-radius: 14px; overflow: hidden; background: #fff; box-shadow: 0 24px 48px rgba(0,0,0,.25); transform: rotate(-3deg); pointer-events: none; }
+.ghost img { width: 100%; aspect-ratio: 4/3; object-fit: cover; display: block; } .ghost b { display: block; padding: 8px 12px 10px; font-size: 13.5px; font-weight: 500; }
+@media (max-width: 1100px) { .dd-layout { grid-template-columns: minmax(0, 1fr) 360px; gap: 24px; } .dd-grid { grid-template-columns: repeat(2, 1fr); } }
+@media (max-width: 860px) {
+  .dd-layout { grid-template-columns: minmax(0, 1fr); }
+  .dd-grid { grid-template-columns: 1fr 1fr; gap: 16px 12px; }
+  .dd-hint span { font-size: 13px; }
+  .bw-tabs { flex-wrap: nowrap; overflow-x: auto; scrollbar-width: none; } .bw-tabs button { flex: none; }
+  .dd-panel { position: fixed; left: 10px; right: 10px; bottom: 84px; top: auto; max-height: 72vh; z-index: 70; transform: translateY(120%); transition: transform .3s ease; }
+  .dd-panel.open { transform: none; }
+  .m-bar { display: flex; position: fixed; left: 10px; right: 10px; bottom: 10px; z-index: 75; align-items: center; justify-content: space-between; padding: 12px 14px 12px 18px; border-radius: 18px; background: var(--dark); color: #fff; box-shadow: 0 14px 30px rgba(0,0,0,.2); }
+  .m-bar b { display: block; font-size: 15px; } .m-bar span { font-size: 13px; color: #cdee55; }
+  html.accent .m-bar .btn { background: #fff; color: var(--dark); }
+}
+</style>
+</head>
+<body class="menus-page">
+<!-- Navigation -->
+<header class="nav-wrap">
+  <nav class="nav" aria-label="Main">
+    <a class="logo" href="index.html" aria-label="Greenbite home">
+      <svg width="26" height="26" viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M4 20c0-9 6-15 16-16 0 10-6 16-16 16z" fill="currentColor"/><path d="M4 20l8-8" stroke="#2b2826" stroke-width="1.6" stroke-linecap="round"/></svg>
+      <span>Greenbite</span>
+    </a>
+    <ul class="nav-links" id="nav-links">
+      <li class="m-login"><a href="#"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="8" r="4"/><path d="M4 21c1.5-4 4.5-6 8-6s6.5 2 8 6"/></svg>Log in</a></li>
+      <li class="has-dd active"><button type="button" class="dd-btn" aria-expanded="false" aria-haspopup="true">Menus <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 9l6 6 6-6"/></svg></button>
+        <div class="dd-menu">
+          <a href="weekly.html"><img src="assets/hp-chicken.jpg" alt=""><b>Weekly plan</b></a>
+          <a href="build.html" aria-current="page"><img src="assets/v-rainbow.jpg" alt=""><b>Build your own</b></a>
+        </div></li>
+      <li><a href="index.html#how">How it works</a></li>
+      <li><a href="index.html#why">Why Greenbite</a></li>
+      <li><a href="index.html#pricing">Pricing</a></li>
+      <li><a href="index.html#reviews">Reviews</a></li>
+      <li><a href="index.html#faq">FAQ</a></li>
+    </ul>
+    <div class="nav-actions">
+      <a class="nav-login" href="#"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="8" r="4"/><path d="M4 21c1.5-4 4.5-6 8-6s6.5 2 8 6"/></svg><span>Log in</span></a>
+      <a class="nav-cta" href="menus.html"><span class="cta-long">Subscribe this week</span><span class="cta-short">Subscribe</span></a>
+      <button class="nav-toggle" type="button" aria-label="Open menu" aria-expanded="false" aria-controls="nav-links"><span></span><span></span></button>
+    </div>
+  </nav>
+</header>
+<main>
+<section class="mp-head sw-head">
+  <div class="wrap sw-top">
+    <div>
+      <p class="mp-eyebrow">Build your own · Full menu</p>
+      <h1>Build your week</h1>
+      <p class="small">Drag dishes from the menu into your week. Any days, 1 to 3 meals a day, from 5 meals.</p>
+    </div>
+    <div class="sw-price"><b>$10.50</b><span>/ meal · any days · 1–3 meals a day</span></div>
+  </div>
+  <div class="wrap">
+    <div class="wk-tl" id="wk-switch" role="tablist" aria-label="Choose week">
+      <button type="button" role="tab" data-w="0" aria-selected="true"><small>This week</small><b>21–27 Dec</b><span>Ordering open</span></button>
+      <button type="button" role="tab" data-w="1" aria-selected="false"><small>Next week</small><b>28 Dec – 3 Jan</b><span class="new">New menu</span></button>
+      <div class="lk" aria-disabled="true"><small>In 2 weeks</small><b>4–10 Jan</b><span><svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="5" y="11" width="14" height="10" rx="2"/><path d="M8 11V7a4 4 0 018 0v4"/></svg> Out Fri 2 Jan</span></div>
+  </div>
+</section>
+<section class="dd-wrap">
+  <div class="wrap dd-layout">
+    <div class="dd-left">
+      <div class="dd-lh"><h2>The menu</h2><span id="bw-count"></span></div>
+      <div class="sw-tabs bw-tabs" id="bw-tabs" role="tablist" aria-label="Filter by menu"></div>
+      <p class="dd-hint"><svg width="14" height="14" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><circle cx="9" cy="6" r="1.6"/><circle cx="15" cy="6" r="1.6"/><circle cx="9" cy="12" r="1.6"/><circle cx="15" cy="12" r="1.6"/><circle cx="9" cy="18" r="1.6"/><circle cx="15" cy="18" r="1.6"/></svg><span>Drag a dish into a day on the right, or tap <b>+ Add</b> to fill the next free slot.</span></p>
+      <div class="dd-grid" id="bw-grid"></div>
+      <p class="al3"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3l7 3v5c0 4.5-3 8.5-7 10-4-1.5-7-5.5-7-10V6z"/></svg><span><b>Allergic to something?</b> Tell us at checkout and we&#39;ll flag any dish that contains it, so you can swap it before you pay.</span></p>
+    </div>
+    <aside class="dd-panel" aria-label="Your week">
+      <div class="dp-h"><h2>Your week</h2><span id="sw-week-label">21–27 Dec</span></div>
+      <div class="dp-set">
+        <div class="bw-days" id="bw-days"></div>
+        <div class="bw-meals" id="bw-meals"></div>
+      </div>
+      <div class="dp-slots" id="bw-week"></div>
+      <div class="dp-foot">
+        <div class="dp-acts"><button type="button" class="bw-link" id="bw-auto">Let us choose the rest</button><button type="button" class="bw-link mute" id="bw-clear">Clear</button></div>
+        <div class="bw-prog"><b id="bw-n">0 of 5</b><span>meals chosen</span><i><em id="bw-bar"></em></i></div>
+        <div class="dp-total"><div><b id="bw-price">$0.00</b><span>10% off your first subscription</span></div><a class="btn" href="#" id="bw-go">Continue</a></div>
+      </div>
+    </aside>
+  </div>
+</section>
+</main>
+<div class="toast" id="toast" role="status" aria-live="polite"></div>
+<div class="m-bar" id="m-bar"><div><b id="m-n">0 of 5</b><span id="m-price">$0.00</span></div><button type="button" class="btn" id="m-open">View week</button></div>
+
+<div class="toast" id="toast" role="status" aria-live="polite"></div>
+
+<dialog class="dish-dialog" id="dish-dialog" aria-labelledby="dd-title">
+  <button type="button" class="dd-close" aria-label="Close">×</button>
+  <div class="dd-body" id="dd-body"></div>
+</dialog>
+
+<!-- Footer -->
+<footer class="footer">
+  <div class="wrap">
+    <div class="footer-top">
+      <div class="footer-brand">
+        <a class="logo footer-logo" href="index.html" aria-label="Greenbite home">
+          <svg width="34" height="34" viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M4 20c0-9 6-15 16-16 0 10-6 16-16 16z" fill="currentColor"/><path d="M4 20l8-8" stroke="#1f1d1b" stroke-width="1.6" stroke-linecap="round"/></svg>
+          <span>Greenbite</span>
+        </a>
+        <h2>Healthy eating<br>you can count on.</h2>
+        <p>Chef-cooked meals planned around your goals, delivered fresh every morning. No shopping, no prep, no guesswork.</p>
+        <a class="footer-cta" href="menus.html">Subscribe this week</a>
+      </div>
+      <nav class="footer-cols" aria-label="Footer">
+        <div>
+          <h3>Menus</h3>
+          <ul>
+            <li><a href="build.html?menu=protein">High protein</a></li>
+            <li><a href="build.html?menu=lowcarb">Low carb</a></li>
+            <li><a href="build.html?menu=keto">Keto friendly</a></li>
+            <li><a href="build.html?menu=vegan">Vegan</a></li>
+          </ul>
+        </div>
+        <div>
+          <h3>Company</h3>
+          <ul>
+            <li><a href="index.html#about">About</a></li>
+            <li><a href="index.html#why">Why Greenbite</a></li>
+            <li><a href="index.html#pricing">Pricing</a></li>
+            <li><a href="index.html#faq">FAQs</a></li>
+            <li><a href="workflow.html">Product workflow</a></li>
+          </ul>
+        </div>
+      </nav>
+    </div>
+  </div>
+  <div class="footer-bottom">
+    <div class="wrap footer-bottom-in">
+      <ul>
+        <li><a href="#">Terms of Service</a></li>
+        <li><a href="#">Privacy Policy</a></li>
+        <li><a href="#">Cookie Preferences</a></li>
+      </ul>
+      <p>Copyright © <span id="year">2026</span> Greenbite. All rights reserved.</p>
+    </div>
+  </div>
+</footer>
+
+<script src="menu-data.js"></script>
+<script>
+const $ = s => document.querySelector(s);
+const NEXT_NEW = ['k-skewers', 'k-rocket', 'v-jar', 'v-rainbow', 'k-avocado'];
+const DAYS = [WEEK.map(([d, n]) => [d, n + ' Dec']), [['Mon', '28 Dec'], ['Tue', '29 Dec'], ['Wed', '30 Dec'], ['Thu', '31 Dec'], ['Fri', '1 Jan'], ['Sat', '2 Jan'], ['Sun', '3 Jan']]];
+const MEALS = [['breakfast', 'Breakfast'], ['lunch', 'Lunch'], ['dinner', 'Dinner']];
+const fat = id => { const [, , k, p, c] = DISHES[id]; return Math.max(0, Math.round((k - 4 * p - 4 * c) / 9)); };
+let wk = 0, filter = 'all';
+const W = [0, 1].map(() => ({ days: [1, 1, 1, 1, 1, 0, 0], meals: ['lunch', 'dinner'], slots: {} }));
+const S = () => W[wk];
+const isNew = id => (wk ? NEXT_NEW : NEW_THIS_WEEK).includes(id);
+const keys = () => { const s = S(), out = []; s.days.forEach((on, d) => on && MEALS.forEach(([m]) => s.meals.includes(m) && out.push(d + '-' + m))); return out; };
+const filled = () => keys().filter(k => S().slots[k]).length;
+const countOf = id => keys().filter(k => S().slots[k] === id).length;
+const label = k => { const [d, m] = k.split('-'); return DAYS[wk][d][0] + ' ' + m; };
+function toast(t) { const el = $('#toast'); el.textContent = t; el.classList.add('show'); clearTimeout(toast.t); toast.t = setTimeout(() => el.classList.remove('show'), 2200); }
+function put(k, id) { S().slots[k] = id; render(); toast(`${DISHES[id][0]} added to ${label(k)}.`); }
+function add(id) { const k = keys().find(k => !S().slots[k]); if (!k) return toast('Your week is full. Add a day or a meal to pick more.'); put(k, id); }
+function prune() { Object.keys(S().slots).forEach(k => !keys().includes(k) && delete S().slots[k]); }
+function render() {
+  const s = S(), n = keys().length, f = filled();
+  document.querySelectorAll('#wk-switch button').forEach(b => b.setAttribute('aria-selected', +b.dataset.w === wk));
+  $('#sw-week-label').textContent = wk ? '28 Dec – 3 Jan' : '21–27 Dec';
+  $('#bw-days').innerHTML = DAYS[wk].map(([d, dt], i) => `<button type="button" aria-pressed="${!!s.days[i]}" data-d="${i}"><small>${d}</small><b>${dt.split(' ')[0]}</b></button>`).join('');
+  $('#bw-meals').innerHTML = MEALS.map(([k, l]) => `<button type="button" aria-pressed="${s.meals.includes(k)}" data-m="${k}">${l}</button>`).join('');
+  $('#bw-week').innerHTML = DAYS[wk].map(([d, dt], i) => s.days[i]
+    ? `<div class="dp-day"><div class="dp-dl"><b>${d}</b><span>${dt}</span></div><div class="dp-row">${MEALS.filter(([m]) => s.meals.includes(m)).map(([m, l]) => { const k = i + '-' + m, id = s.slots[k];
+        return id ? `<div class="dp-slot full" data-slot="${k}" draggable="true"><img src="assets/${id}.jpg" alt=""><span><small>${l}</small><b>${DISHES[id][0]}</b></span><button type="button" class="dp-x" data-rm="${k}" aria-label="Remove">×</button></div>`
+          : `<div class="dp-slot empty" data-slot="${k}"><i>+</i><span><small>${l}</small><b>Drop a dish</b></span></div>`; }).join('')}</div></div>`
+    : `<div class="dp-day off"><div class="dp-dl"><b>${d}</b><span>${dt}</span></div><div class="dp-row"><div class="dp-none">No delivery</div></div></div>`).join('');
+  const tabs = [['all', 'All dishes', '', Object.keys(DISHES)], ...MENUS];
+  $('#bw-tabs').innerHTML = tabs.map(([k, l, , ids]) => `<button type="button" role="tab" aria-selected="${k === filter}" data-k="${k}">${l} <span>${ids.length}</span></button>`).join('');
+  let ids = tabs.find(x => x[0] === filter)[3].slice(); ids.sort((a, b) => isNew(b) - isNew(a));
+  $('#bw-count').textContent = ids.length + ' dishes';
+  $('#bw-grid').innerHTML = ids.map(id => { const [nm, , k, p] = DISHES[id], c = countOf(id);
+    return `<div class="dd-card${c ? ' sel' : ''}" draggable="true" data-dish="${id}"><div class="dd-im" data-open="${id}"><img src="assets/${id}.jpg" alt="" draggable="false">${isNew(id) ? '<em>New</em>' : ''}${c ? `<i>${c}</i>` : ''}<span class="grip">⠿</span></div>
+      <div class="dd-meta"><b>${nm}</b><span>${k} kcal · ${p}g protein</span></div><button type="button" class="bw-add" data-add="${id}">+ Add</button></div>`; }).join('');
+  const price = '$' + (f * PRICES.perMeal * (1 - PRICES.discount)).toFixed(2);
+  $('#bw-n').textContent = `${f} of ${n}`; $('#m-n').textContent = `${f} of ${n} meals`;
+  $('#bw-bar').style.width = (n ? f / n * 100 : 0) + '%';
+  $('#bw-price').textContent = price; $('#m-price').textContent = price;
+  const go = $('#bw-go'), ok = f >= PRICES.minBuild && f === n;
+  go.classList.toggle('dis', !ok);
+  go.textContent = n < PRICES.minBuild ? `At least ${PRICES.minBuild} meals` : f < n ? `${n - f} to go` : 'Continue';
+}
+// drag and drop
+let drag = null;
+document.addEventListener('dragstart', e => {
+  const c = e.target.closest('[data-dish]'), sl = e.target.closest('.dp-slot.full');
+  if (c) drag = { id: c.dataset.dish }; else if (sl) drag = { id: S().slots[sl.dataset.slot], from: sl.dataset.slot }; else return;
+  e.dataTransfer.setData('text/plain', drag.id); e.dataTransfer.effectAllowed = 'copyMove';
+  document.body.classList.add('dragging');
+});
+document.addEventListener('dragend', () => { drag = null; document.body.classList.remove('dragging'); document.querySelectorAll('.over').forEach(x => x.classList.remove('over')); });
+document.addEventListener('dragover', e => { const t = e.target.closest('.dp-slot'); if (t && drag) { e.preventDefault(); document.querySelectorAll('.over').forEach(x => x !== t && x.classList.remove('over')); t.classList.add('over'); } });
+document.addEventListener('dragleave', e => { const t = e.target.closest('.dp-slot'); if (t && !t.contains(e.relatedTarget)) t.classList.remove('over'); });
+document.addEventListener('drop', e => {
+  const t = e.target.closest('.dp-slot'); if (!t || !drag) return; e.preventDefault();
+  const k = t.dataset.slot, s = S();
+  if (drag.from) { const prev = s.slots[k]; s.slots[k] = drag.id; if (prev) s.slots[drag.from] = prev; else delete s.slots[drag.from]; render(); toast(prev ? 'Swapped.' : `Moved to ${label(k)}.`); }
+  else put(k, drag.id);
+  document.body.classList.remove('dragging');
+});
+document.addEventListener('click', e => {
+  const t = e.target.closest('button,a'); if (!t) return; const s = S();
+  if (t.dataset.w !== undefined && t.closest('#wk-switch')) { wk = +t.dataset.w; render(); }
+  else if (t.dataset.d !== undefined) { const i = +t.dataset.d; s.days[i] = s.days[i] ? 0 : 1; prune(); render(); }
+  else if (t.dataset.m) { const m = t.dataset.m; if (s.meals.includes(m)) { if (s.meals.length > 1) s.meals = s.meals.filter(x => x !== m); } else s.meals.push(m); s.meals.sort((a, b) => MEALS.findIndex(x => x[0] === a) - MEALS.findIndex(x => x[0] === b)); prune(); render(); }
+  else if (t.dataset.k) { filter = t.dataset.k; render(); }
+  else if (t.dataset.add) add(t.dataset.add);
+  else if (t.dataset.rm) { delete s.slots[t.dataset.rm]; render(); }
+  else if (t.id === 'bw-auto') { const pool = filter === 'all' ? Object.keys(DISHES) : MENUS.find(m => m[0] === filter)[3]; let j = 0; keys().forEach(k => { if (!s.slots[k]) { let id; do { id = pool[j++ % pool.length]; } while (countOf(id) >= 2 && j < 200); s.slots[k] = id; } }); render(); toast('Chef\u2019s picks added. Swap any you like.'); }
+  else if (t.id === 'bw-clear') { s.slots = {}; render(); }
+  else if (t.id === 'bw-go') { e.preventDefault(); if (!t.classList.contains('dis')) toast('Checkout is coming next.'); }
+  else if (t.id === 'm-open') { document.querySelector('.dd-panel').classList.toggle('open'); t.textContent = document.querySelector('.dd-panel').classList.contains('open') ? 'Close' : 'View week'; }
+});
+const dlg = $('#dish-dialog');
+document.addEventListener('click', e => {
+  const b = e.target.closest('[data-open]'); if (!b) return;
+  const id = b.dataset.open, [n, d, k, p, c, al, ing, cold] = DISHES[id];
+  $('#dd-body').innerHTML = `<img class="dd-img" src="assets/${id}.jpg" alt="${n}"><div class="dd-info">
+    ${isNew(id) ? '<span class="new-chip">New this week</span>' : ''}<h2 id="dd-title">${n}</h2><p class="dd-desc">${d}</p>
+    <div class="dd-macros"><div><b>${k}</b><span>kcal</span></div><div><b>${p}g</b><span>protein</span></div><div><b>${c}g</b><span>carbs</span></div><div><b>${fat(id)}g</b><span>fat</span></div></div>
+    <h4>Ingredients</h4><p>${ing}.</p><h4>Allergens</h4><p>${al.length ? al.join(', ') : 'No major allergens'}</p>
+    <button type="button" class="btn btn-block" data-add="${id}" style="margin-top:18px">Add to my week</button></div>`;
+  dlg.showModal();
+});
+dlg.addEventListener('click', e => { if (e.target === dlg || e.target.closest('.dd-close') || e.target.closest('[data-add]')) dlg.close(); });
+W[0].slots = { '0-lunch': 'hp-chicken', '0-dinner': 'k-curry', '1-lunch': 'v-rainbow' };
+render();
+</script>
+<script>
+const navToggle = document.querySelector('.nav-toggle');
+const navLinks = document.getElementById('nav-links');
+navToggle.addEventListener('click', () => {
+  const open = navToggle.getAttribute('aria-expanded') !== 'true';
+  navToggle.setAttribute('aria-expanded', open);
+  navToggle.setAttribute('aria-label', open ? 'Close menu' : 'Open menu');
+  navLinks.classList.toggle('open', open);
+});
+document.querySelectorAll('.dd-btn').forEach(b => b.addEventListener('click', e => { e.stopPropagation(); const li = b.parentElement, open = !li.classList.contains('open'); document.querySelectorAll('.has-dd').forEach(x => { x.classList.remove('open'); x.querySelector('.dd-btn').setAttribute('aria-expanded', 'false'); }); li.classList.toggle('open', open); b.setAttribute('aria-expanded', open); }));
+document.addEventListener('click', () => document.querySelectorAll('.has-dd.open').forEach(x => { x.classList.remove('open'); x.querySelector('.dd-btn').setAttribute('aria-expanded', 'false'); }));
+document.addEventListener('keydown', e => { if (e.key === 'Escape') document.querySelectorAll('.has-dd.open').forEach(x => { x.classList.remove('open'); x.querySelector('.dd-btn').setAttribute('aria-expanded', 'false'); }); });
+document.getElementById('year').textContent = new Date().getFullYear();
+</script>
+</body>
+</html>
