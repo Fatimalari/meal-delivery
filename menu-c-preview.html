@@ -1,0 +1,148 @@
+<!DOCTYPE html>
+<html lang="en" class="accent">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Preview: menu page option C states · This week's menu · Greenbite</title>
+<meta name="description" content="Greenbite's menu for 21–27 December. Pick your plan, choose your days and add dishes to your week.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=Newsreader:opsz,wght@6..72,400;6..72,500&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="styles.css">
+<link rel="stylesheet" href="theme-accent.css">
+
+<style>
+body{background:#e9eeeb;font-family:Inter,sans-serif}
+.pwrap{max-width:1360px;margin:0 auto;padding:48px 24px 100px}
+.ptitle{font-size:44px}.pdesc{color:var(--muted);margin:8px 0 10px}
+.olab{display:flex;gap:12px;align-items:baseline;margin:48px 0 14px}.olab b{font-size:12px;background:#111;color:#fff;padding:5px 10px;border-radius:99px;white-space:nowrap}.olab span{font-size:14.5px;color:var(--muted)}
+.frame{background:#fff;border-radius:18px;overflow:hidden;box-shadow:0 20px 50px rgba(0,0,0,.12)}
+.fbar{display:flex;align-items:center;gap:6px;padding:10px 14px;background:#f1f1ee;border-bottom:1px solid #e4e4e0}.fbar span{width:10px;height:10px;border-radius:50%;background:#d6d6d1}.fbar em{margin-left:14px;font-style:normal;font-size:12px;color:#888;background:#fff;padding:4px 14px;border-radius:99px}
+.fnav{display:flex;align-items:center;gap:22px;margin:14px 18px 0;padding:10px 10px 10px 20px;background:var(--dark);border-radius:14px;color:#e9f1ec;font-size:13.5px}.fnav b{font-family:Newsreader,serif;font-weight:400;font-size:21px;color:#fff;margin-right:auto}.fnav i{font-style:normal}.fl{display:flex;gap:6px;align-items:center}.fl svg{color:#cdee55}.fc{background:#fff;color:var(--dark);padding:9px 16px;border-radius:99px;font-weight:500}
+.fbody{padding:30px 40px 36px}
+.kick{font-size:11.5px;font-weight:600;letter-spacing:.12em;text-transform:uppercase;color:var(--dark);margin:0 0 6px}
+.fbody h2{font-size:34px;line-height:1.1}.sub{font-size:13.5px;color:var(--muted);margin:6px 0 0}
+button{font-family:inherit;cursor:pointer}
+.pri{background:var(--dark);color:#fff;border:0;border-radius:10px;padding:12px 20px;font-weight:500;font-size:14px}.pri.full{width:100%}
+.ghost{background:#fff;border:1px solid var(--line);border-radius:10px;padding:12px 18px;font-size:14px}
+.grid{display:grid;gap:22px}.g4{grid-template-columns:repeat(4,1fr)}
+.card .im{position:relative;border-radius:14px;overflow:hidden}.card img{width:100%;aspect-ratio:1;object-fit:cover;display:block}
+.card.sel .im{box-shadow:0 0 0 3px var(--dark)}
+.nb{position:absolute;top:10px;left:10px;background:#cdee55;color:#0b3d2e;font-size:11px;font-weight:600;padding:3px 9px;border-radius:99px}.nb.s{position:static;margin-left:6px}
+.qty{position:absolute;top:10px;right:10px;width:26px;height:26px;border-radius:50%;background:var(--dark);color:#fff;font-size:12px;font-weight:700;display:grid;place-items:center}
+.card h4{font-size:14.5px;font-weight:500;margin:12px 0 4px}.card p{font-size:12px;color:var(--muted);margin:0 0 10px}.k{color:var(--kcal)}
+.add,.added{border-radius:8px;padding:8px 12px;font-size:13px;font-weight:500}.add{background:#fff;border:1.5px solid var(--dark);color:var(--dark)}.added{background:#e7f0ea;border:1.5px solid #e7f0ea;color:var(--dark)}
+/* A */
+.a-steps{display:flex;align-items:center;gap:10px;margin-bottom:28px;font-size:13.5px;color:var(--muted)}.a-steps div{display:flex;align-items:center;gap:8px}.a-steps span{width:26px;height:26px;border-radius:50%;border:1.5px solid #cfdcd3;display:grid;place-items:center;font-size:12px;font-weight:600}.a-steps .done span{background:#e7f0ea;border-color:#e7f0ea;color:var(--dark)}.a-steps .cur{color:var(--ink);font-weight:600}.a-steps .cur span{background:var(--dark);border-color:var(--dark);color:#fff}.a-steps i{flex:1;height:2px;background:#e3ece6;max-width:90px}
+.a-head{display:flex;justify-content:space-between;align-items:flex-end;margin-bottom:24px}.a-tabs{display:flex;gap:6px}.a-tabs span,.pills span,.d-tabs span{font-size:13px;padding:8px 14px;border-radius:99px;border:1px solid var(--line)}.a-tabs .on,.pills .on,.d-tabs .on{background:var(--dark);border-color:var(--dark);color:#fff}
+.a-foot{display:flex;align-items:center;gap:14px;margin-top:28px;padding-top:20px;border-top:1px solid var(--line);font-size:14px}.dots{display:flex;gap:4px}.dots i{width:14px;height:6px;border-radius:3px;background:#e3ece6}.dots i.f{background:var(--dark)}.sp{flex:1}
+/* B */
+.b-top{display:flex;justify-content:space-between;align-items:flex-end;margin-bottom:22px}.b-plan{font-size:14px;background:#f3f8f5;padding:10px 14px;border-radius:10px}.b-plan u{color:var(--dark);margin-left:8px;font-weight:600}
+.b-days{display:grid;grid-template-columns:repeat(7,1fr);gap:8px;margin-bottom:26px}.b-days div{position:relative;border:1px solid var(--line);border-radius:12px;text-align:center;padding:10px 0}.b-days b{display:block;font-size:12px;color:var(--muted)}.b-days span{font-family:Newsreader,serif;font-size:24px}.b-days .on{background:var(--dark);border-color:var(--dark);color:#fff}.b-days .on b{color:#cdee55}.b-days .done{background:#f3f8f5}.b-days em{position:absolute;top:6px;right:8px;font-style:normal;font-size:12px;color:var(--dark);font-weight:700}
+.b-row{display:grid;grid-template-columns:200px 1fr;gap:20px;align-items:center;padding:18px 0;border-top:1px solid var(--line)}.b-lab h3{font-size:22px}.b-lab p{font-size:13px;color:var(--muted);margin:4px 0 0}.b-lab .picked{color:var(--dark);font-weight:600}
+.b-scroll{display:grid;grid-template-columns:repeat(4,1fr);gap:12px}.mini{display:flex;gap:10px;align-items:center;border:1px solid var(--line);border-radius:12px;padding:8px;position:relative}.mini img{width:58px;height:58px;border-radius:9px;object-fit:cover}.mini h4{font-size:13px;font-weight:500;margin:0 0 3px;padding-right:18px}.mini p{font-size:11.5px;color:var(--muted);margin:0}.mini .radio{position:absolute;top:8px;right:8px;width:18px;height:18px;border-radius:50%;border:1.5px solid #cfdcd3;font-size:11px;display:grid;place-items:center;color:#fff}.mini.sel{border-color:var(--dark);background:#f3f8f5}.mini.sel .radio{background:var(--dark);border-color:var(--dark)}
+.b-foot{display:flex;justify-content:space-between;align-items:center;margin-top:10px;padding-top:18px;border-top:1px solid var(--line);font-size:14px}
+/* C */
+.c-head{display:flex;justify-content:space-between;align-items:flex-end;margin-bottom:20px}.c-sum{display:flex;gap:6px;align-items:center;font-size:13px}.c-sum span{background:#f3f8f5;padding:8px 12px;border-radius:99px}.c-sum u{color:var(--dark);font-weight:600;margin-left:6px}
+.c-filters{display:flex;justify-content:space-between;gap:16px;margin-bottom:24px;padding-bottom:18px;border-bottom:1px solid var(--line)}.pills{display:flex;gap:6px;flex-wrap:wrap}.c-more{display:flex;gap:8px}.c-more span{font-size:13px;padding:8px 14px;border-radius:10px;border:1px solid var(--line);white-space:nowrap}
+.c-tray{display:flex;align-items:center;gap:22px;margin-top:30px;padding:14px 14px 14px 20px;background:var(--dark);color:#fff;border-radius:16px}.thumbs{display:flex}.thumbs img,.thumbs i{width:34px;height:34px;border-radius:50%;object-fit:cover;border:2px solid var(--dark);margin-left:-8px;background:rgba(255,255,255,.12)}.thumbs>*:first-child{margin-left:0}.thumbs i{border-style:dashed;border-color:rgba(255,255,255,.3)}
+.c-t,.c-p{display:grid;font-size:12px;color:rgba(255,255,255,.7)}.c-t b,.c-p b{font-size:16px;color:#fff}.c-p{margin-left:auto;text-align:right}.c-tray .pri{background:#cdee55;color:#0b3d2e}
+/* D */
+.d-wrap{display:grid;grid-template-columns:1fr 300px;gap:30px}.d-hero{display:flex;justify-content:space-between;align-items:flex-end;margin-bottom:18px}.d-plan{display:flex;gap:4px;padding:4px;border:1px solid var(--line);border-radius:12px}.d-plan div{padding:7px 12px;border-radius:9px;font-size:12px;color:var(--muted)}.d-plan b{display:block;font-family:Newsreader,serif;font-weight:400;font-size:16px;color:var(--ink)}.d-plan .on{background:var(--dark);color:rgba(255,255,255,.75)}.d-plan .on b{color:#fff}
+.d-tabs{display:flex;gap:6px;margin-bottom:14px;flex-wrap:wrap}
+.row{display:grid;grid-template-columns:76px 1fr 280px 90px;gap:16px;align-items:center;padding:12px 0;border-bottom:1px solid var(--line)}.row img{width:76px;height:76px;border-radius:12px;object-fit:cover}.row h4{font-size:15px;font-weight:500;margin:0 0 4px}.row .rt p{font-size:12.5px;color:var(--muted);margin:0;line-height:1.45}.rm{display:grid;grid-template-columns:repeat(4,1fr);gap:6px;text-align:center}.rm span{font-size:11px;color:var(--muted)}.rm b{display:block;font-family:Newsreader,serif;font-weight:400;font-size:18px;color:var(--ink)}.row.sel{background:linear-gradient(90deg,#f3f8f5,#fff)}
+.d-side{border:1px solid var(--line);border-radius:16px;padding:20px;align-self:start}.d-side h3{font-size:24px}.d-cal{display:grid;gap:6px;margin:16px 0}.cd{display:grid;grid-template-columns:1fr 40px 40px;gap:6px;align-items:center;font-size:12.5px}.cd b{font-weight:500}.cd img,.cd i{width:40px;height:40px;border-radius:8px;object-fit:cover}.cd i{border:1.5px dashed #cfdcd3;display:grid;place-items:center;font-style:normal;color:#b0b0aa}
+.d-tot{display:flex;justify-content:space-between;align-items:center;padding:12px 0;border-top:1px solid var(--line);margin-bottom:10px;font-size:14px}.d-tot b{font-size:18px}
+</style>
+<style>
+.c-sum2{display:flex;align-items:center;gap:4px;padding:5px;border:1px solid #dbe8df;background:#f3f8f5;border-radius:14px;font-size:13px;font-family:inherit;cursor:pointer}
+.c-sum2 span{padding:7px 11px;border-radius:10px;background:#fff;color:var(--ink)}
+.c-sum2 .pl{background:var(--dark);color:#fff;font-weight:500}.c-sum2 .pl.alt{background:#fff;color:var(--dark);box-shadow:inset 0 0 0 1.5px var(--dark)}
+.c-sum2 em{display:flex;align-items:center;gap:5px;font-style:normal;font-weight:600;color:var(--dark);padding:0 10px 0 6px}
+.c-sum2.act{box-shadow:0 0 0 3px #cdee55}
+.prompt{display:flex;justify-content:space-between;align-items:center;gap:30px;padding:22px 24px;margin-bottom:22px;border-radius:18px;background:#f3f8f5;border:1px solid #dbe8df}
+.prompt h3{font-size:26px}.prompt p{font-size:13.5px;color:var(--muted);margin:6px 0 0}
+.pp-opts{display:flex;gap:12px}.pp{position:relative;display:grid;gap:3px;text-align:left;width:250px;padding:16px 18px;border-radius:14px;border:1.5px solid #cfdcd3;background:#fff;font-family:inherit}
+.pp b{font-family:Newsreader,serif;font-weight:400;font-size:22px}.pp em{font-style:normal;font-size:14px;font-weight:600;color:var(--dark)}.pp small{font-size:12px;color:var(--muted)}
+.pp.best{border-color:var(--dark);box-shadow:0 8px 20px rgba(11,79,58,.12)}
+.tag{position:absolute;top:-11px;left:14px;font-size:11px;font-weight:600;background:#cdee55;color:#0b3d2e;padding:3px 9px;border-radius:99px}.tag.alt{background:#fff;color:var(--dark);border:1px solid #9bbcab}
+.dim{opacity:.45}
+.ov-wrap{position:relative;overflow:hidden;margin:-30px -40px -36px;padding:30px 40px 36px;min-height:640px}
+.ov{position:absolute;inset:0;background:rgba(10,30,22,.4)}
+.drawer{position:absolute;top:0;right:0;bottom:0;width:380px;background:#fff;padding:26px;box-shadow:-20px 0 50px rgba(0,0,0,.18);display:flex;flex-direction:column}
+.drawer.in{position:static;width:auto;box-shadow:none;padding:6px 18px 18px}
+.dr-h{display:flex;justify-content:space-between;align-items:center}.dr-h h3{font-size:28px}.x{width:34px;height:34px;border-radius:50%;background:#f1f1ee;display:grid;place-items:center;font-size:20px}
+.dl{font-size:11.5px;font-weight:600;letter-spacing:.1em;text-transform:uppercase;color:var(--muted);margin:22px 0 8px}
+.dr-plan{display:grid;gap:8px}.dr-plan div{padding:12px 14px;border-radius:12px;border:1.5px solid #cfdcd3}.dr-plan b{display:block;font-family:Newsreader,serif;font-weight:400;font-size:19px}.dr-plan span{font-size:12.5px;color:var(--muted)}.dr-plan .on{border-color:var(--dark);background:#f3f8f5}
+.dr-days{display:grid;grid-template-columns:repeat(7,1fr);gap:4px}.dr-days span{text-align:center;padding:6px 0;border-radius:9px;border:1px solid #cfdcd3;font-family:Newsreader,serif;font-size:16px}.dr-days b{display:block;font-family:Inter,sans-serif;font-size:10px;font-weight:600}.dr-days .on{background:var(--dark);border-color:var(--dark);color:#fff}
+.dr-meals{display:flex;gap:6px}.dr-meals span{font-size:13px;padding:8px 13px;border-radius:99px;border:1px solid #cfdcd3}.dr-meals .on{background:var(--dark);border-color:var(--dark);color:#fff}
+.dr-sum{display:flex;justify-content:space-between;align-items:center;margin-top:auto;padding:16px 0 8px;border-top:1px solid var(--line);font-size:14px}.drawer.in .dr-sum{margin-top:20px}.dr-sum b{font-size:20px}
+.dr-note{font-size:12px;color:var(--muted);margin:0 0 14px;line-height:1.5}
+.phones{display:flex;gap:30px;flex-wrap:wrap}
+.ph{position:relative;width:360px;height:740px;border-radius:36px;border:8px solid #1c1c1c;background:#fff;overflow:hidden}
+.ph-nav{display:flex;align-items:center;gap:8px;margin:10px;padding:8px 8px 8px 16px;background:var(--dark);border-radius:14px;color:#fff}.ph-nav b{font-family:Newsreader,serif;font-weight:400;font-size:19px;margin-right:auto}.ph-nav span{background:#fff;color:var(--dark);font-size:12px;font-weight:500;padding:7px 12px;border-radius:99px}.ph-nav i{font-style:normal;width:32px;height:32px;border-radius:50%;background:rgba(255,255,255,.12);display:grid;place-items:center}
+.ph-b{padding:10px 16px}.ph-b h2{font-size:28px;margin-bottom:12px}
+.c-sum2.m{width:100%;flex-wrap:nowrap;font-size:11.5px;margin-bottom:12px}.c-sum2.m span{padding:6px 8px}
+.pills.m{flex-wrap:nowrap;overflow:hidden;margin-bottom:14px}.pills.m span{white-space:nowrap;font-size:12px;padding:6px 11px}
+.g2{grid-template-columns:1fr 1fr;gap:12px}.g2 .card h4{font-size:12.5px}.g2 .card p{font-size:10.5px}.g2 .add,.g2 .added{padding:6px 10px;font-size:12px}
+.ph-tray{position:absolute;left:10px;right:10px;bottom:10px;display:flex;align-items:center;gap:10px;padding:8px 8px 8px 12px;background:var(--dark);border-radius:14px;color:#fff;font-size:13px}.ph-tray .thumbs img,.ph-tray .thumbs i{width:22px;height:22px;margin-left:-9px}.ph-tray .thumbs{overflow:hidden;max-width:150px}.ph-tray b{margin-left:auto}.ph-tray .pri{background:#cdee55;color:#0b3d2e;padding:9px 14px;font-size:13px}
+.dimmed{filter:brightness(.6)}
+.sheet{position:absolute;left:0;right:0;bottom:0;background:#fff;border-radius:22px 22px 0 0;box-shadow:0 -20px 40px rgba(0,0,0,.25)}.grab{display:block;width:40px;height:4px;border-radius:2px;background:#d6d6d1;margin:10px auto 0}
+.sheet .dl{margin-top:14px}.sheet .dr-plan{grid-template-columns:1fr 1fr}.sheet .dr-plan b{font-size:16px}.sheet .dr-plan span{font-size:11px}
+</style>
+</head>
+<body>
+<div class="pwrap">
+<h1 class="ptitle">Option C: where the plan choice lives</h1><p class="pdesc">Static mock-ups of the menu page in its different states.</p>
+<div class="olab"><b>1 · First visit</b><span>Arriving from &quot;Menus&quot; with no plan yet: a one-time prompt above the dishes. Coming from a pricing card skips this.</span></div><div class="frame "><div class="fbar"><span></span><span></span><span></span><em>greenbite.com/menu</em></div>
+<div class="fnav"><b>Greenbite</b><i>Menus</i><i>How it works</i><i>Pricing</i><i>FAQ</i><span class="fl"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="8" r="4"/><path d="M4 21c1.5-4 4.5-6 8-6s6.5 2 8 6"/></svg>Log in</span><span class="fc">Subscribe this week</span></div>
+<div class="fbody"><div class="c-head"><div><p class="kick">This week&#39;s menu · 21–27 Dec</p><h2>23 dishes, 8 new</h2></div></div>
+<div class="prompt"><div><h3>How would you like to subscribe?</h3><p>You can change this any time before checkout.</p></div>
+<div class="pp-opts"><button class="pp best"><span class="tag">Best value</span><b>Weekly plan</b><em>14 meals · $119 / week</em><small>Every day · 2 meals a day · one diet</small></button>
+<button class="pp"><span class="tag alt">Most flexible</span><b>Build your own</b><em>From $10.50 / meal</em><small>Your days · 1–3 meals a day · any menu</small></button></div></div>
+<div class="c-filters"><div class="pills" data-pills></div><div class="c-more"><span>Allergies</span><span>Sort: Newest</span></div></div><div class="grid g4 big dim" data-grid="all" data-n="4" data-nopick="1"></div></div></div><div class="olab"><b>2 · Normal view</b><span>Once a plan is chosen, it shrinks to one summary line at the top right. The bottom tray shows 14 slots.</span></div><div class="frame "><div class="fbar"><span></span><span></span><span></span><em>greenbite.com/menu</em></div>
+<div class="fnav"><b>Greenbite</b><i>Menus</i><i>How it works</i><i>Pricing</i><i>FAQ</i><span class="fl"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="8" r="4"/><path d="M4 21c1.5-4 4.5-6 8-6s6.5 2 8 6"/></svg>Log in</span><span class="fc">Subscribe this week</span></div>
+<div class="fbody"><div class="c-head"><div><p class="kick">This week&#39;s menu · 21–27 Dec</p><h2>23 dishes, 8 new</h2></div><button class="c-sum2"><span class="pl">Weekly plan</span><span>Mon–Sun</span><span>Lunch &amp; dinner</span><em><svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 20h9M16.5 3.5a2.1 2.1 0 013 3L7 19l-4 1 1-4z"/></svg>Edit</em></button></div><div class="c-filters"><div class="pills" data-pills></div><div class="c-more"><span>Allergies</span><span>Sort: Newest</span></div></div><div class="grid g4 big" data-grid="all" data-n="4"></div><div class="c-tray"><div class="thumbs" data-thumbs="9"></div><div class="c-t"><b>9 of 14</b><span>meals chosen</span></div><div class="c-p"><b>$107.10</b><span>10% off applied</span></div><button class="pri">Continue</button></div></div></div><div class="olab"><b>3 · Edit open</b><span>Tapping the summary or &quot;Edit&quot; opens a side panel with plan, days and meals. Here switching to Build your own: weekdays, lunch only.</span></div><div class="frame "><div class="fbar"><span></span><span></span><span></span><em>greenbite.com/menu</em></div>
+<div class="fnav"><b>Greenbite</b><i>Menus</i><i>How it works</i><i>Pricing</i><i>FAQ</i><span class="fl"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="8" r="4"/><path d="M4 21c1.5-4 4.5-6 8-6s6.5 2 8 6"/></svg>Log in</span><span class="fc">Subscribe this week</span></div>
+<div class="fbody"><div class="ov-wrap"><div class="c-head"><div><p class="kick">This week&#39;s menu · 21–27 Dec</p><h2>23 dishes, 8 new</h2></div><button class="c-sum2 act"><span class="pl">Weekly plan</span><span>Mon–Sun</span><span>Lunch &amp; dinner</span><em><svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 20h9M16.5 3.5a2.1 2.1 0 013 3L7 19l-4 1 1-4z"/></svg>Edit</em></button></div><div class="c-filters"><div class="pills" data-pills></div><div class="c-more"><span>Allergies</span><span>Sort: Newest</span></div></div><div class="grid g4 big" data-grid="all" data-n="4"></div><div class="ov"></div><div class="drawer"><div class="dr-h"><h3>Your plan</h3><span class="x">×</span></div>
+<p class="dl">1 · Plan</p><div class="dr-plan"><div><b>Weekly plan</b><span>14 meals · $119 / week</span></div><div class="on"><b>Build your own</b><span>From $10.50 / meal</span></div></div>
+<p class="dl">2 · Days</p><div class="dr-days"><span class="on"><b>Mon</b>21</span><span class="on"><b>Tue</b>22</span><span class="on"><b>Wed</b>23</span><span class="on"><b>Thu</b>24</span><span class="on"><b>Fri</b>25</span><span class=""><b>Sat</b>26</span><span class=""><b>Sun</b>27</span></div>
+<p class="dl">3 · Meals a day</p><div class="dr-meals"><span>Breakfast</span><span class="on">Lunch</span><span>Dinner</span></div>
+<div class="dr-sum"><span>5 meals a week</span><b>$52.50</b></div>
+<p class="dr-note">Changing your plan keeps the dishes you&#39;ve already picked where they still fit.</p>
+<button class="pri full">Save plan</button></div></div></div></div><div class="olab"><b>4 · After saving</b><span>The summary updates and the tray now has 5 slots and the new price.</span></div><div class="frame "><div class="fbar"><span></span><span></span><span></span><em>greenbite.com/menu</em></div>
+<div class="fnav"><b>Greenbite</b><i>Menus</i><i>How it works</i><i>Pricing</i><i>FAQ</i><span class="fl"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="8" r="4"/><path d="M4 21c1.5-4 4.5-6 8-6s6.5 2 8 6"/></svg>Log in</span><span class="fc">Subscribe this week</span></div>
+<div class="fbody"><div class="c-head"><div><p class="kick">This week&#39;s menu · 21–27 Dec</p><h2>23 dishes, 8 new</h2></div><button class="c-sum2"><span class="pl alt">Build your own</span><span>Mon–Fri</span><span>Lunch</span><em><svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 20h9M16.5 3.5a2.1 2.1 0 013 3L7 19l-4 1 1-4z"/></svg>Edit</em></button></div><div class="c-filters"><div class="pills" data-pills></div><div class="c-more"><span>Allergies</span><span>Sort: Newest</span></div></div><div class="grid g4 big" data-grid="all" data-n="4"></div><div class="c-tray"><div class="thumbs" data-thumbs="3" data-total="5"></div><div class="c-t"><b>3 of 5</b><span>meals chosen</span></div><div class="c-p"><b>$47.25</b><span>10% off applied</span></div><button class="pri">Continue</button></div></div></div><div class="olab"><b>On phones</b><span>The summary sits under the heading; Edit opens a bottom sheet.</span></div><div class="phones">
+<div class="ph"><div class="ph-nav"><b>Greenbite</b><span>Subscribe</span><i>≡</i></div><div class="ph-b">
+<p class="kick">This week&#39;s menu · 21–27 Dec</p><h2>23 dishes, 8 new</h2>
+<button class="c-sum2 m"><span class="pl">Weekly plan</span><span>Mon–Sun</span><span>Lunch &amp; dinner</span><em><svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 20h9M16.5 3.5a2.1 2.1 0 013 3L7 19l-4 1 1-4z"/></svg></em></button>
+<div class="pills m" data-pills></div><div class="grid g2" data-grid="all" data-n="4"></div></div>
+<div class="ph-tray"><div class="thumbs" data-thumbs="9"></div><b>9/14</b><button class="pri">Continue</button></div></div>
+<div class="ph"><div class="ph-nav"><b>Greenbite</b><span>Subscribe</span><i>≡</i></div><div class="ph-b dimmed">
+<p class="kick">This week&#39;s menu · 21–27 Dec</p><h2>23 dishes, 8 new</h2><div class="grid g2" data-grid="all" data-n="2"></div></div>
+<div class="sheet"><span class="grab"></span><div class="drawer in"><div class="dr-h"><h3>Your plan</h3><span class="x">×</span></div>
+<p class="dl">1 · Plan</p><div class="dr-plan"><div><b>Weekly plan</b><span>14 meals · $119 / week</span></div><div class="on"><b>Build your own</b><span>From $10.50 / meal</span></div></div>
+<p class="dl">2 · Days</p><div class="dr-days"><span class="on"><b>Mon</b>21</span><span class="on"><b>Tue</b>22</span><span class="on"><b>Wed</b>23</span><span class="on"><b>Thu</b>24</span><span class="on"><b>Fri</b>25</span><span class=""><b>Sat</b>26</span><span class=""><b>Sun</b>27</span></div>
+<p class="dl">3 · Meals a day</p><div class="dr-meals"><span>Breakfast</span><span class="on">Lunch</span><span>Dinner</span></div>
+<div class="dr-sum"><span>5 meals a week</span><b>$52.50</b></div>
+<p class="dr-note">Changing your plan keeps the dishes you&#39;ve already picked where they still fit.</p>
+<button class="pri full">Save plan</button></div></div></div>
+</div></div>
+<script src="menu-data.js"></script>
+<script>
+const fat=id=>{const [, ,k,p,c]=DISHES[id];return Math.max(0,Math.round((k-4*p-4*c)/9));};
+const menu=k=>k==='all'?Object.keys(DISHES):MENUS.find(m=>m[0]===k)[3];
+const picked=new Set(['hp-chicken','meal-3','hp-shrimp']);
+document.querySelectorAll('[data-grid]').forEach(g=>{
+  let ids=menu(g.dataset.grid); if(g.dataset.grid==='all') ids=[...NEW_THIS_WEEK,...ids.filter(i=>!NEW_THIS_WEEK.includes(i))];
+  ids=ids.concat(Object.keys(DISHES).filter(i=>!ids.includes(i))).slice(0,+g.dataset.n);
+  g.innerHTML=ids.map((id,i)=>{const [n,,k,p,c]=DISHES[id];const on=!g.dataset.nopick&&picked.has(id);return `<div class="card${on?' sel':''}"><div class="im"><img src="assets/${id}.jpg">${NEW_THIS_WEEK.includes(id)?'<span class="nb">New</span>':''}${on?'<span class="qty">1</span>':''}</div><h4>${n}</h4><p><span class="k">${k} kcal</span> · ${p}g P · ${c}g C · ${fat(id)}g F</p><button class="${on?'added':'add'}">${on?'Added ✓':'+ Add'}</button></div>`}).join('');});
+document.querySelectorAll('[data-tabs]').forEach(t=>t.innerHTML=MENUS.slice(0,4).map((m,i)=>`<span class="${i?'':'on'}">${m[1]}</span>`).join(''));
+document.querySelectorAll('[data-pills]').forEach(t=>t.innerHTML=['All',...MENUS.map(m=>m[1])].map((m,i)=>`<span class="${i?'':'on'}">${m}</span>`).join(''));
+document.querySelectorAll('[data-dots]').forEach(d=>d.innerHTML=Array.from({length:14},(_,i)=>`<i class="${i<+d.dataset.dots?'f':''}"></i>`).join(''));
+document.querySelectorAll('[data-row]').forEach(r=>{const ids=menu(r.dataset.row).slice(+(r.dataset.off||0)).concat(menu(r.dataset.row)).slice(0,4);r.innerHTML=ids.map(id=>{const [n,,k,p]=DISHES[id];const on=id===r.dataset.sel;return `<div class="mini${on?' sel':''}"><img src="assets/${id}.jpg"><div><h4>${n}</h4><p>${k} kcal · ${p}g protein</p></div><span class="radio">${on?'✓':''}</span></div>`}).join('');});
+document.querySelectorAll('[data-thumbs]').forEach(t=>{const ids=Object.keys(DISHES);t.innerHTML=Array.from({length:+(t.dataset.total||14)},(_,i)=>i<+t.dataset.thumbs?`<img src="assets/${ids[(i*3)%ids.length]}.jpg">`:'<i></i>').join('');});
+document.querySelectorAll('[data-list]').forEach(l=>{l.innerHTML=menu(l.dataset.list).map((id,i)=>{const [n,d,k,p,c,al]=DISHES[id];const on=i<2;return `<div class="row${on?' sel':''}"><img src="assets/${id}.jpg"><div class="rt"><h4>${n} ${NEW_THIS_WEEK.includes(id)?'<span class="nb s">New</span>':''}</h4><p>${d}</p></div><div class="rm"><span><b>${k}</b>kcal</span><span><b>${p}g</b>protein</span><span><b>${c}g</b>carbs</span><span><b>${fat(id)}g</b>fat</span></div><button class="${on?'added':'add'}">${on?'Added':'+ Add'}</button></div>`}).join('');});
+document.querySelectorAll('[data-cal]').forEach(c=>{const ids=['hp-chicken','meal-3','hp-wrap','meal-2','hp-burrito','hp-shrimp'];c.innerHTML=WEEK.map(([d,n],i)=>`<div class="cd"><b>${d} ${n}</b>${['L','D'].map((m,j)=>{const id=ids[i*2+j];return id?`<img src="assets/${id}.jpg" title="${DISHES[id][0]}">`:'<i>+</i>'}).join('')}</div>`).join('');});
+</script>
+</body></html>
