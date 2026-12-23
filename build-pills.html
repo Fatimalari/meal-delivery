@@ -39,9 +39,16 @@
   .pill-sub { flex-direction: column; align-items: flex-start; }
   .pop { left: 0; right: auto; width: min(300px, 80vw); }
 }
+.wk-set { display: grid; gap: 8px; padding: 14px 0 16px; margin-bottom: 14px; border-bottom: 1px solid var(--line); }
+.wk-set .st-label { font-size: 11px; font-weight: 600; letter-spacing: .1em; text-transform: uppercase; color: var(--muted); }
+.wk-set .days { display: grid; grid-template-columns: repeat(7, 1fr); gap: 4px; margin-bottom: 6px; }
+.wk-set .chip-day { width: auto; min-width: 0; padding: 6px 0; }
+.wk-set .chip-day b { font-size: 10.5px; } .wk-set .chip-day span { font-size: 16px; }
+.wk-set .chips { display: grid; grid-template-columns: repeat(3, 1fr); gap: 5px; }
+.wk-set .chips .chip { padding: 8px 0; font-size: 13px; justify-content: center; }
 </style>
 </head>
-<body class="menus-page">
+<body class="menus-page no-setup">
 
 <!-- Navigation -->
 <header class="nav-wrap">
@@ -81,24 +88,6 @@
   </div>
 </section>
 
-<section class="mp-setup" aria-label="Set up your week">
-  <div class="wrap setup">
-    <div class="st-group">
-      <span class="st-label">1 · Plan</span>
-<div class="plan-info"><b>Build your own</b><span>From $10.50 / meal</span></div>
-    </div>
-    <div class="st-group">
-      <span class="st-label">2 · Days</span>
-      <div class="days" id="days"></div>
-    </div>
-    <div class="st-group">
-      <span class="st-label">3 · Meals a day</span>
-      <div class="chips" id="meals"></div>
-    </div>
-    <p class="setup-note" id="setup-note"></p>
-    <a class="plan-other" href="weekly.html">Want the best price? <u>Weekly plan</u> →</a>
-  </div>
-</section>
 
 <div class="wrap mp-layout nofilter">
 
@@ -127,6 +116,13 @@
     <div class="wk-head">
       <div><h2>Your week</h2><span id="wk-plan"></span></div>
       <button type="button" class="wk-close" id="wk-close" aria-label="Close">×</button>
+    </div>
+    <div class="wk-set">
+      <span class="st-label">Days</span>
+      <div class="days" id="days"></div>
+      <span class="st-label">Meals a day</span>
+      <div class="chips" id="meals"></div>
+      <p class="setup-note" id="setup-note" hidden></p>
     </div>
     <p class="wk-progress" id="wk-progress"></p>
     <div class="wk-track"><span id="wk-bar"></span></div>
