@@ -1,0 +1,127 @@
+<!DOCTYPE html>
+<html lang="en" class="accent">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Preview: showing next week · This week's menu · Greenbite</title>
+<meta name="description" content="Greenbite's menu for 21–27 December. Pick your plan, choose your days and add dishes to your week.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=Newsreader:opsz,wght@6..72,400;6..72,500&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="styles.css">
+<link rel="stylesheet" href="theme-accent.css">
+
+<style>
+body{background:#e9eeeb;font-family:Inter,sans-serif}
+.pwrap{max-width:1360px;margin:0 auto;padding:48px 24px 100px}
+.ptitle{font-size:44px}.pdesc{color:var(--muted);margin:8px 0 10px}
+.olab{display:flex;gap:12px;align-items:baseline;margin:48px 0 14px}.olab b{font-size:12px;background:#111;color:#fff;padding:5px 10px;border-radius:99px;white-space:nowrap}.olab span{font-size:14.5px;color:var(--muted)}
+.frame{background:#fff;border-radius:18px;overflow:hidden;box-shadow:0 20px 50px rgba(0,0,0,.12)}
+.fbar{display:flex;align-items:center;gap:6px;padding:10px 14px;background:#f1f1ee;border-bottom:1px solid #e4e4e0}.fbar span{width:10px;height:10px;border-radius:50%;background:#d6d6d1}.fbar em{margin-left:14px;font-style:normal;font-size:12px;color:#888;background:#fff;padding:4px 14px;border-radius:99px}
+.fnav{display:flex;align-items:center;gap:22px;margin:14px 18px 0;padding:10px 10px 10px 20px;background:var(--dark);border-radius:14px;color:#e9f1ec;font-size:13.5px}.fnav b{font-family:Newsreader,serif;font-weight:400;font-size:21px;color:#fff;margin-right:auto}.fnav i{font-style:normal}.fl{display:flex;gap:6px;align-items:center}.fl svg{color:#cdee55}.fc{background:#fff;color:var(--dark);padding:9px 16px;border-radius:99px;font-weight:500}
+.fbody{padding:30px 40px 36px}
+.kick{font-size:11.5px;font-weight:600;letter-spacing:.12em;text-transform:uppercase;color:var(--dark);margin:0 0 6px}
+.fbody h2{font-size:34px;line-height:1.1}.sub{font-size:13.5px;color:var(--muted);margin:6px 0 0}
+button{font-family:inherit;cursor:pointer}
+.pri{background:var(--dark);color:#fff;border:0;border-radius:10px;padding:12px 20px;font-weight:500;font-size:14px}.pri.full{width:100%}
+.ghost{background:#fff;border:1px solid var(--line);border-radius:10px;padding:12px 18px;font-size:14px}
+.grid{display:grid;gap:22px}.g4{grid-template-columns:repeat(4,1fr)}
+.card .im{position:relative;border-radius:14px;overflow:hidden}.card img{width:100%;aspect-ratio:1;object-fit:cover;display:block}
+.card.sel .im{box-shadow:0 0 0 3px var(--dark)}
+.nb{position:absolute;top:10px;left:10px;background:#cdee55;color:#0b3d2e;font-size:11px;font-weight:600;padding:3px 9px;border-radius:99px}.nb.s{position:static;margin-left:6px}
+.qty{position:absolute;top:10px;right:10px;width:26px;height:26px;border-radius:50%;background:var(--dark);color:#fff;font-size:12px;font-weight:700;display:grid;place-items:center}
+.card h4{font-size:14.5px;font-weight:500;margin:12px 0 4px}.card p{font-size:12px;color:var(--muted);margin:0 0 10px}.k{color:var(--kcal)}
+.add,.added{border-radius:8px;padding:8px 12px;font-size:13px;font-weight:500}.add{background:#fff;border:1.5px solid var(--dark);color:var(--dark)}.added{background:#e7f0ea;border:1.5px solid #e7f0ea;color:var(--dark)}
+/* A */
+.a-steps{display:flex;align-items:center;gap:10px;margin-bottom:28px;font-size:13.5px;color:var(--muted)}.a-steps div{display:flex;align-items:center;gap:8px}.a-steps span{width:26px;height:26px;border-radius:50%;border:1.5px solid #cfdcd3;display:grid;place-items:center;font-size:12px;font-weight:600}.a-steps .done span{background:#e7f0ea;border-color:#e7f0ea;color:var(--dark)}.a-steps .cur{color:var(--ink);font-weight:600}.a-steps .cur span{background:var(--dark);border-color:var(--dark);color:#fff}.a-steps i{flex:1;height:2px;background:#e3ece6;max-width:90px}
+.a-head{display:flex;justify-content:space-between;align-items:flex-end;margin-bottom:24px}.a-tabs{display:flex;gap:6px}.a-tabs span,.pills span{font-size:13px;padding:8px 14px;border-radius:99px;border:1px solid var(--line)}.a-tabs .on,.pills .on{background:var(--dark);border-color:var(--dark);color:#fff}
+.a-foot{display:flex;align-items:center;gap:14px;margin-top:28px;padding-top:20px;border-top:1px solid var(--line);font-size:14px}.dots{display:flex;gap:4px}.dots i{width:14px;height:6px;border-radius:3px;background:#e3ece6}.dots i.f{background:var(--dark)}.sp{flex:1}
+/* B */
+.b-top{display:flex;justify-content:space-between;align-items:flex-end;margin-bottom:22px}.b-plan{font-size:14px;background:#f3f8f5;padding:10px 14px;border-radius:10px}.b-plan u{color:var(--dark);margin-left:8px;font-weight:600}
+.b-days{display:grid;grid-template-columns:repeat(7,1fr);gap:8px;margin-bottom:26px}.b-days div{position:relative;border:1px solid var(--line);border-radius:12px;text-align:center;padding:10px 0}.b-days b{display:block;font-size:12px;color:var(--muted)}.b-days span{font-family:Newsreader,serif;font-size:24px}.b-days .on{background:var(--dark);border-color:var(--dark);color:#fff}.b-days .on b{color:#cdee55}.b-days .done{background:#f3f8f5}.b-days em{position:absolute;top:6px;right:8px;font-style:normal;font-size:12px;color:var(--dark);font-weight:700}
+.b-row{display:grid;grid-template-columns:200px 1fr;gap:20px;align-items:center;padding:18px 0;border-top:1px solid var(--line)}.b-lab h3{font-size:22px}.b-lab p{font-size:13px;color:var(--muted);margin:4px 0 0}.b-lab .picked{color:var(--dark);font-weight:600}
+.b-scroll{display:grid;grid-template-columns:repeat(4,1fr);gap:12px}.mini{display:flex;gap:10px;align-items:center;border:1px solid var(--line);border-radius:12px;padding:8px;position:relative}.mini img{width:58px;height:58px;border-radius:9px;object-fit:cover}.mini h4{font-size:13px;font-weight:500;margin:0 0 3px;padding-right:18px}.mini p{font-size:11.5px;color:var(--muted);margin:0}.mini .radio{position:absolute;top:8px;right:8px;width:18px;height:18px;border-radius:50%;border:1.5px solid #cfdcd3;font-size:11px;display:grid;place-items:center;color:#fff}.mini.sel{border-color:var(--dark);background:#f3f8f5}.mini.sel .radio{background:var(--dark);border-color:var(--dark)}
+.b-foot{display:flex;justify-content:space-between;align-items:center;margin-top:10px;padding-top:18px;border-top:1px solid var(--line);font-size:14px}
+/* C */
+.c-head{display:flex;justify-content:space-between;align-items:flex-end;margin-bottom:20px}.c-sum{display:flex;gap:6px;align-items:center;font-size:13px}.c-sum span{background:#f3f8f5;padding:8px 12px;border-radius:99px}.c-sum u{color:var(--dark);font-weight:600;margin-left:6px}
+.c-filters{display:flex;justify-content:space-between;gap:16px;margin-bottom:24px;padding-bottom:18px;border-bottom:1px solid var(--line)}.pills{display:flex;gap:6px;flex-wrap:wrap}.c-more{display:flex;gap:8px}.c-more span{font-size:13px;padding:8px 14px;border-radius:10px;border:1px solid var(--line);white-space:nowrap}
+.c-tray{display:flex;align-items:center;gap:22px;margin-top:30px;padding:14px 14px 14px 20px;background:var(--dark);color:#fff;border-radius:16px}.thumbs{display:flex}.thumbs img,.thumbs i{width:34px;height:34px;border-radius:50%;object-fit:cover;border:2px solid var(--dark);margin-left:-8px;background:rgba(255,255,255,.12)}.thumbs>*:first-child{margin-left:0}.thumbs i{border-style:dashed;border-color:rgba(255,255,255,.3)}
+.c-t,.c-p{display:grid;font-size:12px;color:rgba(255,255,255,.7)}.c-t b,.c-p b{font-size:16px;color:#fff}.c-p{margin-left:auto;text-align:right}.c-tray .pri{background:#cdee55;color:#0b3d2e}
+/* D */
+.d-wrap{display:grid;grid-template-columns:1fr 300px;gap:30px}.d-hero{display:flex;justify-content:space-between;align-items:flex-end;margin-bottom:18px}.d-plan{display:flex;gap:4px;padding:4px;border:1px solid var(--line);border-radius:12px}.d-plan div{padding:7px 12px;border-radius:9px;font-size:12px;color:var(--muted)}.d-plan b{display:block;font-family:Newsreader,serif;font-weight:400;font-size:16px;color:var(--ink)}.d-plan .on{background:var(--dark);color:rgba(255,255,255,.75)}.d-plan .on b{color:#fff}
+.ut{display:flex;gap:6px;margin-bottom:14px;flex-wrap:wrap}
+.row{display:grid;grid-template-columns:76px 1fr 280px 90px;gap:16px;align-items:center;padding:12px 0;border-bottom:1px solid var(--line)}.row img{width:76px;height:76px;border-radius:12px;object-fit:cover}.row h4{font-size:15px;font-weight:500;margin:0 0 4px}.row .rt p{font-size:12.5px;color:var(--muted);margin:0;line-height:1.45}.rm{display:grid;grid-template-columns:repeat(4,1fr);gap:6px;text-align:center}.rm span{font-size:11px;color:var(--muted)}.rm b{display:block;font-family:Newsreader,serif;font-weight:400;font-size:18px;color:var(--ink)}.row.sel{background:linear-gradient(90deg,#f3f8f5,#fff)}
+.d-side{border:1px solid var(--line);border-radius:16px;padding:20px;align-self:start}.d-side h3{font-size:24px}.d-cal{display:grid;gap:6px;margin:16px 0}.cd{display:grid;grid-template-columns:1fr 40px 40px;gap:6px;align-items:center;font-size:12.5px}.cd b{font-weight:500}.cd img,.cd i{width:40px;height:40px;border-radius:8px;object-fit:cover}.cd i{border:1.5px dashed #cfdcd3;display:grid;place-items:center;font-style:normal;color:#b0b0aa}
+.d-tot{display:flex;justify-content:space-between;align-items:center;padding:12px 0;border-top:1px solid var(--line);margin-bottom:10px;font-size:14px}.d-tot b{font-size:18px}
+</style>
+<style>
+.big{font-size:38px;margin-bottom:18px}
+.dt{display:flex;gap:6px;margin:0 0 18px;flex-wrap:wrap}.dt span{font-size:13px;padding:8px 14px;border-radius:99px;border:1px solid var(--line)}.dt .on{background:var(--dark);border-color:var(--dark);color:#fff}.dt.sm span{font-size:12px;padding:6px 11px}
+.wkg{display:grid;grid-template-columns:repeat(7,1fr);gap:10px}.wd{display:grid;gap:8px;align-content:start}.wdh{font-size:12px;color:var(--muted);background:#f3f8f5;padding:7px 10px;border-radius:9px}.wdh b{color:var(--dark);text-transform:uppercase;letter-spacing:.06em}
+.wm img{width:100%;aspect-ratio:1;object-fit:cover;border-radius:10px;display:block}.wm small{display:block;font-size:10px;font-weight:600;letter-spacing:.08em;text-transform:uppercase;color:var(--muted);margin-top:6px}.wm b{font-size:12px;font-weight:500;line-height:1.3;display:block}
+/* A */
+.a-row{display:flex;justify-content:space-between;align-items:flex-end;margin-bottom:6px}
+.stepper{display:flex;align-items:center;gap:6px;padding:5px;border:1px solid var(--line);border-radius:16px}
+.ar{position:relative;width:42px;height:42px;border-radius:12px;border:0;background:#f3f8f5;color:var(--dark);display:grid;place-items:center}.ar:first-child{opacity:.4}
+.ar.nx{background:var(--dark);color:#fff}.ar i{position:absolute;top:-3px;right:-3px;width:11px;height:11px;border-radius:50%;background:#cdee55;border:2px solid #fff}
+.sp-mid{min-width:190px;text-align:center}.sp-mid small{display:block;font-size:11px;font-weight:600;letter-spacing:.1em;text-transform:uppercase;color:var(--muted)}.sp-mid b{font-family:Newsreader,serif;font-weight:400;font-size:20px}
+.hint{font-size:13px;color:var(--muted);margin:18px 0 0;text-align:right}
+/* B */
+.tl{display:grid;grid-template-columns:repeat(3,1fr);gap:0;margin-bottom:20px;border:1px solid var(--line);border-radius:16px;overflow:hidden}
+.tw{padding:14px 18px;display:grid;gap:2px;border-left:1px solid var(--line);position:relative}.tw:first-child{border-left:0}
+.tw small{font-size:11px;font-weight:600;letter-spacing:.1em;text-transform:uppercase;color:var(--muted)}.tw b{font-family:Newsreader,serif;font-weight:400;font-size:21px}.tw span{font-size:12.5px;color:var(--muted);display:flex;align-items:center;gap:5px}
+.tw.on{background:var(--dark);color:#fff}.tw.on small{color:#cdee55}.tw.on span{color:rgba(255,255,255,.75)}
+.tw .new{color:#0b3d2e;background:#cdee55;width:max-content;padding:2px 9px;border-radius:99px;font-weight:600;font-size:11.5px}
+.tw.lk{background:#fafaf7;color:#a5a29c}.tw.lk b{color:#a5a29c}
+/* C */
+.c-top{display:flex;justify-content:space-between;align-items:flex-end;gap:20px}.c-top .big{margin-bottom:0}.c-top .dt{margin:0}
+.rows{display:grid;gap:12px;margin-top:20px}.wrow{display:grid;grid-template-columns:200px 1fr;gap:18px;align-items:center;padding:14px;border-radius:16px;border:1px solid var(--line)}.wrow.on{border-color:var(--dark);background:#f3f8f5}
+.wl small{display:flex;align-items:center;gap:6px;font-size:11px;font-weight:600;letter-spacing:.1em;text-transform:uppercase;color:var(--muted)}.wl em{font-style:normal;background:#cdee55;color:#0b3d2e;padding:1px 7px;border-radius:99px;letter-spacing:0}.wl b{display:block;font-family:Newsreader,serif;font-weight:400;font-size:22px;margin:2px 0 10px}
+.pri.sm,.ghost.sm{padding:8px 14px;font-size:13px}
+.strip{display:grid;grid-template-columns:repeat(7,1fr);gap:8px}.sd{position:relative;display:grid;gap:4px}.sd small{font-size:11px;font-weight:600;color:var(--muted);text-align:center}.sd img{width:100%;aspect-ratio:1.3;object-fit:cover;border-radius:8px}.sd em{position:absolute;top:22px;left:4px;font-style:normal;font-size:9.5px;font-weight:600;background:#cdee55;color:#0b3d2e;padding:1px 6px;border-radius:99px}
+/* D */
+.d-head{margin-bottom:18px;border-bottom:1px solid var(--line)}.d-head .kick{margin-bottom:12px}
+.ut{display:flex;gap:28px}.ut button{position:relative;border:0;background:none;padding:0 0 14px;font-family:Newsreader,serif;font-size:34px;color:#a5a29c;display:flex;align-items:baseline;gap:8px}.ut span{font-family:Inter,sans-serif;font-size:13px;color:var(--muted)}
+.ut .on{color:var(--ink);box-shadow:inset 0 -2px 0 var(--dark)}.ut i{width:8px;height:8px;border-radius:50%;background:#9bc72a;align-self:flex-start;margin-top:6px}
+/* E */
+.ann{display:flex;align-items:center;gap:10px;justify-content:center;padding:12px 18px;border-radius:12px;background:var(--dark);color:#e7f0ea;font-size:14px;text-decoration:none}.ann b{color:#fff}.ann u{color:#cdee55;font-weight:600;margin-left:6px}.ann-dot{width:8px;height:8px;border-radius:50%;background:#cdee55;box-shadow:0 0 0 4px rgba(205,238,85,.25)}
+</style>
+</head>
+<body>
+<div class="pwrap">
+<h1 class="ptitle">Showing next week: five options</h1><p class="pdesc">Static mock-ups, cleaner and quieter than the switcher.</p>
+<div class="olab"><b>Option A</b><span>Week stepper: arrows either side of the dates. The right arrow has a small dot when next week is ready. The quietest.</span></div><div class="frame"><div class="fbar"><span></span><span></span><span></span><em>greenbite.com/weekly-plan</em></div>
+<div class="fnav"><b>Greenbite</b><i>Menus</i><i>How it works</i><i>Pricing</i><i>FAQ</i><span class="fl"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="8" r="4"/><path d="M4 21c1.5-4 4.5-6 8-6s6.5 2 8 6"/></svg>Log in</span><span class="fc">Subscribe this week</span></div>
+<div class="fbody"><div class="a-row"><div><p class="kick">Weekly plan · Chef-planned</p><h2 class="big">Your week of meals</h2></div>
+<div class="stepper"><button class="ar" aria-label="Previous week"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M15 18l-6-6 6-6"/></svg></button><div class="sp-mid"><small>This week</small><b>21–27 December</b></div><button class="ar nx" aria-label="Next week"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 18l6-6-6-6"/></svg><i></i></button></div></div>
+<div class="dt"><span class="on">High protein</span><span>Keto friendly</span><span>Vegetarian</span><span>Calorie smart</span></div><div class="wkg" data-week="0"></div>
+<p class="hint">Next week&#39;s menu is ready. Use the arrow to see it.</p></div></div><div class="olab"><b>Option B</b><span>Week timeline: three weeks in a row. This week selected, next week tagged New, the week after locked with its release date.</span></div><div class="frame"><div class="fbar"><span></span><span></span><span></span><em>greenbite.com/weekly-plan</em></div>
+<div class="fnav"><b>Greenbite</b><i>Menus</i><i>How it works</i><i>Pricing</i><i>FAQ</i><span class="fl"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="8" r="4"/><path d="M4 21c1.5-4 4.5-6 8-6s6.5 2 8 6"/></svg>Log in</span><span class="fc">Subscribe this week</span></div>
+<div class="fbody"><p class="kick">Weekly plan · Chef-planned</p><h2 class="big">Your week of meals</h2>
+<div class="tl">
+ <div class="tw on"><small>This week</small><b>21–27 Dec</b><span>Ordering open</span></div>
+ <div class="tw"><small>Next week</small><b>28 Dec – 3 Jan</b><span class="new">New menu</span></div>
+ <div class="tw lk"><small>In 2 weeks</small><b>4–10 Jan</b><span><svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="5" y="11" width="14" height="10" rx="2"/><path d="M8 11V7a4 4 0 018 0v4"/></svg> Out Fri 2 Jan</span></div>
+</div>
+<div class="dt"><span class="on">High protein</span><span>Keto friendly</span><span>Vegetarian</span><span>Calorie smart</span></div><div class="wkg" data-week="0"></div></div></div><div class="olab"><b>Option C</b><span>Two weeks at a glance: each week is one row of 14 meal photos you can compare and subscribe to directly.</span></div><div class="frame"><div class="fbar"><span></span><span></span><span></span><em>greenbite.com/weekly-plan</em></div>
+<div class="fnav"><b>Greenbite</b><i>Menus</i><i>How it works</i><i>Pricing</i><i>FAQ</i><span class="fl"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="8" r="4"/><path d="M4 21c1.5-4 4.5-6 8-6s6.5 2 8 6"/></svg>Log in</span><span class="fc">Subscribe this week</span></div>
+<div class="fbody"><div class="c-top"><div><p class="kick">Weekly plan · High protein</p><h2 class="big">Two weeks at a glance</h2></div><div class="dt sm"><span class="on">High protein</span><span>Keto friendly</span><span>Vegetarian</span><span>Calorie smart</span></div></div>
+<div class="rows">
+ <div class="wrow on"><div class="wl"><small>This week</small><b>21–27 Dec</b><button class="pri sm">Subscribe</button></div><div class="strip" data-strip="0"></div></div>
+ <div class="wrow"><div class="wl"><small>Next week <em>New</em></small><b>28 Dec – 3 Jan</b><button class="ghost sm">Subscribe</button></div><div class="strip" data-strip="1"></div></div>
+</div></div></div><div class="olab"><b>Option D</b><span>Underline tabs: &quot;This week&quot; and &quot;Next week&quot; as simple tabs with dates. A lime dot marks the new menu.</span></div><div class="frame"><div class="fbar"><span></span><span></span><span></span><em>greenbite.com/weekly-plan</em></div>
+<div class="fnav"><b>Greenbite</b><i>Menus</i><i>How it works</i><i>Pricing</i><i>FAQ</i><span class="fl"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="8" r="4"/><path d="M4 21c1.5-4 4.5-6 8-6s6.5 2 8 6"/></svg>Log in</span><span class="fc">Subscribe this week</span></div>
+<div class="fbody"><div class="d-head"><p class="kick">Weekly plan · Chef-planned</p>
+<div class="ut"><button class="on">This week <span>21–27 Dec</span></button><button>Next week <span>28 Dec – 3 Jan</span><i></i></button></div></div>
+<div class="dt"><span class="on">High protein</span><span>Keto friendly</span><span>Vegetarian</span><span>Calorie smart</span></div><div class="wkg" data-week="0"></div></div></div><div class="olab"><b>Option E</b><span>Announcement bar: a slim banner at the top announces the new menu and links to it. The page stays on this week.</span></div><div class="frame"><div class="fbar"><span></span><span></span><span></span><em>greenbite.com/weekly-plan</em></div>
+<div class="fnav"><b>Greenbite</b><i>Menus</i><i>How it works</i><i>Pricing</i><i>FAQ</i><span class="fl"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="8" r="4"/><path d="M4 21c1.5-4 4.5-6 8-6s6.5 2 8 6"/></svg>Log in</span><span class="fc">Subscribe this week</span></div>
+<div class="fbody"><a class="ann"><span class="ann-dot"></span><b>Next week&#39;s menu just dropped</b> · 2 new dishes · Subscribe by Sun 27 Dec <u>Preview it →</u></a>
+<p class="kick" style="margin-top:22px">Weekly plan · 21–27 December</p><h2 class="big">Your week of meals</h2>
+<div class="dt"><span class="on">High protein</span><span>Keto friendly</span><span>Vegetarian</span><span>Calorie smart</span></div><div class="wkg" data-week="0"></div></div></div></div>
+<script src="menu-data.js"></script>
+<script>
+const T=WEEKLY_TRACKS[0][3];const NX=['k-skewers','k-rocket','hp-burrito','lc-poke','k-steak','hp-chicken','plan-keto'];
+const W=[['Mon',21],['Tue',22],['Wed',23],['Thu',24],['Fri',25],['Sat',26],['Sun',27]];
+document.querySelectorAll('[data-week]').forEach(g=>{g.innerHTML=W.map(([d,n],i)=>`<div class="wd"><div class="wdh"><b>${d}</b> ${n}</div>${[T[i%7],T[(i+3)%7]].map((id,j)=>`<div class="wm"><img src="assets/${id}.jpg"><small>${j?'Dinner':'Lunch'}</small><b>${DISHES[id][0]}</b></div>`).join('')}</div>`).join('');});
+document.querySelectorAll('[data-strip]').forEach(s=>{const ids=+s.dataset.strip?NX:T;s.innerHTML=W.map(([d],i)=>`<div class="sd"><small>${d}</small><img src="assets/${ids[i%7]}.jpg"><img src="assets/${ids[(i+3)%7]}.jpg">${+s.dataset.strip&&['k-skewers','k-rocket'].includes(ids[i%7])?'<em>New</em>':''}</div>`).join('');});
+</script></body></html>
