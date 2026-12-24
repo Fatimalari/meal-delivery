@@ -114,9 +114,8 @@
         </button>
         <div class="dish-body">
           <h3><button type="button" data-open="${id}">${n}</button></h3>
-          <p>${d}</p>
-          <div class="macros"><span class="kcal">${k} kcal</span> · ${p}g protein · ${c}g carbs · ${fat(id)}g fat</div>
-          ${al.length ? `<p class="contains">Contains ${al.join(', ').toLowerCase()}</p>` : '<p class="contains none">No major allergens</p>'}
+          <p class="one">${TAGLINES[id] || d}</p>
+          <div class="chips2"><span class="k">${k} kcal</span><span>${p}g protein</span></div>
           <div class="dish-foot">
             <button type="button" class="btn btn-sm add" data-add="${id}">${q ? 'Add another' : 'Add to week'}</button>
             ${q ? `<span class="in-week">${q} in your week</span>` : ''}

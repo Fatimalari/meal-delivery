@@ -217,3 +217,11 @@ html.accent .ch-card.best .btn { background: #fff; color: var(--dark); }
 /* Weekly plan page: no setup bar */
 .no-setup .mp-filters, .no-setup .mp-week { top: 120px; }
 .no-setup .mp-week { max-height: calc(100vh - 140px); }
+
+/* Dish cards: one line + count chips */
+.dish-body > p.one { white-space: nowrap; overflow: hidden; text-overflow: ellipsis; margin: 5px 0 10px; font-size: 13.5px; color: var(--muted); }
+.chips2 { display: flex; gap: 6px; flex-wrap: wrap; margin-bottom: 14px; }
+.chips2 span { font-size: 12px; padding: 4px 10px; border-radius: 99px; background: #f3f8f5; border: 1px solid #dbe8df; color: var(--dark); font-weight: 500; }
+.chips2 span.k { background: #fff6ef; border-color: #f3dcc8; color: #b4532a; }
+.dish { min-width: 0; }
+.dish .dish-foot { margin-top: auto; }

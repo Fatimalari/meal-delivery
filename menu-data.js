@@ -54,3 +54,16 @@ const WEEKLY_TRACKS = [
   ['vegetarian', 'Vegetarian',    'No meat or fish.',                ['veg-paneer', 'k-nicoise', 'meal-4', 'lc-kale', 'meal-5', 'meal-1', 'v-chickpea']],
   ['calorie',    'Calorie smart', 'Every meal under 450 kcal.',      ['lc-herb', 'lc-kale', 'meal-4', 'plan-lowcarb', 'meal-2', 'meal-1', 'v-rainbow']]
 ];
+
+// One-line taglines for dish cards
+const TAGLINES = {
+  'hp-chicken': 'Lemon herb chicken, roast veg', 'meal-2': 'Seared beef, crisp leaves', 'meal-3': 'Classic Caesar, roast chicken',
+  'hp-burrito': 'Spiced chicken, beans, salsa', 'hp-shrimp': 'King prawns, chilli, garlic', 'hp-wrap': 'Spiced chicken, garlic sauce',
+  'meal-1': 'Roast veg, quinoa, tahini', 'lc-poke': 'Salmon, edamame, sesame', 'lc-kale': 'Kale, roast chickpeas, lemon',
+  'plan-lowcarb': 'Greens, avocado, herb sauce', 'meal-4': 'Soft egg, avocado, spinach', 'lc-herb': 'Fresh herbs, feta, walnuts',
+  'plan-keto': 'Salmon in creamy spinach', 'k-curry': 'Coconut, ginger and turmeric', 'k-steak': 'Sirloin, greens, garlic butter',
+  'k-avocado': 'Avocado, nuts, chilli lime', 'meal-6': 'Salmon, herb butter, veg', 'k-nicoise': 'Grilled halloumi, avocado',
+  'veg-paneer': 'Smoky paneer with peppers', 'meal-5': 'Penne in spicy tomato', 'v-chickpea': 'Chickpeas, hummus, crunchy veg',
+  'v-jar': 'Tofu, quinoa, layered veg', 'k-skewers': 'Chicken and lamb, garlic dip', 'k-rocket': 'Sirloin, rocket, parmesan',
+  'v-rainbow': 'Colourful veg, grains, dressing'
+};
