@@ -8,7 +8,7 @@
   const params = new URLSearchParams(location.search);
 
   const MODE = window.GB_MODE === 'weekly' ? 'weekly' : 'build';
-  const KEY = 'gb-week-perday';
+  const KEY = window.GB_KEY || 'gb-week-perday';
   const saved = JSON.parse(localStorage.getItem(KEY) || 'null');
   const state = saved || window.GB_SEED || { days: MODE === 'weekly' ? [1, 1, 1, 1, 1, 1, 1] : [1, 1, 1, 1, 1, 0, 0], meals: MODE === 'weekly' ? ['lunch', 'dinner'] : ['lunch'], slots: {} };
   state.plan = MODE; state.filter = 'all'; state.avoid = []; state.quick = '';
@@ -213,6 +213,7 @@
   $('#mb-open').addEventListener('click', () => { panel.classList.add('open'); document.body.classList.add('sheet-open'); });
   $('#wk-close').addEventListener('click', () => { panel.classList.remove('open'); document.body.classList.remove('sheet-open'); });
 
-  function render() { renderSetup(); renderFilters(); renderDishes(); renderWeek(); save(); }
+  function render() { renderSetup(); renderFilters(); renderDishes(); renderWeek(); save(); window.GB_AFTER && window.GB_AFTER(); }
+  window.GB = { state, render: () => { pruneSlots(); render(); }, toast, mealsFor: i => mealsFor(i) };
   pruneSlots(); render();
 })();

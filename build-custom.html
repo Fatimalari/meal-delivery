@@ -1,0 +1,345 @@
+<!DOCTYPE html>
+<html lang="en" class="accent">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Preview: Build your own, customise each day · Greenbite</title>
+<meta name="description" content="Greenbite's menu for 21–27 December. Pick your plan, choose your days and add dishes to your week.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=Newsreader:opsz,wght@6..72,400;6..72,500&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="styles.css">
+<link rel="stylesheet" href="theme-accent.css">
+<link rel="stylesheet" href="menus.css">
+<style>
+.mp-layout.nofilter { grid-template-columns: minmax(0, 1fr) 340px; }
+.pill-bar { margin: 4px 0 12px; }
+.menu-pills { display: flex; gap: 6px; flex-wrap: wrap; }
+.menu-pills .mf { display: inline-flex; align-items: center; gap: 6px; width: auto; padding: 9px 13px; border: 1px solid var(--line); border-radius: 99px; background: #fff; font: 500 13.5px Inter, sans-serif; color: var(--ink); cursor: pointer; transition: background .2s ease, border-color .2s ease; }
+.menu-pills .mf:hover { border-color: #9bbcab; }
+.menu-pills .mf em { font-style: normal; font-size: 12px; color: var(--muted); }
+.menu-pills .mf.on { background: var(--dark); border-color: var(--dark); color: #fff; }
+.menu-pills .mf.on em { color: #cdee55; }
+.pill-sub { display: flex; justify-content: space-between; align-items: center; gap: 16px; margin-bottom: 22px; padding-bottom: 16px; border-bottom: 1px solid var(--line); }
+.pill-sub .f-desc { margin: 0; font-size: 14px; color: var(--muted); }
+.pill-tools { display: flex; gap: 8px; }
+.pop-wrap { position: relative; }
+.tool { display: inline-flex; align-items: center; gap: 7px; padding: 9px 14px; border: 1px solid var(--line); border-radius: 12px; background: #fff; font: 500 13.5px Inter, sans-serif; color: var(--ink); cursor: pointer; }
+.tool svg:first-child { color: var(--dark); }
+.tool em { font-style: normal; font-size: 11.5px; font-weight: 600; background: var(--dark); color: #fff; min-width: 18px; height: 18px; border-radius: 99px; display: none; place-items: center; padding: 0 5px; }
+.tool em.on { display: inline-grid; }
+.pop-wrap.open .tool { border-color: var(--dark); }
+.pop { position: absolute; right: 0; top: calc(100% + 8px); width: 300px; padding: 16px; background: #fff; border-radius: 16px; box-shadow: 0 18px 40px rgba(0,0,0,.14); border: 1px solid var(--line); z-index: 40; display: none; }
+.pop-wrap.open .pop { display: block; }
+.pop p { margin: 0 0 10px; font-size: 11.5px; font-weight: 600; letter-spacing: .1em; text-transform: uppercase; color: var(--muted); }
+@media (max-width: 1100px) { .mp-layout.nofilter { grid-template-columns: minmax(0, 1fr); } }
+@media (max-width: 700px) {
+  .menu-pills { flex-wrap: nowrap; overflow-x: auto; scrollbar-width: none; }
+  .menu-pills .mf { flex: none; }
+  .pill-sub { flex-direction: column; align-items: flex-start; }
+  .pop { left: 0; right: auto; width: min(300px, 80vw); }
+}
+.wk-set { display: grid; gap: 8px; padding: 14px 0 16px; margin-bottom: 14px; border-bottom: 1px solid var(--line); }
+.wk-set .st-label { font-size: 11px; font-weight: 600; letter-spacing: .1em; text-transform: uppercase; color: var(--muted); }
+.wk-set .days { display: grid; grid-template-columns: repeat(7, 1fr); gap: 4px; margin-bottom: 6px; }
+.wk-set .chip-day { width: auto; min-width: 0; padding: 6px 0; }
+.wk-set .chip-day b { font-size: 10.5px; } .wk-set .chip-day span { font-size: 16px; }
+.wk-set .chips { display: grid; grid-template-columns: repeat(3, 1fr); gap: 5px; }
+.wk-set .chips .chip { padding: 8px 0; font-size: 13px; justify-content: center; }
+</style>
+<style>
+.wk-pills { display: flex; justify-content: space-between; align-items: center; gap: 20px; flex-wrap: wrap; padding: 4px 0 12px; }
+.wk-pills .menu-pills { display: flex; gap: 6px; flex-wrap: wrap; }
+.wk-pills .menu-pills .mf { font: 500 14px Inter, sans-serif; padding: 10px 18px; border-radius: 999px; border: 1px solid var(--line); background: #fff; color: var(--ink); cursor: pointer; }
+.wk-pills .menu-pills .mf em { display: none; }
+.wk-pills .menu-pills .mf.on { background: var(--dark); border-color: var(--dark); color: #fff; }
+.wk-pills .mf[hidden] { display: none; }
+.sw-alt { font-size: 14px; color: var(--dark); text-decoration: none; font-weight: 500; }
+.mp-dishes > .f-desc { font-size: 14px; color: var(--muted); margin: 0 0 22px; }
+.al3 { display: flex; align-items: center; gap: 12px; margin: 30px 0 0; padding: 14px 18px; border-radius: 14px; border: 1px dashed #cfdcd3; font-size: 14px; color: var(--muted); line-height: 1.5; }
+.al3 svg { color: var(--dark); flex: none; } .al3 b { color: var(--ink); }
+@media (max-width: 700px) {
+  .wk-pills .menu-pills { flex-wrap: nowrap; overflow-x: auto; width: 100%; scrollbar-width: none; }
+  .wk-pills .menu-pills .mf { flex: none; }
+}
+</style>
+<style>
+.sw-foot { display: grid; grid-template-columns: auto 1fr; gap: 24px; align-items: center; padding: 18px 22px; border-radius: 18px; background: #f3f8f5; border: 1px solid #dbe8df; }
+.bb-holder { position: sticky; bottom: 16px; z-index: 30; margin-top: -70px; margin-bottom: 60px; }
+.sw-foot.bb { box-shadow: 0 14px 34px rgba(11, 79, 58, .14); }
+.sw-cta { display: flex; align-items: center; gap: 16px; justify-self: end; }
+.sw-cta small { display: block; font-size: 11.5px; font-weight: 600; letter-spacing: .08em; text-transform: uppercase; color: var(--dark); margin-bottom: 2px; }
+.sw-cta b { display: block; font-size: 16px; } .sw-cta span { font-size: 12.5px; color: #4f8a4b; }
+.bb-prog { display: grid; grid-template-columns: auto 1fr; column-gap: 8px; align-items: baseline; min-width: 280px; }
+.bb-prog b { font-family: Newsreader, Georgia, serif; font-weight: 400; font-size: 26px; color: var(--dark); } .bb-prog span { font-size: 13px; color: var(--muted); }
+.bb-prog i { grid-column: 1 / -1; display: block; height: 6px; border-radius: 99px; background: #dbe8df; margin-top: 8px; overflow: hidden; }
+.bb-prog em { display: block; height: 100%; width: 0; background: var(--dark); border-radius: 99px; transition: width .3s ease; }
+#bb-go:disabled { background: #dbe8df; border-color: #dbe8df; color: #3d5c4b; cursor: default; }
+@media (min-width: 1181px) {
+  .mp-week #wk-progress, .mp-week .wk-track, .mp-week #wk-lines, .mp-week #wk-warn, .mp-week #wk-go, .mp-week .wk-demo { display: none; }
+  .no-setup .mp-week.mp-week { max-height: calc(100vh - 270px); overflow-y: auto; }
+}
+@media (max-width: 1180px) { .bb-holder { display: none; } }
+</style>
+<style>
+.pd-hint { margin: -2px 0 0; font-size: 12px; color: var(--muted); }
+.mp-week .wd-h { display: flex; justify-content: space-between; align-items: center; gap: 8px; }
+.wd-h .dm { display: inline-flex; gap: 3px; text-transform: none; letter-spacing: 0; }
+.wd-h .dm button { padding: 3px 8px; border-radius: 99px; border: 1px solid var(--line); background: #fff; font: 500 11px Inter, sans-serif; color: var(--muted); cursor: pointer; }
+.wd-h .dm button.on { background: #e7f0ea; border-color: #b9d3c2; color: var(--dark); font-weight: 600; }
+.wd-h .dm button:hover { border-color: var(--dark); }
+</style>
+<style>
+.wd-h .dm { display: none !important; }
+.cz-link { justify-self: start; border: 0; background: none; padding: 2px 0 0; font: 500 12.5px Inter, sans-serif; color: var(--muted); cursor: pointer; text-align: left; }
+.cz-link u { color: var(--dark); font-weight: 600; text-underline-offset: 3px; }
+.cz-link.back { color: var(--dark); font-weight: 600; text-decoration: underline; text-underline-offset: 3px; padding: 0; }
+.simple-set, .custom-set { display: grid; gap: 8px; }
+.simple-set[hidden], .custom-set[hidden] { display: none; }
+.cz-top { display: flex; justify-content: space-between; align-items: baseline; }
+.mgrid { display: grid; grid-template-columns: 70px repeat(7, 1fr); gap: 5px; align-items: center; }
+.mh { display: grid; justify-items: center; font-size: 15px; font-family: Newsreader, Georgia, serif; color: var(--ink); line-height: 1.1; }
+.mh b { font-family: Inter, sans-serif; font-size: 10px; font-weight: 600; color: var(--muted); }
+.ml { font-size: 12px; font-weight: 500; color: var(--ink); }
+.mc { aspect-ratio: 1; border-radius: 9px; border: 1.5px dashed #c5d8cb; background: #fff; color: #fff; font-size: 14px; font-weight: 700; cursor: pointer; padding: 0; transition: background .15s ease, transform .1s ease; }
+.mc:hover { border-color: var(--dark); }
+.mc:active { transform: scale(.92); }
+.mc.on { background: var(--dark); border: 1.5px solid var(--dark); }
+.cz-hint { margin: 0; font-size: 12px; color: var(--muted); }
+</style>
+</head>
+<body class="menus-page no-setup">
+
+<!-- Navigation -->
+<header class="nav-wrap">
+  <nav class="nav" aria-label="Main">
+    <a class="logo" href="index.html" aria-label="Greenbite home">
+      <svg width="26" height="26" viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M4 20c0-9 6-15 16-16 0 10-6 16-16 16z" fill="currentColor"/><path d="M4 20l8-8" stroke="#2b2826" stroke-width="1.6" stroke-linecap="round"/></svg>
+      <span>Greenbite</span>
+    </a>
+    <ul class="nav-links" id="nav-links">
+      <li class="m-login"><a href="#"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="8" r="4"/><path d="M4 21c1.5-4 4.5-6 8-6s6.5 2 8 6"/></svg>Log in</a></li>
+      <li class="has-dd active"><button type="button" class="dd-btn" aria-expanded="false" aria-haspopup="true">Menus <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 9l6 6 6-6"/></svg></button>
+        <div class="dd-menu">
+          <a href="weekly.html"><img src="assets/hp-chicken.jpg" alt=""><b>Weekly plan</b></a>
+          <a href="build.html" aria-current="page"><img src="assets/v-rainbow.jpg" alt=""><b>Build your own</b></a>
+        </div></li>
+      <li><a href="index.html#how">How it works</a></li>
+      <li><a href="index.html#why">Why Greenbite</a></li>
+      <li><a href="index.html#pricing">Pricing</a></li>
+      <li><a href="index.html#reviews">Reviews</a></li>
+      <li><a href="index.html#faq">FAQ</a></li>
+    </ul>
+    <div class="nav-actions">
+      <a class="nav-login" href="#"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="8" r="4"/><path d="M4 21c1.5-4 4.5-6 8-6s6.5 2 8 6"/></svg><span>Log in</span></a>
+      <a class="nav-cta" href="menus.html"><span class="cta-long">Subscribe this week</span><span class="cta-short">Subscribe</span></a>
+      <button class="nav-toggle" type="button" aria-label="Open menu" aria-expanded="false" aria-controls="nav-links"><span></span><span></span></button>
+    </div>
+  </nav>
+</header>
+
+
+<main>
+<section class="mp-head">
+  <div class="wrap">
+    <p class="mp-eyebrow"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="5" width="18" height="16" rx="2"/><path d="M3 10h18M8 3v4M16 3v4"/></svg>Build your own · Full menu</p>
+    <h1>21–27 December</h1>
+    <p class="small">All 23 dishes from every menu, 8 of them new. Choose your days and meals, from $10.50 a meal.</p>
+  </div>
+</section>
+
+
+<div class="bb-wrap">
+<div class="wrap mp-layout nofilter">
+
+  <section class="mp-dishes" aria-label="Dishes">
+    <div class="dishes-head"><h2>Dishes</h2><span id="dish-count"></span></div>
+    <p class="f-label" id="menu-label" hidden>Menus</p>
+    <div class="wk-pills">
+      <div class="menu-pills" id="menu-filter" role="tablist" aria-label="Menus"></div>
+      <a class="sw-alt" href="weekly.html">Rather not choose? <u>Weekly plan</u> →</a>
+    </div>
+    <p class="f-desc" id="menu-desc"></p>
+    <div hidden><div id="avoid"></div><div id="quick"></div></div>
+    <div class="dish-grid" id="dishes"></div>
+    <p class="al3"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3l7 3v5c0 4.5-3 8.5-7 10-4-1.5-7-5.5-7-10V6z"/></svg><span><b>Allergic to something?</b> Tell us at checkout and we&#39;ll flag any dish that contains it, so you can swap it before you pay.</span></p>
+  </section>
+
+  <aside class="mp-week" id="week" aria-label="Your week">
+    <div class="wk-head">
+      <div><h2>Your week</h2><span id="wk-plan"></span></div>
+      <button type="button" class="wk-close" id="wk-close" aria-label="Close">×</button>
+    </div>
+    <div class="wk-set">
+      <div class="simple-set">
+        <span class="st-label">Days</span>
+        <div class="days" id="days"></div>
+        <span class="st-label">Meals each day</span>
+        <div class="chips" id="meals"></div>
+        <button type="button" class="cz-link" id="cz-open">Different meals on different days? <u>Customise each day</u></button>
+      </div>
+      <div class="custom-set" hidden>
+        <div class="cz-top"><span class="st-label">Your meals by day</span><button type="button" class="cz-link back" id="cz-close">Same every day</button></div>
+        <div class="mgrid" id="mgrid"></div>
+        <p class="cz-hint">Tap a box to add or remove that meal.</p>
+      </div>
+      <p class="setup-note" id="setup-note" hidden></p>
+    </div>
+    <p class="wk-progress" id="wk-progress"></p>
+    <div class="wk-track"><span id="wk-bar"></span></div>
+    <div class="wk-days" id="wk-days"></div>
+    <div class="wk-tools"><button type="button" class="link" id="wk-fill">Let us choose the rest</button><button type="button" class="link muted" id="wk-clear">Clear week</button></div>
+    <div class="wk-lines" id="wk-lines"></div>
+    <p class="wk-warn" id="wk-warn"></p>
+    <button type="button" class="btn btn-block" id="wk-go">Continue to checkout</button>
+    <p class="wk-demo">Portfolio prototype: your week is saved in this browser only.</p>
+  </aside>
+</div>
+<div class="wrap bb-holder">
+  <div class="sw-foot bb">
+    <div class="bb-prog"><b id="bb-n">0 of 5</b><span>meals chosen</span><i><em id="bb-bar"></em></i></div>
+    <div class="sw-cta"><div><small>This week · 21–27 Dec</small><b id="bb-price">$0.00</b><span>10% off your first subscription</span></div><button type="button" class="btn" id="bb-go">Continue</button></div>
+  </div>
+</div>
+</div>
+</main>
+
+<div class="mobile-bar"><span id="mb-text"></span><button type="button" class="btn btn-sm" id="mb-open">View week</button></div>
+
+<dialog class="dish-dialog" id="dish-dialog" aria-labelledby="dd-title">
+  <button type="button" class="dd-close" aria-label="Close">×</button>
+  <div class="dd-body" id="dd-body"></div>
+</dialog>
+
+<div class="toast" id="toast" role="status" aria-live="polite"></div>
+
+<!-- Footer -->
+<footer class="footer">
+  <div class="wrap">
+    <div class="footer-top">
+      <div class="footer-brand">
+        <a class="logo footer-logo" href="index.html" aria-label="Greenbite home">
+          <svg width="34" height="34" viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M4 20c0-9 6-15 16-16 0 10-6 16-16 16z" fill="currentColor"/><path d="M4 20l8-8" stroke="#1f1d1b" stroke-width="1.6" stroke-linecap="round"/></svg>
+          <span>Greenbite</span>
+        </a>
+        <h2>Healthy eating<br>you can count on.</h2>
+        <p>Chef-cooked meals planned around your goals, delivered fresh every morning. No shopping, no prep, no guesswork.</p>
+        <a class="footer-cta" href="menus.html">Subscribe this week</a>
+      </div>
+      <nav class="footer-cols" aria-label="Footer">
+        <div>
+          <h3>Menus</h3>
+          <ul>
+            <li><a href="build.html?menu=protein">High protein</a></li>
+            <li><a href="build.html?menu=lowcarb">Low carb</a></li>
+            <li><a href="build.html?menu=keto">Keto friendly</a></li>
+            <li><a href="build.html?menu=vegan">Vegan</a></li>
+          </ul>
+        </div>
+        <div>
+          <h3>Company</h3>
+          <ul>
+            <li><a href="index.html#about">About</a></li>
+            <li><a href="index.html#why">Why Greenbite</a></li>
+            <li><a href="index.html#pricing">Pricing</a></li>
+            <li><a href="index.html#faq">FAQs</a></li>
+            <li><a href="workflow.html">Product workflow</a></li>
+          </ul>
+        </div>
+      </nav>
+    </div>
+  </div>
+  <div class="footer-bottom">
+    <div class="wrap footer-bottom-in">
+      <ul>
+        <li><a href="#">Terms of Service</a></li>
+        <li><a href="#">Privacy Policy</a></li>
+        <li><a href="#">Cookie Preferences</a></li>
+      </ul>
+      <p>Copyright © <span id="year">2026</span> Greenbite. All rights reserved.</p>
+    </div>
+  </div>
+</footer>
+
+
+<script>window.GB_MODE = "build";</script>
+<script src="menu-data.js"></script>
+<script>
+window.GB_SEED = { days: [1, 1, 1, 0, 0, 0, 0], meals: ['lunch', 'dinner'], dayMeals: {},
+  slots: { '0-lunch': 'hp-chicken', '1-lunch': 'lc-poke', '1-dinner': 'k-curry' } };
+if (location.search.includes('reset')) localStorage.removeItem('gb-week-custom');
+</script>
+<script>window.GB_KEY = 'gb-week-custom';</script>
+<script src="menus-perday.js"></script>
+<script>
+(() => {
+  const S = GB.state, M = [['breakfast', 'Breakfast'], ['lunch', 'Lunch'], ['dinner', 'Dinner']];
+  let custom = Object.keys(S.dayMeals || {}).length > 0;
+  const cur = i => S.days[i] ? GB.mealsFor(i) : [];
+  window.GB_AFTER = () => {
+    document.querySelector('.simple-set').hidden = custom;
+    document.querySelector('.custom-set').hidden = !custom;
+    if (!custom) return;
+    const head = '<span></span>' + WEEK.map(([d, n]) => `<span class="mh"><b>${d}</b>${n}</span>`).join('');
+    const rows = M.map(([k, l]) => `<span class="ml">${l}</span>` + WEEK.map((w, i) => { const on = cur(i).includes(k);
+      return `<button type="button" class="mc${on ? ' on' : ''}" data-c="${i}-${k}" aria-pressed="${on}" aria-label="${w[0]} ${l}">${on ? '✓' : ''}</button>`; }).join('')).join('');
+    document.getElementById('mgrid').innerHTML = head + rows;
+  };
+  document.addEventListener('click', e => {
+    if (e.target.closest('#cz-open')) { custom = true; GB.render(); return; }
+    if (e.target.closest('#cz-close')) {
+      custom = false; S.dayMeals = {}; GB.render();
+      GB.toast('Every day is back to ' + S.meals.join(' & ') + '.'); return; }
+    const c = e.target.closest('[data-c]'); if (!c) return;
+    const [i, m] = c.dataset.c.split('-'); const d = +i;
+    let list = cur(d).slice(); list = list.includes(m) ? list.filter(x => x !== m) : [...list, m];
+    list = M.map(x => x[0]).filter(x => list.includes(x));
+    if (!list.length && S.days.filter(Boolean).length === 1 && S.days[d]) return GB.toast('Keep at least one meal in your week.');
+    if (!list.length) { S.days[d] = 0; delete S.dayMeals[d]; }
+    else { S.days[d] = 1; if (list.length === S.meals.length && list.every(x => S.meals.includes(x))) delete S.dayMeals[d]; else S.dayMeals[d] = list; }
+    GB.render();
+  });
+  GB.render();
+})();
+</script>
+<script>
+const navToggle = document.querySelector('.nav-toggle');
+const navLinks = document.getElementById('nav-links');
+navToggle.addEventListener('click', () => {
+  const open = navToggle.getAttribute('aria-expanded') !== 'true';
+  navToggle.setAttribute('aria-expanded', open);
+  navToggle.setAttribute('aria-label', open ? 'Close menu' : 'Open menu');
+  navLinks.classList.toggle('open', open);
+});
+document.querySelectorAll('.dd-btn').forEach(b => b.addEventListener('click', e => { e.stopPropagation(); const li = b.parentElement, open = !li.classList.contains('open'); document.querySelectorAll('.has-dd').forEach(x => { x.classList.remove('open'); x.querySelector('.dd-btn').setAttribute('aria-expanded', 'false'); }); li.classList.toggle('open', open); b.setAttribute('aria-expanded', open); }));
+document.addEventListener('click', () => document.querySelectorAll('.has-dd.open').forEach(x => { x.classList.remove('open'); x.querySelector('.dd-btn').setAttribute('aria-expanded', 'false'); }));
+document.addEventListener('keydown', e => { if (e.key === 'Escape') document.querySelectorAll('.has-dd.open').forEach(x => { x.classList.remove('open'); x.querySelector('.dd-btn').setAttribute('aria-expanded', 'false'); }); });
+document.getElementById('year').textContent = new Date().getFullYear();
+</script>
+<script>
+const KEEP = ['all', 'protein', 'keto', 'vegetarian', 'calorie'];
+const tidy = () => document.querySelectorAll('#menu-filter .mf').forEach(b => {
+  b.hidden = !KEEP.includes(b.dataset.k);
+  b.setAttribute('role', 'tab'); b.setAttribute('aria-selected', b.classList.contains('on'));
+  const sp = b.querySelector('span'); if (b.dataset.k === 'all' && sp.textContent !== 'All') sp.textContent = 'All';
+});
+new MutationObserver(tidy).observe(document.getElementById('menu-filter'), { childList: true }); tidy();
+</script>
+<script>
+(() => {
+  const sync = () => {
+    const prog = document.getElementById('wk-progress').textContent.match(/(\d+) of (\d+)/);
+    const tot = document.querySelector('#wk-lines .tot span:last-child'), go = document.getElementById('wk-go');
+    if (prog) { document.getElementById('bb-n').textContent = `${prog[1]} of ${prog[2]}`; document.getElementById('bb-bar').style.width = (+prog[2] ? prog[1] / prog[2] * 100 : 0) + '%'; }
+    if (tot) document.getElementById('bb-price').textContent = tot.textContent;
+    const bb = document.getElementById('bb-go'); bb.disabled = go.disabled;
+    bb.textContent = go.disabled ? go.textContent.replace('Choose ', '').replace(' more meals', ' meals to go').replace(' more meal', ' meal to go') : 'Continue to checkout';
+    const w = document.getElementById('wk-warn').textContent; if (w && go.disabled) bb.textContent = 'At least 5 meals';
+  };
+  new MutationObserver(sync).observe(document.getElementById('week'), { subtree: true, childList: true, characterData: true, attributes: true, attributeFilter: ['disabled'] });
+  document.getElementById('bb-go').addEventListener('click', () => document.getElementById('wk-go').click());
+  sync();
+})();
+</script>
+</body>
+</html>
