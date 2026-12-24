@@ -77,7 +77,7 @@
 #bb-go:disabled { background: #dbe8df; border-color: #dbe8df; color: #3d5c4b; cursor: default; }
 @media (min-width: 1181px) {
   .mp-week #wk-progress, .mp-week .wk-track, .mp-week #wk-lines, .mp-week #wk-warn, .mp-week #wk-go, .mp-week .wk-demo { display: none; }
-  .no-setup .mp-week.mp-week { max-height: calc(100vh - 270px); overflow-y: auto; }
+  .no-setup .mp-week.mp-week { max-height: none; overflow: visible; }
 }
 @media (max-width: 1180px) { .bb-holder { display: none; } }
 </style>
@@ -461,6 +461,17 @@ new MutationObserver(tidy).observe(document.getElementById('menu-filter'), { chi
   new MutationObserver(sync).observe(document.getElementById('week'), { subtree: true, childList: true, characterData: true, attributes: true, attributeFilter: ['disabled'] });
   document.getElementById('bb-go').addEventListener('click', () => document.getElementById('wk-go').click());
   sync();
+})();
+</script>
+<script>
+// Week panel scrolls with the page; once its bottom reaches the screen bottom it stays put while the dishes keep scrolling.
+(() => {
+  const panel = document.getElementById('week'), TOP = 120, BOTTOM = 120;
+  const fit = () => {
+    if (innerWidth <= 1180) { panel.style.top = ''; return; }
+    panel.style.top = Math.min(TOP, innerHeight - panel.offsetHeight - BOTTOM) + 'px';
+  };
+  new ResizeObserver(fit).observe(panel); addEventListener('resize', fit); fit();
 })();
 </script>
 </body>
