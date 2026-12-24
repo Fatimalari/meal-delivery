@@ -210,7 +210,7 @@ body:not(.planning) .plan-screen { display: none; }
 <script src="menu-data.js"></script>
 <script>
 const IDS = ['hp-chicken', 'meal-3', 'k-curry', 'veg-paneer'];
-const TAG = { 'hp-chicken': 'Chargrilled chicken, lemon herb dressing', 'meal-3': 'Classic Caesar with roast chicken', 'k-curry': 'Salmon in coconut, ginger and turmeric', 'veg-paneer': 'Smoky paneer, peppers and fresh basil' };
+const TAG = { 'hp-chicken': 'Lemon herb chicken, roast veg', 'meal-3': 'Classic Caesar, roast chicken', 'k-curry': 'Coconut, ginger and turmeric', 'veg-paneer': 'Smoky paneer with peppers' };
 const fat = id => { const [, , k, p, c] = DISHES[id]; return Math.max(0, Math.round((k - 4 * p - 4 * c) / 9)); };
 document.querySelectorAll('[data-v]').forEach(g => {
   const v = g.dataset.v;
