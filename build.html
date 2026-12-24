@@ -11,8 +11,60 @@
 <link rel="stylesheet" href="styles.css">
 <link rel="stylesheet" href="theme-accent.css">
 <link rel="stylesheet" href="menus.css">
+<style>
+.mp-layout.nofilter { grid-template-columns: minmax(0, 1fr) 340px; }
+.pill-bar { margin: 4px 0 12px; }
+.menu-pills { display: flex; gap: 6px; flex-wrap: wrap; }
+.menu-pills .mf { display: inline-flex; align-items: center; gap: 6px; width: auto; padding: 9px 13px; border: 1px solid var(--line); border-radius: 99px; background: #fff; font: 500 13.5px Inter, sans-serif; color: var(--ink); cursor: pointer; transition: background .2s ease, border-color .2s ease; }
+.menu-pills .mf:hover { border-color: #9bbcab; }
+.menu-pills .mf em { font-style: normal; font-size: 12px; color: var(--muted); }
+.menu-pills .mf.on { background: var(--dark); border-color: var(--dark); color: #fff; }
+.menu-pills .mf.on em { color: #cdee55; }
+.pill-sub { display: flex; justify-content: space-between; align-items: center; gap: 16px; margin-bottom: 22px; padding-bottom: 16px; border-bottom: 1px solid var(--line); }
+.pill-sub .f-desc { margin: 0; font-size: 14px; color: var(--muted); }
+.pill-tools { display: flex; gap: 8px; }
+.pop-wrap { position: relative; }
+.tool { display: inline-flex; align-items: center; gap: 7px; padding: 9px 14px; border: 1px solid var(--line); border-radius: 12px; background: #fff; font: 500 13.5px Inter, sans-serif; color: var(--ink); cursor: pointer; }
+.tool svg:first-child { color: var(--dark); }
+.tool em { font-style: normal; font-size: 11.5px; font-weight: 600; background: var(--dark); color: #fff; min-width: 18px; height: 18px; border-radius: 99px; display: none; place-items: center; padding: 0 5px; }
+.tool em.on { display: inline-grid; }
+.pop-wrap.open .tool { border-color: var(--dark); }
+.pop { position: absolute; right: 0; top: calc(100% + 8px); width: 300px; padding: 16px; background: #fff; border-radius: 16px; box-shadow: 0 18px 40px rgba(0,0,0,.14); border: 1px solid var(--line); z-index: 40; display: none; }
+.pop-wrap.open .pop { display: block; }
+.pop p { margin: 0 0 10px; font-size: 11.5px; font-weight: 600; letter-spacing: .1em; text-transform: uppercase; color: var(--muted); }
+@media (max-width: 1100px) { .mp-layout.nofilter { grid-template-columns: minmax(0, 1fr); } }
+@media (max-width: 700px) {
+  .menu-pills { flex-wrap: nowrap; overflow-x: auto; scrollbar-width: none; }
+  .menu-pills .mf { flex: none; }
+  .pill-sub { flex-direction: column; align-items: flex-start; }
+  .pop { left: 0; right: auto; width: min(300px, 80vw); }
+}
+.wk-set { display: grid; gap: 8px; padding: 14px 0 16px; margin-bottom: 14px; border-bottom: 1px solid var(--line); }
+.wk-set .st-label { font-size: 11px; font-weight: 600; letter-spacing: .1em; text-transform: uppercase; color: var(--muted); }
+.wk-set .days { display: grid; grid-template-columns: repeat(7, 1fr); gap: 4px; margin-bottom: 6px; }
+.wk-set .chip-day { width: auto; min-width: 0; padding: 6px 0; }
+.wk-set .chip-day b { font-size: 10.5px; } .wk-set .chip-day span { font-size: 16px; }
+.wk-set .chips { display: grid; grid-template-columns: repeat(3, 1fr); gap: 5px; }
+.wk-set .chips .chip { padding: 8px 0; font-size: 13px; justify-content: center; }
+</style>
+<style>
+.wk-pills { display: flex; justify-content: space-between; align-items: center; gap: 20px; flex-wrap: wrap; padding: 4px 0 12px; }
+.wk-pills .menu-pills { display: flex; gap: 6px; flex-wrap: wrap; }
+.wk-pills .menu-pills .mf { font: 500 14px Inter, sans-serif; padding: 10px 18px; border-radius: 999px; border: 1px solid var(--line); background: #fff; color: var(--ink); cursor: pointer; }
+.wk-pills .menu-pills .mf em { display: none; }
+.wk-pills .menu-pills .mf.on { background: var(--dark); border-color: var(--dark); color: #fff; }
+.wk-pills .mf[hidden] { display: none; }
+.sw-alt { font-size: 14px; color: var(--dark); text-decoration: none; font-weight: 500; }
+.mp-dishes > .f-desc { font-size: 14px; color: var(--muted); margin: 0 0 22px; }
+.al3 { display: flex; align-items: center; gap: 12px; margin: 30px 0 0; padding: 14px 18px; border-radius: 14px; border: 1px dashed #cfdcd3; font-size: 14px; color: var(--muted); line-height: 1.5; }
+.al3 svg { color: var(--dark); flex: none; } .al3 b { color: var(--ink); }
+@media (max-width: 700px) {
+  .wk-pills .menu-pills { flex-wrap: nowrap; overflow-x: auto; width: 100%; scrollbar-width: none; }
+  .wk-pills .menu-pills .mf { flex: none; }
+}
+</style>
 </head>
-<body class="menus-page">
+<body class="menus-page no-setup">
 
 <!-- Navigation -->
 <header class="nav-wrap">
@@ -52,49 +104,33 @@
   </div>
 </section>
 
-<section class="mp-setup" aria-label="Set up your week">
-  <div class="wrap setup">
-    <div class="st-group">
-      <span class="st-label">1 · Plan</span>
-<div class="plan-info"><b>Build your own</b><span>From $10.50 / meal</span></div>
-    </div>
-    <div class="st-group">
-      <span class="st-label">2 · Days</span>
-      <div class="days" id="days"></div>
-    </div>
-    <div class="st-group">
-      <span class="st-label">3 · Meals a day</span>
-      <div class="chips" id="meals"></div>
-    </div>
-    <p class="setup-note" id="setup-note"></p>
-    <a class="plan-other" href="weekly.html">Want the best price? <u>Weekly plan</u> →</a>
-  </div>
-</section>
 
-<div class="wrap mp-layout">
-  <aside class="mp-filters" aria-label="Filters">
-    <p class="f-label" id="menu-label">Menus</p>
-    <div class="menu-filter" id="menu-filter"></div>
-    <p class="f-desc" id="menu-desc"></p>
-    <p class="f-label">Hide dishes with</p>
-    <div class="chips wrap-chips" id="avoid"></div>
-    <p class="f-label">Quick filters</p>
-    <div class="chips wrap-chips" id="quick">
-      <button type="button" class="chip sm" data-q="protein">30g+ protein</button>
-      <button type="button" class="chip sm" data-q="light">Under 450 kcal</button>
-      <button type="button" class="chip sm" data-q="lowcarb">Under 15g carbs</button>
-    </div>
-  </aside>
+<div class="wrap mp-layout nofilter">
 
   <section class="mp-dishes" aria-label="Dishes">
     <div class="dishes-head"><h2>Dishes</h2><span id="dish-count"></span></div>
+    <p class="f-label" id="menu-label" hidden>Menus</p>
+    <div class="wk-pills">
+      <div class="menu-pills" id="menu-filter" role="tablist" aria-label="Menus"></div>
+      <a class="sw-alt" href="weekly.html">Rather not choose? <u>Weekly plan</u> →</a>
+    </div>
+    <p class="f-desc" id="menu-desc"></p>
+    <div hidden><div id="avoid"></div><div id="quick"></div></div>
     <div class="dish-grid" id="dishes"></div>
+    <p class="al3"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3l7 3v5c0 4.5-3 8.5-7 10-4-1.5-7-5.5-7-10V6z"/></svg><span><b>Allergic to something?</b> Tell us at checkout and we&#39;ll flag any dish that contains it, so you can swap it before you pay.</span></p>
   </section>
 
   <aside class="mp-week" id="week" aria-label="Your week">
     <div class="wk-head">
       <div><h2>Your week</h2><span id="wk-plan"></span></div>
       <button type="button" class="wk-close" id="wk-close" aria-label="Close">×</button>
+    </div>
+    <div class="wk-set">
+      <span class="st-label">Days</span>
+      <div class="days" id="days"></div>
+      <span class="st-label">Meals a day</span>
+      <div class="chips" id="meals"></div>
+      <p class="setup-note" id="setup-note" hidden></p>
     </div>
     <p class="wk-progress" id="wk-progress"></p>
     <div class="wk-track"><span id="wk-bar"></span></div>
@@ -182,6 +218,15 @@ document.querySelectorAll('.dd-btn').forEach(b => b.addEventListener('click', e 
 document.addEventListener('click', () => document.querySelectorAll('.has-dd.open').forEach(x => { x.classList.remove('open'); x.querySelector('.dd-btn').setAttribute('aria-expanded', 'false'); }));
 document.addEventListener('keydown', e => { if (e.key === 'Escape') document.querySelectorAll('.has-dd.open').forEach(x => { x.classList.remove('open'); x.querySelector('.dd-btn').setAttribute('aria-expanded', 'false'); }); });
 document.getElementById('year').textContent = new Date().getFullYear();
+</script>
+<script>
+const KEEP = ['all', 'protein', 'keto', 'vegetarian', 'calorie'];
+const tidy = () => document.querySelectorAll('#menu-filter .mf').forEach(b => {
+  b.hidden = !KEEP.includes(b.dataset.k);
+  b.setAttribute('role', 'tab'); b.setAttribute('aria-selected', b.classList.contains('on'));
+  const sp = b.querySelector('span'); if (b.dataset.k === 'all' && sp.textContent !== 'All') sp.textContent = 'All';
+});
+new MutationObserver(tidy).observe(document.getElementById('menu-filter'), { childList: true }); tidy();
 </script>
 </body>
 </html>
